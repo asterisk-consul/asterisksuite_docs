@@ -1,0 +1,83 @@
+---
+title: Acreedores y préstamos
+description: Simular financiación, registrar deudas e intereses y aplicar devoluciones a cuotas.
+sidebar:
+  order: 8
+---
+
+## Activación y permisos
+
+La pantalla **Tesorería → Acreedores y préstamos** (`/erp/treasury/creditors`) requiere activar el módulo **Acreedores y préstamos** para la empresa. Depende de Tesorería y Datos maestros. La desactivación oculta el acceso y bloquea las operaciones del módulo, incluidos los pagos vinculados que se abran desde Tesorería. Conserva el historial; para volver a operar hay que habilitarlo.
+
+Los permisos se administran en **Tesorería → Acreedores y préstamos** dentro del editor de permisos:
+
+| Permiso | Uso |
+|---|---|
+| `creditors.read` | Consultar propuestas, préstamos y cuenta por acreedor. |
+| `creditors.create` | Guardar simulaciones y asociar el tercero como acreedor. |
+| `creditors.confirm` | Registrar la deuda acordada. |
+| `creditors.interest` | Previsualizar, agregar o reducir intereses. |
+| `creditors.pay` | Crear ingresos y devoluciones vinculadas al préstamo. |
+| `creditors.cancel` | Anular propuestas y préstamos sin movimientos vigentes. |
+
+Para crear un movimiento también se necesita `payments.create`; la confirmación usa `payments.confirm`. Se verifican los permisos sobre la caja o banco elegido. El alta de una nueva ficha de tercero requiere su permiso de creación.
+
+## Reutilizar una parte interesada
+
+En **Simular préstamo**, buscá una parte interesada existente. Puede ser un socio, proveedor u otro tercero. Al guardar se agrega el rol **Acreedor** sobre la misma ficha; su tipo principal, contactos e identificación se conservan. Un tercero puede tener varios préstamos. Desde el botón `+` se puede crear una nueva parte interesada cuando todavía no existe.
+
+Los préstamos tienen un registro de financiación propio. No se mezclan con las compras, participaciones societarias ni retiros del socio en su cuenta comercial.
+
+## Simular y registrar
+
+1. Ingresá descripción, capital, moneda, fecha de inicio, primer vencimiento, cantidad de cuotas y frecuencia.
+2. Elegí **Sin intereses / definir después**, un importe total pactado o una tasa mensual sobre capital original o pendiente.
+3. Usá **Calcular proyección** para revisar capital, intereses, importe de las cuotas y capital restante. Las cuotas amortizan capital en partes iguales; los centavos se distribuyen conservando el total.
+4. Guardá la simulación. Podés guardar otras propuestas para compararlas. Este paso no mueve fondos ni genera deuda activa.
+5. Desde el detalle, **Registrar deuda** permite aceptar las condiciones.
+
+Si es **Deuda existente**, ingresá el capital que todavía queda por devolver. El registro no genera otro ingreso de dinero. Si ya pagaste una parte antes de comenzar a usar el módulo, no vuelvas a cargar ese capital pagado.
+
+Para **Dinero nuevo**, después de registrar el acuerdo se debe crear el **Ingreso del préstamo** y confirmarlo desde Tesorería. Hasta entonces figura **Ingreso pendiente**, no entra en el resumen de deuda y no admite devoluciones.
+
+La tasa siempre es **mensual** y se multiplica por los meses entre cuotas. Los intereses iniciales son una proyección mientras la propuesta es una simulación; al registrar el acuerdo integran la deuda pactada. No hay capitalización automática ni cálculo automático de mora.
+
+## Intereses al inicio o después
+
+Podés cargar intereses al simular o comenzar con capital solamente. Después de registrar el préstamo, usá **Agregar / ajustar intereses**:
+
+- Indicá fecha, motivo e importe fijo o tasa mensual y cantidad de meses.
+- Elegí las cuotas pendientes entre las que se repartirá el interés.
+- Para intereses conocidos después de devolver el capital, activá **Crear una cuota nueva solo por intereses** e indicá su vencimiento.
+- Un importe fijo negativo reduce intereses pendientes. El ajuste no puede retirar intereses ya pagados ni modificar el capital aplicado.
+- Revisá **Ver deuda recalculada** y confirmá. Si el saldo cambió desde la vista previa, se debe volver a calcular.
+
+La tasa de un ajuste posterior toma el capital original o el capital pendiente **actual**, según la opción elegida. La fecha documenta a qué día corresponde; no reconstruye una deuda histórica para calcular retroactivamente. Los ajustes quedan en el historial con su motivo, cálculo y distribución; no se sobrescriben los pagos.
+
+## Pagar varias cuotas o una parte
+
+Desde **Pagar cuotas**, marcá una o varias cuotas y completá cuánto devolver de capital e intereses en cada una. Se admite pago parcial.
+
+La primera entrega admite **efectivo y transferencia en fondos locales**, en la moneda del préstamo. Para operaciones en otra moneda respecto de la base de la empresa, informá la cotización. El movimiento se crea como borrador; desde Tesorería se confirma el ingreso o egreso real. No se duplica en la cuenta corriente comercial.
+
+El movimiento enlaza al préstamo mediante **Ver préstamo**. Para cambiar una aplicación de un borrador, eliminalo y creá otro desde el préstamo. Los movimientos confirmados se corrigen anulando y registrando nuevamente.
+
+## Consultar la cuenta y anular
+
+El listado permite filtrar por tercero. El resumen suma solamente préstamos activos con deuda previa o fondos efectivamente recibidos, separado por moneda. El buscador de descripción filtra la lista; no cambia el resumen del acreedor seleccionado.
+
+Desde cada préstamo se consultan las cuotas, capital e interés pagado y pendiente, movimientos de Tesorería y últimos 100 ajustes de intereses. Los pagos en borrador, anulados, revertidos o eliminados no consumen saldo. Anular una devolución libera su aplicación sin volver a mover fondos desde Acreedores.
+
+Antes de revertir el ingreso de un préstamo nuevo deben anularse sus devoluciones. Para anular el préstamo deben anularse o eliminarse sus movimientos de Tesorería vigentes. La anulación conserva las cuotas y el historial para consulta.
+
+Cada operación admite hasta 360 cuotas y 1000 movimientos de Tesorería. Las listas generales se paginan en el servidor.
+
+## Preparación del despliegue
+
+Antes de desplegar backend y frontend:
+
+1. Aplicar `prisma/migrations/20261128120000_creditor_loans/migration.sql` del backend en **cada base tenant**. Agrega tablas, el rol Acreedor y permisos; asigna los nuevos permisos al rol de negocio `admin`.
+2. Ejecutar `prisma/repairs/20261128_creditors_public_module.sql` en la **base central**. Registra el módulo en el catálogo sin activarlo automáticamente.
+3. Regenerar el cliente Prisma y desplegar el código. Habilitar el módulo para las empresas elegidas desde la configuración de módulos y revisar los permisos del usuario.
+
+Los datos del préstamo quedan en la base de su empresa. La base central conserva únicamente el catálogo y la activación del módulo. Estos scripts no convierten deudas o retiros de socios existentes en préstamos automáticamente.

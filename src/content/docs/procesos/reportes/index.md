@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-La portada `/erp/reports` muestra tarjetas para **Resultado y composición por empresa** y **Productos vendidos por empresa** cuando tu usuario tiene el permiso correspondiente. El acceso a cada informe también permanece en el menú lateral; los informes sin permisos activos se ocultan allí.
+La portada `/erp/reports` muestra tarjetas para **Resultado y composición por empresa**, **Productos vendidos por empresa** y **Comisiones de venta** cuando tu usuario tiene el permiso correspondiente. Cada informe habilitado también aparece como acceso directo en el submenú **Reportes** del ERP; los que no tienen permiso se ocultan.
 
 ## Para qué sirve
 
@@ -36,6 +36,7 @@ A diferencia de los [reportes de tesorería](/procesos/tesoreria/reportes/), est
 | **Consolidado de empresas** | `consolidado` | `/erp/reports/consolidated` | Indicadores globales, comparativo por empresa y detalle por área. |
 | **Resultado y composición** | `resultado` | `/erp/reports/financial-results` | Resumen por empresa y moneda, con navegación a cuentas contables y documentos. |
 | **Productos vendidos por empresa** | `productos-vendidos` | `/erp/reports/sales-products` | Cantidades e importes de OV por empresa, categoría y punto de venta, con renglones y conciliación. |
+| **Comisiones de venta** | `comisiones-de-venta` | `/erp/reports/sales-ledger` | Base multiempresa de ventas para liquidar comisiones, con filtros avanzados en la tabla y descarga en Excel o CSV. |
 | **Clientes** | `clientes` | `/erp/reports/consolidated?view=customers` | Cobros, cuentas de clientes con saldo y documentación comercial. |
 | **Proveedores** | `proveedores` | `/erp/reports/consolidated?view=suppliers` | Pagos, deuda, obligaciones del período y documentos de compra. |
 | **Empleados y socios** | `rrhh` | `/erp/reports/consolidated?view=hr` | Personas, vales, retiros y saldos pendientes. |
@@ -43,7 +44,7 @@ A diferencia de los [reportes de tesorería](/procesos/tesoreria/reportes/), est
 | **Documentos** | `documentos` | `/erp/reports/consolidated?view=documents` | Documentos de compra y venta agrupados por tipo y estado. |
 | **Inventario y logística** | `inventario` | `/erp/reports/consolidated?view=inventory` | Órdenes de venta por artículo y movimientos de stock. |
 
-Todas las vistas comparten la misma pantalla: al elegir una opción del menú se cambia el parámetro `view` de la URL y el contenido del reporte.
+Las vistas del consolidado comparten una pantalla y cambian el parámetro `view` de la URL. **Comisiones de venta** abre una pantalla independiente con búsqueda, filtros avanzados en la tabla, paginación, descarga en Excel o CSV y botón para expandir la vista.
 
 ## Habilitar reportes por separado
 
@@ -141,6 +142,7 @@ Para acceder se necesita lectura de ventas o compras, según el reporte. La info
 - [Clientes, proveedores, empleados y socios](/procesos/reportes/partes-interesadas/)
 - [Bancos, cajas y cheques](/procesos/reportes/tesoreria/)
 - [Documentos comerciales](/procesos/reportes/documentos/)
+- [Comisiones de venta](/procesos/reportes/documentos/#comisiones-de-venta)
 - [Inventario y logística](/procesos/reportes/inventario-y-logistica/)
 
 ## Problemas frecuentes

@@ -16,7 +16,7 @@ Las **cuentas bancarias** representan las cuentas propias de la empresa. Permite
 :::note[Permisos necesarios]
 - Ver cuentas bancarias · Crear cuentas bancarias · Editar cuentas bancarias · Eliminar cuentas bancarias
 - Configurar el uso de una cuenta en otras empresas: Owner/Admin o permiso para editar cuentas bancarias
-- Registrar movimientos bancarios · Anular movimientos bancarios
+- Registrar movimientos bancarios · Eliminar movimientos manuales: Owner/Admin o permiso **Anular movimientos bancarios** (`bank_movements.cancel`) y acceso a la cuenta
 - Ver conceptos bancarios · Administrar conceptos bancarios
 :::
 
@@ -60,6 +60,8 @@ Podés buscar por **tipo** y **concepto**. Los filtros avanzados también permit
 Al anular un **pago o cobro**, sus movimientos bancarios vinculados se quitan del historial de la cuenta y se recalculan el saldo y los saldos corridos. El pago o cobro permanece con estado **Anulado** en su módulo y no se agrega un movimiento compensatorio. Los movimientos propios de los cheques conservan su ciclo y trazabilidad.
 
 También se registran **gastos bancarios** y comisiones.
+
+Para corregir un movimiento ingresado desde **Registrar movimiento**, abrí su detalle, elegí **Eliminar movimiento** y confirmá. La operación se quita del historial operativo y se recalculan el saldo actual de la cuenta y los saldos corridos de los movimientos posteriores. La anulación conserva el registro interno con el usuario y la fecha. Los movimientos generados por pagos, cobros, cheques, transferencias u otras operaciones se gestionan desde su origen.
 
 Los depósitos de **cheques de terceros** y los débitos de **cheques propios** generan movimientos bancarios **vinculados** al cheque y, cuando la operación pasa por caja, también al movimiento de caja correspondiente. Estos movimientos son los mismos sin importar si iniciaste la operación desde **Cheques**, desde **Bancos** o desde una **caja**. Una cuenta compartida también puede recibir depósitos de cheques de otra empresa si autorizó **Cobros**, o debitar sus cheques propios si autorizó **Pagos y sueldos**. El historial de la cuenta titular muestra la empresa de origen.
 
@@ -125,7 +127,7 @@ Para saber cuánto recibió una empresa por cuenta de otra y cuánto le transfir
 - El **nombre**, **banco**, **tipo de cuenta** y **moneda** son obligatorios.
 - Los movimientos afectan el **saldo** de la cuenta.
 - Para registrar desde extractos, vinculá la cuenta bancaria con una cuenta contable activa de tipo **Activo** y configurá una cuenta contable en cada concepto a utilizar.
-- **Mostrar anulados** permite auditar los movimientos cancelados que conservan registro en la cuenta, como los movimientos manuales o de cheques. Al anular un pago o cobro, su movimiento vinculado se quita del historial y no deja un movimiento compensatorio.
+- **Mostrar anulados** permite consultar movimientos cancelados que siguen visibles en el historial, como ciertas reversiones de cheques. Los movimientos manuales eliminados y los vinculados a pagos o cobros anulados se quitan del historial operativo.
 
 ## Problemas frecuentes
 
@@ -133,7 +135,7 @@ Para saber cuánto recibió una empresa por cuenta de otra y cuánto le transfir
 |---|---|---|
 | No aparece la cuenta al transferir | Está inactiva o es de otra moneda. | Verificá estado y moneda. |
 | El saldo no coincide | Movimientos pendientes o sin confirmar. | Revisá los movimientos de la cuenta. |
-| No puedo anular un movimiento | Ya conciliado o sin permiso. | Verificá permisos y estado. |
+| No aparece **Eliminar movimiento** | El movimiento tiene otro origen o falta el permiso. | Abrí el detalle para consultar su origen y revisá tu acceso a la cuenta. |
 
 ## Ver también
 

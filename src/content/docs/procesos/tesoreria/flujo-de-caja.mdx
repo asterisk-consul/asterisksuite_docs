@@ -1,0 +1,30 @@
+---
+title: Flujo de caja
+description: Consultar una agenda de compromisos y proyectar saldos por moneda.
+---
+
+El módulo **Flujo de caja** reúne vencimientos previstos para ayudar a planificar pagos y cobros. Está en **Tesorería → Flujo de caja** (`/erp/treasury/cash-flow`) y puede habilitarse o deshabilitarse por empresa desde **Configuración de plataforma → Planes y módulos**. Requiere Tesorería y el permiso **Ver pagos** (`payments.read`).
+
+## Vistas
+
+- **Agenda** muestra un calendario mensual y el detalle de los compromisos del día. Incluye filtros por moneda y dirección (ingresos o egresos).
+- **Proyección** muestra los movimientos previstos y el saldo estimado de cada fecha dentro del período.
+- El período puede abarcar hasta 366 días. La vista consulta los saldos actuales de las cajas y cuentas bancarias a las que el usuario tiene acceso.
+
+La proyección se calcula por moneda: saldo actual más ingresos previstos menos egresos previstos. No convierte monedas ni presenta un total que las mezcle. Los importes previstos son informativos; consultar la agenda no registra pagos, cobros ni otros movimientos.
+
+## Fuentes y criterios
+
+La agenda incorpora obligaciones de Tesorería con vencimiento, cuotas pendientes de préstamos habilitados, cheques pendientes según su vencimiento o fecha de acreditación y saldos abiertos de facturas de venta/compra y saldos iniciales.
+
+- Las obligaciones con importe no confirmado se identifican como **Estimado**.
+- Los cheques propios se proyectan como egreso en su fecha de débito; los de terceros, como ingreso en su fecha prevista de acreditación.
+- Las facturas sin vencimiento disponible aparecen en **Pendientes sin vencimiento**. No se les asigna una fecha supuesta y no forman parte de la curva diaria.
+- Cuando una obligación está vinculada a una factura, se muestra la obligación como fecha prevista y no se repite esa factura en la sección sin vencimiento.
+- Las facturas canceladas, en borrador o sin saldo pendiente no se incluyen.
+
+## Disponibilidad y límites
+
+Si no aparece en el menú, verificá que **Flujo de caja** esté habilitado para la empresa y que el usuario tenga **Ver pagos**. Si el módulo Acreedores y préstamos está deshabilitado, sus cuotas no se consultan. La pantalla avisa si una consulta alcanzó su límite de registros; en ese caso acotá el período o revisá los registros fuente.
+
+El flujo de caja es una herramienta de planificación operativa. No reemplaza la conciliación bancaria ni los reportes contables; los saldos proyectados dependen de la calidad de los vencimientos e importes de origen.

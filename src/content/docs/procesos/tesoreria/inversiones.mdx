@@ -11,6 +11,8 @@ import { Steps } from '@astrojs/starlight/components'
 
 El módulo de **Inversiones** controla colocaciones financieras: **plazos fijos**, **fondos/FIMA** y otras. Registra su constitución, rendimiento, valuación y rescate. Se administra en **Tesorería → Inversiones** (`/erp/treasury/investments`).
 
+El acceso lo administra un **administrador de plataforma** desde **Configuración de plataforma → Planes y módulos → Módulos de la empresa**. Puede incluirse en el plan o habilitarse como excepción. Requiere que **Tesorería** y **Datos maestros** estén habilitados. Si el módulo está apagado, la opción no aparece y la API bloquea sus operaciones. Para registrar por primera vez el módulo en la base central, ejecutá `prisma/repairs/20261128_financial_investments_public_module.sql` una vez.
+
 ## Permisos necesarios
 
 :::note[Permisos necesarios]
@@ -24,7 +26,11 @@ El módulo de **Inversiones** controla colocaciones financieras: **plazos fijos*
 
 - **Plazo fijo** (`FIXED_TERM`).
 - **Fondo / FIMA** (`INVESTMENT_FUND`).
-- **Otra inversión** (`OTHER`).
+- Las inversiones antiguas de tipo `OTHER` pueden seguir consultándose, pero ya no se ofrecen para crear nuevas porque todavía no tienen valuación ni cierre propios.
+
+:::caution[Alcance para pruebas]
+Plazo fijo y Fondo/FIMA tienen flujos de liquidación o rescate. Una constitución puede anularse desde su detalle solo mientras no tenga liquidaciones, renovaciones ni rescates: se conserva el débito original, se acredita el capital de vuelta en la cuenta de origen y la inversión queda como **Anulada**. Después de movimientos financieros no se permite anular todo el historial; hay que cerrar o rescatar según el comprobante real. Probá primero en una empresa de prueba y con importes de prueba.
+:::
 
 ## Campos
 

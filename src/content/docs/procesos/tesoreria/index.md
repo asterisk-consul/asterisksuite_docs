@@ -39,6 +39,7 @@ Se requiere `payments.read` para anticipos, borradores y obligaciones, y `cash_b
 | **Tarjetas** | Tarjetas corporativas, cobros y liquidaciones. |
 | **Cuentas corrientes** | Saldos por cliente y proveedor. |
 | **Inversiones** | Colocaciones financieras. |
+| **Flujo de caja** | Agenda de compromisos y proyección por moneda; se habilita por empresa. |
 | **Impuestos y servicios** | Obligaciones de tesorería. |
 | **Reportes** | Libro IVA, movimientos, consolidados y más. |
 
@@ -50,6 +51,7 @@ Se requiere `payments.read` para anticipos, borradores y obligaciones, y `cash_b
 - [Cheques](/procesos/tesoreria/cheques/)
 - [Tarjetas](/procesos/tesoreria/tarjetas/)
 - [Inversiones](/procesos/tesoreria/inversiones/)
+- [Flujo de caja](/procesos/tesoreria/flujo-de-caja/)
 - [Impuestos y servicios](/procesos/tesoreria/impuestos-y-servicios/)
 - [Cuentas corrientes](/procesos/tesoreria/cuentas-corrientes/)
 - [Reportes de tesorería](/procesos/tesoreria/reportes/)

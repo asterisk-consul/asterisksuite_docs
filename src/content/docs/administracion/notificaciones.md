@@ -13,7 +13,9 @@ El descarte persistente requiere aplicar la migración `20261030_notification_di
 
 El botón **Preguntar a la ayuda**, junto a la campana, abre el asistente documental contextual. La campana concentra avisos; las preguntas sobre el uso del sistema se hacen desde el asistente. Consultá [Ayuda contextual](/administracion/ayuda-contextual/) para conocer su alcance.
 
-Las asignaciones generan un aviso con el nombre de quien asignó, el registro relacionado y un acceso directo. Actualmente se notifican las asignaciones de capturas, órdenes y tareas de mantenimiento, y pedidos de venta. Podés abrirlo, ocultarlo hasta mañana o eliminarlo definitivamente. **Ocultar avisos nuevos hasta mañana** aplica el mismo plazo a todas las notificaciones nuevas.
+Las asignaciones generan un aviso con el nombre de quien asignó, el registro relacionado y un acceso directo. Actualmente se notifican las asignaciones de capturas, órdenes y tareas de mantenimiento, y pedidos de venta. Podés abrirlo, ocultarlo hasta mañana o eliminarlo definitivamente.
+
+Si tenés notificaciones sin leer, en la parte superior del panel aparece **Marcar todas como leídas**. Los avisos personales quedan en la lista y pasan a leídos, incluso los que no entran en la lista visible. El contador de la campana muestra las notificaciones sin leer y las alertas vigentes de la empresa. Para posponer los avisos nuevos, usá **Ocultar avisos nuevos hasta mañana**.
 
 ## Alertas de la empresa
 

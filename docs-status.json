@@ -2,10 +2,12 @@
   "documentedUpTo": "0.135.0-alpha",
   "lastReview": "2026-11-05",
   "app": {
-    "version": "0.184.3-alpha",
-    "date": "2026-11-28"
+    "version": "0.186.0-alpha",
+    "date": "2026-12-02"
   },
   "pending": [
+    "0.186.0-alpha",
+    "0.185.0-alpha",
     "0.184.3-alpha",
     "0.184.2-alpha",
     "0.184.1-alpha",
@@ -371,6 +373,14 @@
     "0.184.3-alpha": {
       "status": "partial",
       "note": "Actualizadas las guías de pagos y cobros con la cotización persistida y las acciones de borrador. La guía de Tareas describe el acceso compartido con CRM apagado. Quedan versiones anteriores por revisar."
+    },
+    "0.185.0-alpha": {
+      "status": "partial",
+      "note": "Documentados Acreedores y préstamos, Flujo de caja, Comisiones de venta (totales, grupos y filtros), Inversiones, permisos comerciales, bancos, pagos y cobros, tareas y notificaciones; siguen pendientes versiones anteriores al corte v0.135.0-alpha."
+    },
+    "0.186.0-alpha": {
+      "status": "partial",
+      "note": "Documentados los totales por moneda, grupos de vendedores, etiquetas, filtros seleccionables y ayuda de Comisiones de venta; siguen pendientes versiones anteriores al corte v0.135.0-alpha."
     }
   },
   "notes": "Corte calculado el 2026-10-20 comparando los cambios de asterisksuite_frontend/versiones/versions.json contra el contenido de src/content/docs/: los módulos publicados hasta 0.71.0-alpha (inversiones, libro de movimientos bancarios, gastos bancarios, clientes internos, precancelación) están descriptos; de 0.72.0-alpha en adelante casi no hay rastro en los docs, con incorporaciones puntuales en 0.76.0-alpha (variantes) y 0.82.0-alpha (circuito de compras)."

@@ -59,6 +59,21 @@ Los permisos del módulo **Documentos** tienen dos niveles:
 
 Si un rol tiene permisos generales, el sistema muestra un **aviso** y ofrece el botón **"Usar configuración por tipo de documento"**, que los quita para que el permiso dependa únicamente de los tipos seleccionados. Conviene preferir el permiso por tipo para un control más fino.
 
+### Acceso a clientes y proveedores
+
+En **Roles y permisos → Documentos** podés elegir las acciones de cada catálogo por separado:
+
+| Sección | Consultar | Crear | Editar |
+| --- | --- | --- | --- |
+| **Ventas · Clientes** | Ver clientes | Crear clientes | Editar clientes |
+| **Compras · Proveedores** | Ver proveedores | Crear proveedores | Editar proveedores |
+
+Para que **Vendedor** trabaje solo con clientes, activá **Ver clientes** y las acciones que necesite en **Ventas · Clientes**. Desactivá **Ver terceros**, **Crear terceros** y **Editar terceros** en **Maestros → Terceros** si querés limitar el acceso al catálogo y a las acciones de ventas. Los permisos generales de Terceros siguen habilitando sus acciones en los catálogos que el rol puede consultar. Revisá también los demás roles y permisos individuales del usuario. Los propietarios y administradores de la empresa conservan el acceso general.
+
+Para crear o editar una ficha, habilitá también la consulta del catálogo. Los permisos de lectura de comprobantes de compra siguen habilitando la consulta de proveedores. Una importación de terceros verifica el permiso de alta o edición de cada fila, además de **Importar terceros**.
+
+Para ocultar también **Compras**, quitá los permisos de lectura de compras y de proveedores. Revisá también **Ver documentos**, que habilita ventas y compras. Una ficha compartida sigue disponible desde **Clientes** si está registrada como cliente.
+
 ### Permisos especiales de ventas y comisiones
 
 Dos familias de permisos merecen atención al armar los roles:
