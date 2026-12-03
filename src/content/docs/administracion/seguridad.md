@@ -32,7 +32,15 @@ Reglas:
 
 ## Perfil
 
-Desde **Configuración → Perfil** (`/settings/profile`) se editan los datos del usuario.
+Desde **Configuración → Mi perfil** (`/settings/profile`) podés editar el nombre, el correo y la foto de tu cuenta en una sola ficha. Seleccioná **Guardar cambios** para guardar lo que hayas editado. Si cambiás el correo, ingresá tu contraseña actual y usá el correo nuevo en el próximo inicio de sesión.
+
+Para cambiar la foto:
+
+1. Elegí una imagen JPG, PNG, WebP o GIF de hasta 1 MB y 16 megapíxeles.
+2. Revisá la vista previa y seleccioná **Guardar cambios**.
+3. Para volver a mostrar tus iniciales, seleccioná **Quitar** y guardá el cambio.
+
+La foto pertenece a tu cuenta y se conserva al volver a iniciar sesión o cambiar de empresa. Se muestra en el menú de usuario, la lista de usuarios y en CRM, junto al responsable, los miembros y los autores. En los GIF se usa el primer cuadro.
 
 ## Mantener la sesión al iniciar
 

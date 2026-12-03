@@ -2,10 +2,16 @@
   "documentedUpTo": "0.135.0-alpha",
   "lastReview": "2026-11-05",
   "app": {
-    "version": "0.186.0-alpha",
-    "date": "2026-12-02"
+    "version": "0.187.5-alpha",
+    "date": "2026-12-03"
   },
   "pending": [
+    "0.187.5-alpha",
+    "0.187.4-alpha",
+    "0.187.3-alpha",
+    "0.187.2-alpha",
+    "0.187.1-alpha",
+    "0.187.0-alpha",
     "0.186.0-alpha",
     "0.185.0-alpha",
     "0.184.3-alpha",
@@ -381,6 +387,30 @@
     "0.186.0-alpha": {
       "status": "partial",
       "note": "Documentados los totales por moneda, grupos de vendedores, etiquetas, filtros seleccionables y ayuda de Comisiones de venta; siguen pendientes versiones anteriores al corte v0.135.0-alpha."
+    },
+    "0.187.0-alpha": {
+      "status": "partial",
+      "note": "Cambios de esta versión documentados en Cheques; versiones anteriores al corte v0.135.0-alpha siguen pendientes."
+    },
+    "0.187.1-alpha": {
+      "status": "partial",
+      "note": "Documentada la búsqueda parcial de proveedores por nombre, nombre comercial, CUIT o correo en Pagos; las versiones anteriores al corte v0.135.0-alpha siguen pendientes."
+    },
+    "0.187.2-alpha": {
+      "status": "partial",
+      "note": "La guía de Cheques documenta el emisor personalizable, la detección por CUIT o nombre y la consulta en solo lectura; siguen pendientes versiones anteriores."
+    },
+    "0.187.3-alpha": {
+      "status": "partial",
+      "note": "La guía de Acreedores incluye el comando para preparar el esquema tenant; quedan versiones anteriores pendientes."
+    },
+    "0.187.4-alpha": {
+      "status": "partial",
+      "note": "La guía de Cheques documenta el selector de estados y las preferencias por usuario y empresa; quedan pendientes versiones anteriores."
+    },
+    "0.187.5-alpha": {
+      "status": "partial",
+      "note": "La ficha renovada, sus indicadores y el resumen de stock están documentados; quedan versiones anteriores por revisar."
     }
   },
   "notes": "Corte calculado el 2026-10-20 comparando los cambios de asterisksuite_frontend/versiones/versions.json contra el contenido de src/content/docs/: los módulos publicados hasta 0.71.0-alpha (inversiones, libro de movimientos bancarios, gastos bancarios, clientes internos, precancelación) están descriptos; de 0.72.0-alpha en adelante casi no hay rastro en los docs, con incorporaciones puntuales en 0.76.0-alpha (variantes) y 0.82.0-alpha (circuito de compras)."

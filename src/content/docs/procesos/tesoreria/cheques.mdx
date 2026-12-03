@@ -9,7 +9,7 @@ sidebar:
 
 Los **cheques** administran tanto los **propios** (emitidos por la empresa) como los **de terceros** (recibidos de clientes). Se gestionan en **Tesorería → Cheques** (`/erp/treasury/checks`).
 
-La cartera general tiene **Ocultar confirmados** activado por defecto. Desactivá el interruptor que está arriba de la tabla para incluir esos cheques en los resultados. Al entrar desde un aviso de vencimiento o al revisar vínculos con pagos inactivos, la vista incluye los confirmados por defecto para que puedas gestionarlos.
+En la cartera, **Estados** permite elegir qué estados mostrar. Inicialmente se ocultan **Acreditado / debitado**, **Cancelado** y **Rechazado**; **Pendiente** y **Confirmado** permanecen visibles. La preferencia se guarda por usuario y empresa. Si filtrás la columna Estado por un estado oculto, este se vuelve visible automáticamente.
 
 ## Permisos necesarios
 
@@ -23,7 +23,7 @@ La cartera general tiene **Ocultar confirmados** activado por defecto. Desactiv�
 
 - **Número de cheque**.
 - **Banco**, **sucursal** y **número de cuenta**.
-- **Emisor** (nombre e identificación).
+- **Emisor**: en cheques de terceros se completa con la persona o empresa que lo emitió; en cheques propios se proponen la razón social y el CUIT de la empresa activa, con la opción **Cambiar** para ingresar otros datos.
 - **Monto** y **moneda**; **cotización** y **monto convertido** si es en otra moneda.
 - **Fecha de emisión** y **vencimiento**.
 - **Formato**: cheque físico o eCheq.
@@ -42,7 +42,7 @@ import { Steps } from '@astrojs/starlight/components'
 
 2. **Completá los datos**
 
-   Número, banco, emisor, monto, moneda y fechas.
+   Número, banco, monto, moneda y fechas. En un cheque de terceros, indicá el nombre del emisor y, si lo tenés, su DNI o CUIT. En un cheque propio, el emisor se completa inicialmente con los datos de la empresa activa; presioná **Cambiar** para ingresar otro nombre o DNI/CUIT si el cheque lo requiere.
 
 3. **Indicá si es propio y el formato**
 
@@ -53,6 +53,10 @@ import { Steps } from '@astrojs/starlight/components'
 4. **Guardá**
 
 </Steps>
+
+## Editar o consultar un cheque
+
+Los cheques sin pagos asociados y que todavía no fueron cobrados o debitados se pueden editar desde su ficha. Si el cheque ya está vinculado a uno o más pagos, o está liquidado, la ficha muestra sus datos y adjuntos en **solo lectura**. El aviso indica el número del pago asociado cuando está disponible. En ese estado no se pueden guardar cambios ni agregar o quitar adjuntos.
 
 ## Estados
 
@@ -120,7 +124,7 @@ Al depositar un cheque de terceros podés elegir el **destino**:
 
 ## Cómo procesar un cheque propio
 
-Un cheque propio debe estar asociado a un pago confirmado para quedar **Confirmado**. No se confirma manualmente desde la cartera. Al vencer, aparece **Procesar débito**; se requiere `checks.deposit` para registrar el débito o el pago desde caja. El débito bancario usa la cuenta elegida al crear o editar el cheque, incluida una cuenta compartida de otra empresa si estaba autorizada para **Pagos y sueldos**.
+Un cheque propio debe estar asociado a un pago confirmado para quedar **Confirmado**. No se confirma manualmente desde la cartera. Al vencer, aparece **Procesar débito**; se requiere `checks.deposit` para registrar el débito o el pago desde caja. La fecha propuesta inicialmente es el vencimiento del cheque; podés cambiarla por la fecha efectiva, que no puede ser anterior al vencimiento ni futura. El débito bancario usa la cuenta elegida al crear o editar el cheque, incluida una cuenta compartida de otra empresa si estaba autorizada para **Pagos y sueldos**.
 
 Al procesar (debitar) un cheque propio también podés elegir la **fuente**:
 
@@ -148,6 +152,7 @@ Si el banco pertenece a otra empresa, el cheque y su pago o cobro permanecen en 
 ## Reglas y validaciones
 
 - El **número**, **banco**, **emisor**, **monto** (mayor a 0), **moneda** y **fechas** son obligatorios.
+- Para evitar duplicados, no se puede registrar dos veces el mismo número para el mismo emisor. En cheques propios se usa la empresa activa como emisor. Se considera repetido si coincide el DNI/CUIT o el nombre normalizado del emisor, ignorando espacios y puntuación.
 - Para **depositar** hay que elegir una **cuenta bancaria** (activa y en la moneda del cheque).
 - Para un **eCheq recibido**, la cuenta de acreditación es obligatoria, activa y de la misma moneda. Si es compartida, la empresa titular debe autorizar **Cobros**. El concepto bancario es opcional; si se elige, debe ser de naturaleza **Crédito** y afectar el saldo. La acreditación se procesa automáticamente cada día y usa como fecha del movimiento el vencimiento del cheque.
 - Las cuentas compartidas solo se ofrecen cuando la empresa titular habilitó el uso correspondiente: **Cobros** para depositar un cheque de terceros o **Pagos y sueldos** para debitar uno propio. El depósito toma el importe disponible completo del cheque.
@@ -159,6 +164,7 @@ Si el banco pertenece a otra empresa, el cheque y su pago o cobro permanecen en 
 
 | Mensaje / síntoma | Causa | Solución |
 |---|---|---|
+| El número de cheque ya existe para el emisor | Ya hay un cheque activo con ese número y emisor. | Revisá el número, la razón social y el DNI/CUIT del emisor antes de volver a guardarlo. |
 | No puedo depositar | Falta elegir la cuenta bancaria. | Seleccioná una cuenta activa en la moneda del cheque. |
 | El monto no es válido | Es 0 o negativo. | Ingresá un monto mayor a 0. |
 | No puedo endosar/rechazar | Estado incompatible o sin permiso. | Verificá el estado y tus permisos. |

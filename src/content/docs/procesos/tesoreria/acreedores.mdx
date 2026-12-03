@@ -76,7 +76,7 @@ Cada operación admite hasta 360 cuotas y 1000 movimientos de Tesorería. Las li
 
 Antes de desplegar backend y frontend:
 
-1. Aplicar `prisma/migrations/20261128120000_creditor_loans/migration.sql` del backend en **cada base tenant**. Agrega tablas, el rol Acreedor y permisos; asigna los nuevos permisos al rol de negocio `admin`.
+1. Desde `asterisksuite_backend`, ejecutar `pnpm migrate:creditor-loans` para aplicar `prisma/migrations/20261128120000_creditor_loans/migration.sql` a las bases tenant existentes. El comando procesa una base por vez, omite las ya actualizadas y se detiene si detecta una migración parcial. Agrega tablas, el rol Acreedor y permisos; asigna los nuevos permisos al rol de negocio `admin`.
 2. Ejecutar `prisma/repairs/20261128_creditors_public_module.sql` en la **base central**. Registra el módulo en el catálogo sin activarlo automáticamente.
 3. Regenerar el cliente Prisma y desplegar el código. Habilitar el módulo para las empresas elegidas desde la configuración de módulos y revisar los permisos del usuario.
 
