@@ -2,10 +2,11 @@
   "documentedUpTo": "0.135.0-alpha",
   "lastReview": "2026-11-05",
   "app": {
-    "version": "0.187.5-alpha",
-    "date": "2026-12-03"
+    "version": "0.188.0-alpha",
+    "date": "2026-12-04"
   },
   "pending": [
+    "0.188.0-alpha",
     "0.187.5-alpha",
     "0.187.4-alpha",
     "0.187.3-alpha",

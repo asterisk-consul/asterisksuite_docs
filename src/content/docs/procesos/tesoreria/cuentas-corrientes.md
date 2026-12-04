@@ -22,7 +22,12 @@ Las **cuentas corrientes** muestran los **saldos** de cada tercero: cuánto te d
 - Filtro por **tipo de tercero**: Cliente, Proveedor o Empleado.
 - Filtro por **saldo**: positivo, negativo o en cero.
 
-La tabla muestra **tercero**, **tipo**, **última actividad** y **saldo** (en moneda base).
+La tabla muestra **tercero**, **tipo**, **última actividad** y **saldo**. Usá el selector **Moneda nativa / Dólares** en el listado o en el detalle para elegir una sola moneda de visualización.
+
+- **Moneda nativa** es la opción inicial y muestra los saldos en la moneda base configurada para la empresa.
+- **Dólares** conserva los importes registrados en USD y convierte los demás movimientos con su cotización registrada o con una cotización histórica disponible para su fecha. En esta vista, los ajustes de cambio que solo valúan el saldo en moneda base tienen efecto cero en USD.
+
+La elección se aplica a los saldos, los movimientos y las exportaciones, y se conserva al entrar desde el listado a una cuenta y volver con **Volver**. Si falta una cotización o el saldo depende de movimientos que el extracto no contiene, los importes y los saldos que no se pueden calcular se muestran con un guion. Esta consulta deja intactos los comprobantes, los pagos y la contabilidad.
 
 ## Movimientos
 
@@ -63,7 +68,9 @@ Al abrir un tercero (`/erp/treasury/current-accounts/[partyId]`), el **resumen d
 - **Detalle de la cuenta**: historial de movimientos, seleccionado por defecto al entrar.
 - **Análisis de la cuenta**: evolución y composición de los movimientos.
 
-En **Historial de movimientos**, el botón del ojo abre el detalle del movimiento. Para pagos y cobros muestra el medio utilizado, los comprobantes asociados y, si corresponde, los cheques. Al exportar el estado de cuenta a Excel, la descripción incluye el número del pago o cobro, el medio y el número del cheque cuando se utilizó.
+En el encabezado del detalle, usá los iconos **Exportar Excel** e **Imprimir**. El nombre de cada acción aparece al pasar el cursor o al enfocarla con el teclado. La planilla incluye en la descripción el número del pago o cobro, el medio y el número del cheque cuando se utilizó.
+
+En **Historial de movimientos**, el botón del ojo abre el detalle del movimiento. Para pagos y cobros muestra el medio utilizado, los comprobantes asociados y, si corresponde, los cheques.
 
 Los filtros de tipo y descripción aceptan tanto el código del movimiento como su nombre visible, por ejemplo **Pago**, **Cobro**, **A cuenta** o **Saldo inicial**.
 

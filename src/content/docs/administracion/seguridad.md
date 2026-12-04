@@ -42,6 +42,10 @@ Para cambiar la foto:
 
 La foto pertenece a tu cuenta y se conserva al volver a iniciar sesión o cambiar de empresa. Se muestra en el menú de usuario, la lista de usuarios y en CRM, junto al responsable, los miembros y los autores. En los GIF se usa el primer cuadro.
 
+:::note[Actualización del backend]
+La foto requiere la tabla `public.user_profile_avatars` en la base central de usuarios (`DATABASE_URL_PUBLIC`). Al actualizar una instalación existente, aplicá `prisma/migrations/20261203_user_profile_avatars/migration.sql` en esa base. Para una compilación local, ejecutá `pnpm exec prisma generate` y reconstruí o reiniciá el backend para que cargue el cliente de Prisma actualizado.
+:::
+
 ## Mantener la sesión al iniciar
 
 En la pantalla de inicio de sesión (`/login`), **Recordarme** define cómo se conserva la sesión:
