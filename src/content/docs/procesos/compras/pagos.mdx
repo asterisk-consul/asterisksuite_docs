@@ -22,6 +22,24 @@ En el detalle, la sección **Medio de pago utilizado** identifica los cheques vi
 
 ## Configuración previa
 
+### Anticipos y asociaciones asistidas
+
+Al elegir un proveedor para un **pago a cuenta**, un aviso compacto permite revisar sus comprobantes pendientes. Al confirmar el anticipo, podés distribuirlo entre varios documentos con **Confirmar y aplicar**, o elegir **Confirmar sin aplicar**. La confirmación y la aplicación se guardan en la misma transacción: si falla una asociación, no se confirma ese intento.
+
+Al cargar una factura de compra, **Revisar anticipos** muestra los saldos disponibles del proveedor. Guardar el borrador no los consume. En la confirmación se propone una distribución por antigüedad, editable, con el pendiente de la factura después de aplicar. Podés quitar toda la distribución para confirmar sin consumir anticipos.
+
+Desde la cuenta corriente, **Resolver asociaciones** permite aplicar saldos a documentos confirmados. Aplicar no genera otro movimiento bancario o de caja: disminuye el disponible del anticipo y el pendiente del documento. Se conservan la fecha original del pago y el historial de sus asociaciones. Cada importe se muestra con su moneda; ARS/USD requiere una cotización histórica válida en el anticipo o el documento.
+
+El seguimiento distingue **Esperando comprobantes**, **Listo para asociar**, **Aplicado parcialmente**, **Reservado para futuras facturas** y **En revisión**. Los anticipos completos dejan de aparecer como disponibles. Para reservar se exige motivo y fecha de revisión futura; al llegar ese día vuelve a estar disponible. Los registros en revisión requieren habilitarlos expresamente antes de aplicar.
+
+En **Resumen de tesorería → Pendientes de tesorería → Recordatorios de anticipos**, OWNER/ADMIN con permiso de edición puede encender o apagar los avisos y elegir entre 1 y 365 días (inicialmente 7). El plazo comienza cuando la revisión horaria detecta documentos compatibles, no desde la fecha del pago. La campanita mantiene un aviso por anticipo y destinatario, permite posponerlo hasta mañana y lo retira cuando deja de ser resoluble o se aplica por completo. Se avisa a quien lo creó si mantiene acceso; si ya no pertenece a la empresa, a hasta dos administradores habilitados. No envía WhatsApp.
+
+Ver anticipos requiere `payments.read`; aplicarlos o cambiar su seguimiento requiere `payments.update` y acceso de lectura a los documentos. Confirmar sigue requiriendo el permiso de confirmación correspondiente.
+
+:::note[Instalación en empresas existentes]
+Se requiere la migración tenant `20261208_advance_assistance`. No modifica la base pública ni necesita nuevos permisos de seed. Desde el backend, con `DATABASE_URL_BASE` configurada, ejecutar para cada base de empresa: `pnpm exec tsx src/scripts/apply-advance-assistance-migration.ts nombre_db`. Después regenerar Prisma, compilar y reiniciar el backend y desplegar el frontend. El script no regulariza datos históricos; **En revisión** excluye un anticipo de sugerencias hasta que se corrija.
+:::
+
 - **Caja abierta** (efectivo), **cuenta bancaria** (transferencia), **cheques** o **tarjetas** según el medio.
 - Las **facturas de compra** deben estar **confirmadas**.
 

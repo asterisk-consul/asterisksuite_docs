@@ -18,6 +18,10 @@ Las **cuentas corrientes** muestran los **saldos** de cada tercero: cuánto te d
 
 ## Vistas y filtros
 
+Si el tercero tiene anticipos con saldo, aparece un aviso compacto y **Resolver asociaciones**. El asistente muestra los anticipos y los documentos pendientes, sus monedas y su seguimiento. Podés distribuir un anticipo entre varios documentos, reservarlo para futuras facturas con motivo y fecha, o marcarlo **En revisión**. Los anticipos ya aplicados completamente desaparecen del disponible.
+
+La asociación conserva el historial y la fecha del pago; no agrega otra entrada o salida de dinero. El documento reduce su pendiente y deja de aparecer entre los pendientes al quedar saldado. Ver requiere `payments.read`; asociar requiere además `payments.update` y acceso a los comprobantes. El recordatorio de campanita se configura desde los pendientes del resumen de tesorería. Más detalles en [Anticipos y asociaciones asistidas](/procesos/compras/pagos/#anticipos-y-asociaciones-asistidas).
+
 - Pestañas **Activas** e **Historial**.
 - Filtro por **tipo de tercero**: Cliente, Proveedor o Empleado.
 - Filtro por **saldo**: positivo, negativo o en cero.
