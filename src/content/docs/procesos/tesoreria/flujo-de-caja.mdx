@@ -7,24 +7,47 @@ El módulo **Flujo de caja** reúne vencimientos previstos para ayudar a planifi
 
 ## Vistas
 
-- **Agenda** muestra un calendario mensual y el detalle de los compromisos del día. Incluye filtros por moneda y dirección (ingresos o egresos).
-- **Proyección** muestra los movimientos previstos y el saldo estimado de cada fecha dentro del período.
+- **Agenda** muestra un calendario mensual con filtros por moneda y dirección (ingresos o egresos). Seleccioná un día para ir a su detalle. Usá **Volver al calendario** para elegir otra fecha.
+- **Proyección** muestra el saldo de partida y los días con movimientos previstos. Seleccioná una fila para ver el saldo al inicio y al cierre previsto del día, junto con cada ingreso y egreso que compone sus importes. El nombre de un movimiento abre su documento, cheque, obligación o préstamo cuando está disponible. La vista destaca la primera fecha con saldo proyectado negativo en la moneda seleccionada.
+- **Por revisar** reúne comprobantes sin fecha, compromisos vencidos con saldo pendiente y registros sin parte interesada. El número de la pestaña responde a la moneda y el filtro de ingresos o egresos.
 - El período puede abarcar hasta 366 días. La vista consulta los saldos actuales de las cajas y cuentas bancarias a las que el usuario tiene acceso.
 
 La proyección se calcula por moneda: saldo actual más ingresos previstos menos egresos previstos. No convierte monedas ni presenta un total que las mezcle. Los importes previstos son informativos; consultar la agenda no registra pagos, cobros ni otros movimientos.
 
-## Fuentes y criterios
+## Programar el cobro o pago de un comprobante
 
-La agenda incorpora obligaciones de Tesorería con vencimiento, cuotas pendientes de préstamos habilitados, cheques pendientes según su vencimiento o fecha de acreditación y saldos abiertos de facturas de venta/compra y saldos iniciales.
+En el detalle del documento, abrí **Cobro previsto** o **Pago previsto**, según corresponda. El signo **?** junto al botón explica para qué se usa la fecha. También podés usar **Programar** en **Por revisar** o **Reprogramar** en la agenda. Elegí la fecha y guardá. Si cambia el acuerdo, editá la fecha o usá **Quitar fecha** para devolver el pendiente a **Por revisar**.
+
+En ventas, la opción **El cobro se puede aplicar a** del circuito guardado en la operación define dónde programar el cobro:
+
+| Circuito | Dónde se programa el cobro |
+| --- | --- |
+| Factura | En cada factura habilitada para cobro, por su saldo pendiente. |
+| Orden de venta | En la OV, por el saldo de la operación. |
+| OV o factura | En la OV, por el saldo único de la operación, incluidos los cobros y las notas de crédito asociados. |
+
+Las ventas sin operación comercial guardada usan la configuración de cobro del tipo documental. Los saldos iniciales y las facturas de compra se programan desde sus propios comprobantes.
+
+La fecha se puede cargar desde el borrador o después de confirmar el comprobante. Sirve para la agenda y la proyección. La fecha de emisión, los impuestos y los movimientos de dinero se gestionan desde sus circuitos habituales.
+
+- El día elegido se proyecta el saldo pendiente en su moneda. Los pagos, cobros y notas de crédito aplicables reducen ese importe.
+- Los compromisos con fecha anterior al período consultado quedan fuera de sus totales. Los vencidos con saldo disponible para cobrar o pagar se consultan en **Por revisar**.
+- Con **Mostrar aviso en la campanita** activo, un comprobante confirmado con saldo pendiente genera un aviso visible desde la fecha elegida a quienes pueden consultar el documento y el flujo. El aviso sale de la lista al saldarlo, quitar la fecha, desactivar el aviso o reprogramarlo para más adelante.
+- Para cambiar la fecha se requiere **Editar pagos** (`payments.update`) además del acceso al comprobante y a Flujo de caja. Los administradores y titulares de la empresa también pueden hacerlo. Con el módulo desactivado, la acción y los avisos quedan ocultos.
+
+## Otras fuentes de fechas
 
 - Las obligaciones con importe no confirmado se identifican como **Estimado**.
-- Los cheques propios se proyectan como egreso en su fecha de débito; los de terceros, como ingreso en su fecha prevista de acreditación.
-- Las facturas sin vencimiento disponible aparecen en **Pendientes sin vencimiento**. No se les asigna una fecha supuesta y no forman parte de la curva diaria.
-- Cuando una obligación está vinculada a una factura, se muestra la obligación como fecha prevista y no se repite esa factura en la sección sin vencimiento.
-- Las facturas canceladas, en borrador o sin saldo pendiente no se incluyen.
+- Las obligaciones se vencen según la fecha cargada en **Tesorería → Impuestos y servicios**. Las recurrencias usan el día de vencimiento configurado.
+- Los cheques propios se proyectan como egreso en su fecha de débito o, si todavía no se registró, en el vencimiento. Los de terceros, como ingreso en su fecha de depósito o acreditación y, si todavía no se definió, en el vencimiento. El vencimiento se carga al crear o editar el cheque.
+- Las cuotas de acreedores usan el calendario generado desde el **Primer vencimiento** de la deuda.
+- Cuando una obligación pendiente está vinculada a una factura, la agenda usa el vencimiento de la obligación. Para cambiarlo, abrí **Tesorería → Impuestos y servicios**.
+- Los comprobantes anulados, en borrador o sin saldo pendiente quedan fuera de la proyección.
 
 ## Disponibilidad y límites
 
 Si no aparece en el menú, verificá que **Flujo de caja** esté habilitado para la empresa y que el usuario tenga **Ver pagos**. Si el módulo Acreedores y préstamos está deshabilitado, sus cuotas no se consultan. La pantalla avisa si una consulta alcanzó su límite de registros; en ese caso acotá el período o revisá los registros fuente.
+
+Para usar fechas de compromiso en una empresa existente, aplicá la migración de compromisos de flujo de caja en la base tenant de esa empresa.
 
 El flujo de caja es una herramienta de planificación operativa. No reemplaza la conciliación bancaria ni los reportes contables; los saldos proyectados dependen de la calidad de los vencimientos e importes de origen.

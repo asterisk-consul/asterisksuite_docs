@@ -18,9 +18,19 @@ Las **cuentas corrientes** muestran los **saldos** de cada tercero: cuánto te d
 
 ## Vistas y filtros
 
-Si el tercero tiene anticipos con saldo, aparece un aviso compacto y **Resolver asociaciones**. El asistente muestra los anticipos y los documentos pendientes, sus monedas y su seguimiento. Podés distribuir un anticipo entre varios documentos, reservarlo para futuras facturas con motivo y fecha, o marcarlo **En revisión**. Los anticipos ya aplicados completamente desaparecen del disponible.
+Si el tercero tiene anticipos con saldo, aparece un aviso compacto y **Resolver asociaciones**. El asistente muestra los anticipos y los documentos pendientes, sus monedas y su seguimiento. Podés distribuir un anticipo entre varios documentos, reservarlo para futuras facturas con motivo y fecha, o marcarlo **En revisión**. Los anticipos ya aplicados completamente desaparecen del disponible. También aparecen pagos o cobros normales confirmados que todavía no tienen ningún documento asociado; se pueden imputar a varios documentos desde esta cuenta. Los movimientos con retenciones o que ya tengan alguna asociación quedan fuera de esta ayuda.
 
 La asociación conserva el historial y la fecha del pago; no agrega otra entrada o salida de dinero. El documento reduce su pendiente y deja de aparecer entre los pendientes al quedar saldado. Ver requiere `payments.read`; asociar requiere además `payments.update` y acceso a los comprobantes. El recordatorio de campanita se configura desde los pendientes del resumen de tesorería. Más detalles en [Anticipos y asociaciones asistidas](/procesos/compras/pagos/#anticipos-y-asociaciones-asistidas).
+
+### Cerrar diferencias de comprobantes
+
+Desde **Acciones de cuenta → Cerrar diferencias de comprobantes**, podés ajustar el remanente de un saldo inicial a pagar o cobrar, una factura o una orden de venta que ya tenga un pago aplicado. Si el circuito cobra sobre factura, se ofrece la factura. Si cobra sobre OV o admite ambas bases para la misma operación, se ofrece la OV una sola vez. Los saldos iniciales se consultan por separado.
+
+OWNER/ADMIN configura un porcentaje restante y un importe máximo por moneda. El pendiente del comprobante debe cumplir ambos límites. Elegí el comprobante y confirmá el importe con fecha y motivo. **Cerrar diferencias de comprobantes** afecta solo el pendiente del documento. El ajuste aparece en **Ajustes del comprobante**, donde OWNER/ADMIN puede revertirlo. La cuenta corriente conserva su saldo.
+
+Cuando también corresponde corregir la cuenta, usá **Acciones de cuenta → Registrar ajuste de saldo**. Indicá el saldo correcto y, si el ajuste reduce el saldo, abrí **Asociar remanentes de comprobantes**. Podés seleccionar varios comprobantes elegibles si el total aplicado cabe en la reducción. Los importes en otra moneda se valúan con la cotización registrada en cada comprobante. Al confirmar, se guarda un solo movimiento en la cuenta corriente y se saldan los comprobantes seleccionados. OWNER/ADMIN puede quitar ese movimiento desde el historial para restituir el saldo y las aplicaciones vigentes.
+
+Ambas acciones conservan los importes pagados o cobrados y se reflejan en los pendientes del flujo de caja. En empresas existentes, aplicá la migración tenant `20261209_document_balance_adjustments` antes de desplegar el cambio. Los ajustes históricos conservan su vínculo original.
 
 - Pestañas **Activas** e **Historial**.
 - Filtro por **tipo de tercero**: Cliente, Proveedor o Empleado.
@@ -62,6 +72,8 @@ Desde su movimiento en el detalle de la cuenta corriente podés abrir el saldo i
 Desde **Acciones de cuenta → Registrar retención** podés cargar retenciones sugeridas por el motor fiscal o agregarlas manualmente. Está disponible para clientes, proveedores y entidades habilitadas. Se registra la retención en el módulo fiscal y se descuenta de la cuenta corriente; no crea un pago o cobro ni genera movimientos de caja o banco.
 
 La moneda y el tipo de cambio se informan igual que en pagos y cobros. Si la retención se aplica al **saldo inicial**, el sistema también aumenta el importe pagado de ese documento y reduce su pendiente convertido a la moneda del saldo inicial. Si no seleccionás el saldo inicial, el movimiento afecta solo la cuenta corriente y el registro fiscal.
+
+Si una retención activa ya fue registrada pero quedó sin documento, usá **Acciones de cuenta → Imputar retenciones existentes** (`treasury.current_accounts.create`). Elegí la factura o el saldo inicial y seleccioná las retenciones libres que correspondan. El sistema aumenta el importe aplicado al documento, conserva el movimiento original de la retención y no vuelve a mover caja ni banco. No se ofrecen retenciones en borrador, ya imputadas o incluidas en un pago que ya tiene comprobantes asociados.
 
 Las retenciones practicadas aparecen entre las retenciones pendientes de asociar a un VEP. Las retenciones sufridas se muestran en la vista **Sufridas** del módulo fiscal.
 

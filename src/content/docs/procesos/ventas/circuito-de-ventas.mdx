@@ -50,6 +50,7 @@ Al guardar, se **sincronizan** los indicadores de las OV y facturas de venta, y 
 ## Reglas y consideraciones
 
 - La base de deuda y aplicación de cobros queda guardada en cada **nueva OV**; las condiciones de entrega se actualizan también en las OV que todavía no tienen remito.
+- La [agenda de Flujo de caja](/procesos/tesoreria/flujo-de-caja/#programar-el-cobro-o-pago-de-un-comprobante) usa la base de cobro guardada en cada operación. Cuando se admite cobrar sobre OV o factura, la fecha se programa en la OV y la proyección toma una sola vez el saldo de la venta.
 - Si exigís un porcentaje cobrado, una OV solo queda **Lista para despacho** cuando alcanza ese porcentaje. Con un requisito del 100 %, debe estar cobrada por completo.
 - Cuando el circuito registra la deuda y los cobros en la OV, su detalle muestra **Cobrado**, **Cobro parcial** o **Pendiente de cobro**. Este indicador es independiente del estado de entrega/despacho; si la deuda se registra desde la factura, la OV no muestra estado de cobro.
 - Si la dirección es obligatoria, se exige al crear, editar y confirmar una OV; contacto, teléfono, fecha, horario, transporte e instrucciones siguen siendo opcionales. Si la dirección es opcional y el aviso está activo, se pide confirmación cuando todos esos campos están vacíos tanto al guardar como al confirmar.
