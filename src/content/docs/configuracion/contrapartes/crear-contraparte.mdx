@@ -39,7 +39,7 @@ Permite dar de alta y editar cualquier **contraparte** (tercero) del sistema, ju
    - **Contactos** — personas de contacto (nombre, apellido, rol, teléfono, email).
    - **Cuentas Bancarias** — CBU, alias, banco, tipo de cuenta, moneda, titular y cuenta predeterminada.
    - **Datos Laborales** (si es Empleado): puesto, sector, fecha de ingreso, sueldo, si es vendedor y comisión.
-   - **Participación** (si es Socio): porcentaje de participación.
+   - **Participación** (si es Socio): porcentaje, fecha desde la que rige y habilitación como vendedor.
 
 4. **Guardá**
 
@@ -53,17 +53,19 @@ Los formularios de **Terceros**, **Clientes**, **Proveedores**, **Empleados** y 
 
 Al crear o editar un empleado o socio desde **RR. HH.**, también se guarda la ficha común de la contraparte. Luego aparece en **Terceros** con el tipo correspondiente; si la ficha ya estaba abierta, al volver a la lista se actualiza desde el servidor.
 
-Cuando el tipo es **Socio**, desde cualquiera de las dos rutas se editan el perfil (socio/inversionista), la participación y la habilitación como vendedor con su comisión. Los cambios quedan reflejados tanto en **Terceros** como en **RR. HH. → Socios**.
+Cuando el tipo es **Socio**, desde cualquiera de las dos rutas se editan el perfil (socio/inversionista), la participación, su fecha de vigencia y la habilitación como vendedor con su comisión. La fecha define desde qué OVs se calcula la participación. Al cambiarla o cargar un porcentaje nuevo, se incluyen las OVs activas desde esa fecha que todavía no están incluidas en un vale no anulado; los vales ya generados conservan su historial. Los porcentajes existentes al instalar esta mejora comienzan a regir desde la fecha de migración para evitar liquidaciones históricas inesperadas; si corresponde, se puede elegir una fecha anterior en la ficha. Las OVs nuevas también respetan la fecha. La habilitación como acreedor aparece dentro de la pestaña **Participación**. Los cambios quedan reflejados tanto en **Terceros** como en **RR. HH. → Socios**.
+
+La participación del socio y la comisión de vendedor son conceptos separados. Si una persona tiene ambos roles, puede cobrar los dos; si no está habilitada como vendedor, igualmente puede liquidar la participación societaria. Al crear una OV, el sistema propone como vendedor al empleado vinculado al usuario actual y, si no corresponde, al socio vendedor vinculado.
 
 ## Roles y rol doble
 
-Un tercero puede cumplir **varios roles** además de su tipo principal. Un **empleado o socio** también puede ser **cliente interno**.
+Un tercero puede cumplir **varios roles** además de su tipo principal. Un **empleado o socio** también puede ser **cliente interno**. La columna **Tipo** muestra cada rol activo con su propio badge; si el empleado o socio está habilitado para vender, también muestra **Vendedor**.
 
 1. En la ficha del empleado o socio, buscá **Habilitar como cliente interno** en **Datos Laborales** o **Participación**, respectivamente.
-2. Al activarlo y guardar, la contraparte suma el rol **Cliente**.
+2. Al activarlo, el formulario abre la pestaña **Impuestos** para que indiques la condición de IVA antes de guardar.
 3. Desde ese momento aparece **también en las listas de clientes**: se le puede vender, facturar, asignar precios por cliente y llevar su cuenta corriente.
 
-Al habilitar el rol de cliente también se solicita la condición frente al IVA en la pestaña **Impuestos**, porque la ficha podrá usarse para emitir comprobantes.
+Si **Acreedores** está habilitado y la persona cuenta con permisos para gestionarlo, aparece **Habilitar como acreedor** en **Participación** para socios, en **Datos Laborales** para empleados y en **Datos básicos** para los demás tipos. Al vincular una ficha existente desde el módulo **Acreedores**, se activa el mismo rol y el interruptor aparece marcado al volver a editarla. No se crea otra ficha.
 
 Esto permite **una sola ficha** (un solo CUIT/identificación) compartiendo direcciones, contactos y cuentas, pero usándose como cliente, proveedor, empleado o socio según los roles activos.
 
@@ -78,7 +80,7 @@ El **número de documento** se valida según el tipo:
 
 Si el documento no respeta el formato, el sistema no permite guardar.
 
-La comparación del documento ignora espacios, guiones y otros separadores. La del nombre ignora mayúsculas y espacios repetidos. Si aparece un duplicado, buscá y editá la ficha existente o asignale el rol que corresponda; no crees otra ficha para la misma persona o empresa. La validación también se aplica al editar y desde las altas de RRHH. Los registros duplicados históricos no se eliminan automáticamente.
+La comparación del documento ignora espacios, guiones y otros separadores. La del nombre ignora mayúsculas y espacios repetidos. Si aparece un duplicado, buscá y editá la ficha existente o asignale el rol que corresponda; no crees otra ficha para la misma persona o empresa. La validación también se aplica al editar y desde las altas de RRHH. Los registros duplicados históricos no se eliminan automáticamente. Si editás una ficha histórica duplicada sin cambiar su nombre, vas a poder guardar los demás cambios; un nombre nuevo o modificado sigue sujeto a la validación de duplicados.
 
 ## Cómo editar
 
@@ -92,13 +94,13 @@ La comparación del documento ignora espacios, guiones y otros separadores. La d
 - Para guardar un **Cliente** o **Proveedor**, también es obligatoria la condición frente al IVA: Responsable Inscripto, Monotributista, Consumidor Final o Exento. Elegí la condición real del tercero; el sistema no la completa automáticamente como Consumidor Final.
 - La condición del tercero se usa para validar la letra de la factura según la [matriz vigente de ARCA](https://www.arca.gob.ar/facturacion/regimen-general/comprobantes.asp). Si la empresa emisora es Responsable Inscripto, corresponde letra A cuando el receptor es Responsable Inscripto o Monotributista, y letra B cuando es Consumidor Final o Exento. Si el emisor es Monotributista o Exento, corresponde letra C.
 - La condición frente al IVA no determina por sí sola el importe del impuesto: el cálculo depende de los impuestos configurados en los productos y del tipo de documento.
-- El nombre o razón social no puede coincidir con otra parte interesada de la misma empresa, aunque ninguna tenga documento.
+- Al crear una ficha o cambiar su nombre, la razón social no puede coincidir con otra parte interesada de la misma empresa, aunque ninguna tenga documento. Guardar otros campos sin cambiar el nombre de una ficha existente no vuelve a bloquearse por duplicados históricos.
 - Para Empleado y Socio, el nombre se separa en **nombre** y **apellido**.
 - El **documento** debe cumplir el formato del tipo seleccionado.
 - Un CUIT, CUIL o documento normalizado no puede repetirse entre partes interesadas, empleados y socios.
 - Al crear un **Empleado**, el sistema crea automáticamente su registro de empleado.
 - Al crear un **Socio**, se crea su registro de participación.
-- Los roles adicionales (por ejemplo, **Cliente** en un empleado) se guardan por separado y se pueden activar/desactivar.
+- Los roles adicionales (por ejemplo, **Cliente** en un empleado o **Acreedor** en un socio) se guardan por separado y se pueden activar/desactivar según módulo y permisos.
 - Las **direcciones**, **contactos** y **cuentas** se reemplazan al guardar la edición.
 
 ## Problemas frecuentes

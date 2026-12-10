@@ -44,6 +44,20 @@ Plazo fijo y Fondo/FIMA tienen flujos de liquidación o rescate. Una constituci�
 - Para **fondos**: **valor de cuotaparte inicial** y **unidades**.
 - **Referencia** y **notas**.
 
+## Consultar la cartera
+
+La parte superior resume el **valor actual**, el **capital** y el **rendimiento devengado**, separados por moneda. Si hay plazos fijos próximos a vencer, aparece un acceso directo a cada inversión para revisar su liquidación.
+
+En **Cartera** podés buscar por nombre o institución y combinar los filtros de **tipo** y **moneda** con estos estados:
+
+- **Pendientes**: inversiones activas, vencidas pendientes de liquidación y rescates solicitados.
+- **Vencidas**: plazos fijos que llegaron al vencimiento y todavía no se liquidaron.
+- **Borradores**: inversiones que todavía no se constituyeron.
+- **Cerradas**: inversiones rescatadas, renovadas o canceladas.
+- **Todas**: incluye borradores, inversiones en curso y cerradas.
+
+Al abrir una inversión, **Resumen**, **Movimientos** e **Historial de valuaciones** quedan separados en pestañas. El historial de valuaciones se muestra para los fondos/FIMA.
+
 ## Cómo constituir una inversión
 
 <Steps>
@@ -54,7 +68,7 @@ Plazo fijo y Fondo/FIMA tienen flujos de liquidación o rescate. Una constituci�
 
 2. **Completá los datos base**
 
-   Elegir el **tipo** y completar nombre, institución, moneda y cuenta de origen.
+   Elegir el **tipo** y completar nombre, institución, moneda y cuenta de origen. Los selectores de cuenta muestran el saldo disponible completo debajo del nombre.
 
 3. **Definí capital y rendimiento**
 
@@ -66,7 +80,7 @@ Plazo fijo y Fondo/FIMA tienen flujos de liquidación o rescate. Una constituci�
 
 5. **Guardá**
 
-   La confirmación **debita el capital** de la cuenta bancaria.
+   La confirmación **debita el capital** de la cuenta de origen. El aviso muestra el importe debitado y el saldo disponible de esa cuenta, con un enlace para abrirla en **Bancos**.
 
 </Steps>
 
@@ -78,7 +92,8 @@ El sistema calcula el **interés estimado** y el **valor al vencimiento** a part
 |---|---|
 | **Activa** | Constituida y en curso. |
 | **Vencida por liquidar** | Llegó el vencimiento, pendiente de acreditación. |
-| **Rescatada** | Rescatada/liquidada. |
+| **Liquidada** | El plazo fijo se cerró y se registró la acreditación. |
+| **Rescatada** | Se rescataron todas las cuotapartes del fondo. |
 | **Renovada** | Renovada. |
 | **Cancelada** | Cancelada. |
 
@@ -86,7 +101,9 @@ El sistema calcula el **interés estimado** y el **valor al vencimiento** a part
 
 - **Actualizar valuación** (fondos).
 - **Rescatar / liquidar / renovar** según corresponda.
+- Para recuperar el capital y los intereses de un plazo fijo, elegí **Acreditar capital e intereses** al liquidarlo. El plazo queda cerrado y se acredita el importe neto en la cuenta seleccionada. La confirmación permite abrir esa cuenta en **Bancos**. En un rescate de Fondo/FIMA se acredita el importe de las cuotapartes que rescataste.
 - El **rescate anticipado** de una inversión precancelable usa la **TNA de precancelación** para el interés acumulado hasta la fecha.
+- En una liquidación o rescate, los gastos y retenciones opcionales se descuentan del importe bruto acreditado. El selector solo muestra conceptos bancarios activos con **Disponibilidad → Liquidaciones** habilitada. Si no aparecen, un administrador puede activarla en **Tesorería → Conceptos bancarios**.
 
 ## Reglas y validaciones
 
