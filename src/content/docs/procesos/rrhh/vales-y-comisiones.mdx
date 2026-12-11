@@ -81,7 +81,7 @@ La participación societaria se calcula aparte de la comisión por venta. Cada n
 
 1. **Elegí el período**
 
-   En el selector **Período** (formato `AAAA-MM`) se listan las Órdenes de Venta del mes con su **total**, su avance de **cobro** y los **vendedores** asignados. Solo los socios activos vinculados a una contraparte y habilitados como vendedores se pueden asignar; la participación societaria también se calcula para socios que no venden.
+   En el selector **Período** (formato `AAAA-MM`) se listan las Órdenes de Venta del mes con su **total**, su avance de **cobro** y los **vendedores** asignados. Si la OV ya tiene un vendedor asociado, la bandeja lo muestra como sugerencia y lo precarga con el porcentaje y la regla guardados en la OV. Si no hay vendedor asociado, la asignación comienza vacía. Solo los socios activos vinculados a una contraparte y habilitados como vendedores se pueden asignar; la participación societaria también se calcula para socios que no venden.
 
 2. **Abrí el documento**
 
@@ -90,7 +90,7 @@ La participación societaria se calcula aparte de la comisión por venta. Cada n
 3. **Cargá los vendedores**
 
    En el modal **Asignar vendedores** se pueden agregar varios vendedores con **Agregar vendedor**. Para cada uno:
-   - **Vendedor** (empleado o socio; se precargan la tasa y la regla de su ficha).
+   - **Vendedor** (empleado o socio; la OV asociada se precarga con sus datos y los demás vendedores toman por defecto la tasa y regla de su ficha).
    - **Participación %**: porcentaje de la venta sobre el que se calcula la comisión de este vendedor. Es independiente por vendedor; varios pueden tener 100%.
    - **Comisión %** (ajustable por documento).
    - **Se devenga al**: **Facturar** o **Cobrar**.
@@ -106,6 +106,7 @@ La participación societaria se calcula aparte de la comisión por venta. Cada n
 La pestaña **Devengadas y liquidación** muestra, para el período elegido:
 
 - **Base acumulada por vendedor/socio**, comisiones pendientes y participación societaria pendiente, separadas por moneda.
+- La comisión usa el neto sin IVA de los productos comisionables. Los renglones no comisionables quedan fuera. Cuando se liquida **al facturar**, se consideran los productos de las facturas vinculadas; cuando se liquida **al cobrar**, los cobros determinan qué proporción de la base neta ya se devengó.
 - Por cada persona: documentos, **base alcanzada**, tasa, regla y monto devengado, con la participación societaria diferenciada de la comisión del vendedor.
 - El botón **Generar vale** crea un Vale **COMISION** en estado **Borrador** con los conceptos pendientes de esa persona y moneda (permiso `commissions.settle`). Comisión y participación se suman en el importe del Vale, pero permanecen separadas en su detalle. No lo confirma: después se confirma como cualquier otro Vale. Para un socio, queda asociado a su contraparte como remuneración; no altera sus aportes disponibles.
 
@@ -131,7 +132,7 @@ La pestaña **Devengadas y liquidación** muestra, para el período elegido:
 - Cada vendedor puede tener una participación de hasta **100%** de la venta. No se exige que las participaciones sumen 100% entre vendedores y no se puede repetir la misma persona del mismo tipo.
 - La base acumulada suma la base asignada a cada vendedor. Si dos vendedores tienen 100%, la misma OV se cuenta una vez para cada uno.
 - En nuevas OV, los vendedores, la participación, la **comisión %** y la regla (Facturar/Cobrar) se copian de Circuito de ventas. Para asignaciones manuales, empleados y socios habilitados precargan la tasa y regla de su ficha. Los valores se pueden ajustar por documento.
-- La participación societaria se asigna a socios activos con porcentaje configurado al crear nuevas OV; no se agrega retroactivamente a órdenes existentes. La base elegida queda guardada en cada OV.
+- La participación societaria se asigna a socios activos con porcentaje configurado a las nuevas OV. Al modificar la fecha de vigencia, también se actualizan las OV activas alcanzadas desde esa fecha que todavía no están incluidas en un vale no anulado. Los vales generados conservan su historial.
 - Las comisiones y la participación no se mezclan entre monedas; se muestran y liquidan en vales separados por moneda.
 
 ## Problemas frecuentes

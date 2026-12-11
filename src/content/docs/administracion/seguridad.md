@@ -34,6 +34,8 @@ Reglas:
 
 Desde **Configuración → Mi perfil** (`/settings/profile`) podés editar el nombre, el correo y la foto de tu cuenta en una sola ficha. Seleccioná **Guardar cambios** para guardar lo que hayas editado. Si cambiás el correo, ingresá tu contraseña actual y usá el correo nuevo en el próximo inicio de sesión.
 
+En la misma pantalla, **Preferencias de interfaz** permite elegir cuatro escalas (S, M, L y XL). El tamaño modifica los textos y acompaña el tamaño de botones, badges y controles. También podés elegir el menú lateral **Fijo** o **Superpuesto**; en este último modo, el menú desaparece al cerrarse y el logo cuadrado de Asterisk, centrado en el encabezado, lo abre al pasar el cursor o al tocarlo. El botón de panel junto al título permite abrirlo o cerrarlo. Al elegir una sección, una transición muestra únicamente sus opciones; podés volver un nivel con la flecha. Al elegir una opción final, el panel se cierra. También podés cerrarlo tocando el fondo. Estas preferencias se guardan automáticamente para tu usuario en el navegador actual.
+
 Para cambiar la foto:
 
 1. Elegí una imagen JPG, PNG, WebP o GIF de hasta 1 MB y 16 megapíxeles.

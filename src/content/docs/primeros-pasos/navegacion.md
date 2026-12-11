@@ -16,10 +16,11 @@ El sistema es **multi-empresa**: siempre trabajás dentro de una **empresa activ
 ## Menú y accesos
 
 - El **menú lateral** agrupa los módulos por área (ERP, Stock, Logística, etc.).
-- Cuando están disponibles para tu empresa y tus permisos, **Tareas** aparece debajo de **Tesorería** y **Reportes** debajo de **Stock**.
+- Cuando están disponibles para tu empresa y tus permisos, **Tareas** aparece debajo de **Tesorería** y **Reportes** debajo de **Stock**. **Tareas** abre directamente [Todos los tableros](/procesos/tareas/#inicio-del-crm-y-selección-de-tableros).
 - Al seleccionar una sección con subopciones, se abre su primera página disponible; por ejemplo, **Configuración** abre el **Centro de configuración**. Las páginas sin subopciones abren directamente su destino. Las opciones se filtran según los permisos del usuario.
-- El botón con el ícono de panel está en el encabezado de la página, junto al título. En pantallas amplias cambia el menú lateral entre la vista completa y la vista compacta de íconos; en pantallas pequeñas abre o cierra el menú. Al pasar el cursor o enfocarlo, el tooltip indica la acción disponible.
+- En modo **Fijo**, el menú lateral permanece visible en pantallas amplias y se puede abrir o cerrar desde el encabezado en pantallas pequeñas.
 - El **Centro de configuración** (`/settings`) reúne todos los parámetros.
+- En **Mi perfil → Preferencias de interfaz** podés ajustar la escala de texto y el modo del menú lateral. En modo **Superpuesto**, el menú desaparece al cerrarse y el logo cuadrado del encabezado lo abre al pasar el cursor o al tocarlo. El botón de panel junto al título de cada página permite abrirlo o cerrarlo. Al elegir una sección con submenús, el panel muestra solo sus opciones con una transición; usá la flecha de volver para subir un nivel. El panel se cierra al elegir una opción final.
 - El buscador global se abre con **Ctrl+K** (o **⌘+K** en Mac). Busca las páginas de forma recursiva, agrupa los resultados por módulo y muestra la sección de origen para distinguir destinos con nombres iguales, como **Comprobantes**. También encuentra palabras aunque se escriban sin tilde y solo ofrece páginas permitidas para tu rol.
 - Cuando existe una pantalla anterior dentro de la aplicación, la barra superior muestra **Volver** y podés usar **Esc**. Si estás escribiendo o hay un diálogo, menú o selector abierto, **Esc** actúa primero sobre ese contexto y no cambia de página.
 
