@@ -6,16 +6,28 @@
 
 | | |
 | --- | --- |
-| Última versión de la app | **v0.195.0-alpha** (2026-12-11) |
+| Última versión de la app | **v0.196.0-alpha** (2026-12-12) |
 | Documentación al día hasta | **v0.135.0-alpha** |
 | Última revisión de docs | 2026-11-05 |
-| Versiones pendientes de revisar | **116** (0.195.0-alpha, 0.194.1-alpha, 0.194.0-alpha, 0.193.1-alpha, 0.193.0-alpha, 0.192.0-alpha, 0.191.2-alpha, 0.191.1-alpha, 0.191.0-alpha, 0.190.0-alpha, 0.189.0-alpha, 0.188.0-alpha, 0.187.5-alpha, 0.187.4-alpha, 0.187.3-alpha, 0.187.2-alpha, 0.187.1-alpha, 0.187.0-alpha, 0.186.0-alpha, 0.185.0-alpha, 0.184.3-alpha, 0.184.2-alpha, 0.184.1-alpha, 0.184.0-alpha, 0.183.13-alpha, 0.183.12-alpha, 0.183.11-alpha, 0.183.10-alpha, 0.183.9-alpha, 0.183.8-alpha, 0.183.7-alpha, 0.183.6-alpha, 0.183.5-alpha, 0.183.4-alpha, 0.183.3-alpha, 0.183.2-alpha, 0.183.1-alpha, 0.183.0-alpha, 0.182.1-alpha, 0.182.0-alpha, 0.181.1-alpha, 0.181.0-alpha, 0.180.4-alpha, 0.180.3-alpha, 0.180.2-alpha, 0.180.1-alpha, 0.180.0-alpha, 0.179.0-alpha, 0.178.3-alpha, 0.178.1-alpha, 0.178.0-alpha, 0.177.0-alpha, 0.176.1-alpha, 0.176.0-alpha, 0.175.0-alpha, 0.174.0-alpha, 0.173.3-alpha, 0.173.2-alpha, 0.173.1-alpha, 0.173.0-alpha, 0.172.0-alpha, 0.171.0-alpha, 0.170.0-alpha, 0.169.0-alpha, 0.168.2-alpha, 0.168.1-alpha, 0.168.0-alpha, 0.167.0-alpha, 0.166.0-alpha, 0.165.1-alpha, 0.165.0-alpha, 0.164.1-alpha, 0.164.0-alpha, 0.163.0-alpha, 0.162.0-alpha, 0.161.0-alpha, 0.160.0-alpha, 0.159.0-alpha, 0.158.1-alpha, 0.158.0-alpha, 0.157.0-alpha, 0.156.0-alpha, 0.155.1-alpha, 0.155.0-alpha, 0.154.0-alpha, 0.153.3-alpha, 0.153.2-alpha, 0.153.1-alpha, 0.153.0-alpha, 0.152.0-alpha, 0.151.3-alpha, 0.151.1-alpha, 0.151.0-alpha, 0.150.0-alpha, 0.149.0-alpha, 0.148.5-alpha, 0.148.4-alpha, 0.148.3-alpha, 0.148.0-alpha, 0.147.0-alpha, 0.146.0-alpha, 0.145.0-alpha, 0.144.1-alpha, 0.144.0-alpha, 0.143.0-alpha, 0.142.0-alpha, 0.141.0-alpha, 0.140.2-alpha, 0.140.1-alpha, 0.140.0-alpha, 0.139.0-alpha, 0.138.2-alpha, 0.138.1-alpha, 0.138.0-alpha, 0.137.1-alpha, 0.136.0-alpha) |
+| Versiones pendientes de revisar | **117** (0.196.0-alpha, 0.195.0-alpha, 0.194.1-alpha, 0.194.0-alpha, 0.193.1-alpha, 0.193.0-alpha, 0.192.0-alpha, 0.191.2-alpha, 0.191.1-alpha, 0.191.0-alpha, 0.190.0-alpha, 0.189.0-alpha, 0.188.0-alpha, 0.187.5-alpha, 0.187.4-alpha, 0.187.3-alpha, 0.187.2-alpha, 0.187.1-alpha, 0.187.0-alpha, 0.186.0-alpha, 0.185.0-alpha, 0.184.3-alpha, 0.184.2-alpha, 0.184.1-alpha, 0.184.0-alpha, 0.183.13-alpha, 0.183.12-alpha, 0.183.11-alpha, 0.183.10-alpha, 0.183.9-alpha, 0.183.8-alpha, 0.183.7-alpha, 0.183.6-alpha, 0.183.5-alpha, 0.183.4-alpha, 0.183.3-alpha, 0.183.2-alpha, 0.183.1-alpha, 0.183.0-alpha, 0.182.1-alpha, 0.182.0-alpha, 0.181.1-alpha, 0.181.0-alpha, 0.180.4-alpha, 0.180.3-alpha, 0.180.2-alpha, 0.180.1-alpha, 0.180.0-alpha, 0.179.0-alpha, 0.178.3-alpha, 0.178.1-alpha, 0.178.0-alpha, 0.177.0-alpha, 0.176.1-alpha, 0.176.0-alpha, 0.175.0-alpha, 0.174.0-alpha, 0.173.3-alpha, 0.173.2-alpha, 0.173.1-alpha, 0.173.0-alpha, 0.172.0-alpha, 0.171.0-alpha, 0.170.0-alpha, 0.169.0-alpha, 0.168.2-alpha, 0.168.1-alpha, 0.168.0-alpha, 0.167.0-alpha, 0.166.0-alpha, 0.165.1-alpha, 0.165.0-alpha, 0.164.1-alpha, 0.164.0-alpha, 0.163.0-alpha, 0.162.0-alpha, 0.161.0-alpha, 0.160.0-alpha, 0.159.0-alpha, 0.158.1-alpha, 0.158.0-alpha, 0.157.0-alpha, 0.156.0-alpha, 0.155.1-alpha, 0.155.0-alpha, 0.154.0-alpha, 0.153.3-alpha, 0.153.2-alpha, 0.153.1-alpha, 0.153.0-alpha, 0.152.0-alpha, 0.151.3-alpha, 0.151.1-alpha, 0.151.0-alpha, 0.150.0-alpha, 0.149.0-alpha, 0.148.5-alpha, 0.148.4-alpha, 0.148.3-alpha, 0.148.0-alpha, 0.147.0-alpha, 0.146.0-alpha, 0.145.0-alpha, 0.144.1-alpha, 0.144.0-alpha, 0.143.0-alpha, 0.142.0-alpha, 0.141.0-alpha, 0.140.2-alpha, 0.140.1-alpha, 0.140.0-alpha, 0.139.0-alpha, 0.138.2-alpha, 0.138.1-alpha, 0.138.0-alpha, 0.137.1-alpha, 0.136.0-alpha) |
 
 ## Pendientes
 
 Cada entrada es una versión de la app que todavía no se revisó contra los contenidos de `src/content/docs/`.
 
-### v0.195.0-alpha (2026-12-11) — pendiente
+### v0.196.0-alpha (2026-12-12) — parcial
+
+> La guía ya cubre los cambios principales de personalización y el recorrido. Queda pendiente la revisión histórica de versiones anteriores al corte 0.135.0-alpha.
+
+- Agregar escala Extra pequeña (XS) y distribuir las cinco opciones según el ancho disponible
+- Elegir fondos claros diferenciados sin cambiar los tonos disponibles en modo oscuro
+- Mejorar el contraste de tarjetas elevadas y sus divisiones en tema oscuro
+- Ordenar el recorrido para empezar en el menú del usuario y continuar en Apariencia
+- Actualizar la guía de personalización y el recorrido de interfaz
+
+### v0.195.0-alpha (2026-12-11) — parcial
+
+> Documentadas las preferencias visuales, la escala XS, los tonos Neutro y Negro en oscuro y los fondos diferenciados en claro (Gris, Celeste, Salvia, Lavanda, Arena y Blanco), las tarjetas elevadas con divisiones internas y el recorrido a Apariencia; quedan pendientes las demás novedades de la versión.
 
 - Abrir Todos los tableros desde Tareas y elegir carrusel, tarjetas o lista con filtros y contadores
 - Navegar desde la barra flotante a Inicio, Mis tareas, Compartidas, Proyectos y Seguimiento, y crear tableros desde el botón +

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-labelledby="title description">
+  <title id="title">Acceso a Apariencia desde el menú de usuario</title>
+  <desc id="description">Ilustración del menú de usuario con Mi perfil y Apariencia debajo.</desc>
+  <rect width="880" height="350" rx="22" fill="#f4f4f5"/>
+  <rect x="24" y="24" width="832" height="302" rx="16" fill="#fff" stroke="#d4d4d8"/>
+  <text x="52" y="68" fill="#18181b" font-family="Arial, sans-serif" font-size="18" font-weight="700">Menú de usuario</text>
+  <rect x="52" y="91" width="360" height="202" rx="12" fill="#18181b"/>
+  <circle cx="87" cy="131" r="18" fill="#3f3f46"/>
+  <text x="119" y="128" fill="#fff" font-family="Arial, sans-serif" font-size="15" font-weight="700">Agustín Yedro</text>
+  <text x="119" y="149" fill="#a1a1aa" font-family="Arial, sans-serif" font-size="12">Usuario</text>
+  <path d="M70 171h324" stroke="#3f3f46"/>
+  <rect x="66" y="184" width="332" height="42" rx="8" fill="#27272a"/>
+  <text x="92" y="211" fill="#f4f4f5" font-family="Arial, sans-serif" font-size="14">Mi perfil</text>
+  <path d="M74 205h8m-4-4v8" stroke="#00dc82" stroke-width="2"/>
+  <rect x="66" y="232" width="332" height="42" rx="8" fill="#052e16" stroke="#00a155"/>
+  <text x="92" y="259" fill="#00dc82" font-family="Arial, sans-serif" font-size="14" font-weight="700">Apariencia</text>
+  <path d="M76 245a7 7 0 1 0 0 14a7 7 0 1 0 0-14m0-4v3m0 19v3m-10-10h-3m26 0h-3" stroke="#00dc82" stroke-width="1.5" fill="none"/>
+  <path d="M438 193h102" stroke="#00a155" stroke-width="3" stroke-linecap="round"/>
+  <path d="m532 184 12 9-12 9" fill="none" stroke="#00a155" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="566" y="91" width="258" height="202" rx="12" fill="#fafafa" stroke="#e4e4e7"/>
+  <text x="592" y="132" fill="#18181b" font-family="Arial, sans-serif" font-size="17" font-weight="700">Preferencias de interfaz</text>
+  <text x="592" y="163" fill="#52525b" font-family="Arial, sans-serif" font-size="13">Tema, colores, texto, tarjetas,</text>
+  <text x="592" y="184" fill="#52525b" font-family="Arial, sans-serif" font-size="13">ancho de página y menú lateral.</text>
+  <rect x="592" y="214" width="174" height="42" rx="9" fill="#00c16a"/>
+  <text x="679" y="240" text-anchor="middle" fill="#052e16" font-family="Arial, sans-serif" font-size="13" font-weight="700">Ir a Apariencia</text>
+</svg>

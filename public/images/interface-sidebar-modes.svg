@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 410" role="img" aria-labelledby="title description">
+  <title id="title">Modos del menú lateral</title>
+  <desc id="description">Comparación ilustrativa de menú normal, colapsado y superpuesto.</desc>
+  <rect width="1080" height="410" rx="22" fill="#f4f4f5"/>
+
+  <g font-family="Arial, sans-serif">
+    <rect x="24" y="24" width="328" height="362" rx="16" fill="#fff" stroke="#d4d4d8"/>
+    <text x="48" y="62" fill="#18181b" font-size="18" font-weight="700">Normal</text>
+    <text x="48" y="86" fill="#71717a" font-size="13">El menú queda abierto al costado.</text>
+    <rect x="48" y="110" width="280" height="232" rx="12" fill="#e4e4e7"/>
+    <rect x="48" y="110" width="90" height="232" rx="12" fill="#27272a"/>
+    <path d="M71 137h35M71 163h48M71 189h42M71 215h51M71 241h37" stroke="#a1a1aa" stroke-width="8" stroke-linecap="round"/>
+    <rect x="159" y="143" width="146" height="52" rx="8" fill="#fff"/>
+    <rect x="159" y="207" width="146" height="52" rx="8" fill="#fff"/>
+    <rect x="159" y="271" width="146" height="52" rx="8" fill="#fff"/>
+
+    <rect x="376" y="24" width="328" height="362" rx="16" fill="#fff" stroke="#d4d4d8"/>
+    <text x="400" y="62" fill="#18181b" font-size="18" font-weight="700">Colapsado</text>
+    <text x="400" y="86" fill="#71717a" font-size="13">Empieza compacto; lo podés expandir.</text>
+    <rect x="400" y="110" width="280" height="232" rx="12" fill="#e4e4e7"/>
+    <rect x="400" y="110" width="52" height="232" rx="12" fill="#27272a"/>
+    <circle cx="426" cy="145" r="8" fill="#d4d4d8"/><circle cx="426" cy="183" r="8" fill="#d4d4d8"/><circle cx="426" cy="221" r="8" fill="#d4d4d8"/><circle cx="426" cy="259" r="8" fill="#d4d4d8"/>
+    <rect x="473" y="143" width="182" height="52" rx="8" fill="#fff"/>
+    <rect x="473" y="207" width="182" height="52" rx="8" fill="#fff"/>
+    <rect x="473" y="271" width="182" height="52" rx="8" fill="#fff"/>
+
+    <rect x="728" y="24" width="328" height="362" rx="16" fill="#fff" stroke="#d4d4d8"/>
+    <text x="752" y="62" fill="#18181b" font-size="18" font-weight="700">Superpuesto</text>
+    <text x="752" y="86" fill="#71717a" font-size="13">Se abre sobre la página cuando lo necesitás.</text>
+    <rect x="752" y="110" width="280" height="232" rx="12" fill="#d4d4d8"/>
+    <rect x="752" y="110" width="280" height="232" rx="12" fill="#18181b" opacity=".22"/>
+    <rect x="752" y="110" width="142" height="232" rx="12" fill="#27272a"/>
+    <path d="M773 139h77M773 169h93M773 199h82M773 229h88M773 259h74" stroke="#a1a1aa" stroke-width="8" stroke-linecap="round"/>
+    <rect x="916" y="145" width="92" height="48" rx="8" fill="#f4f4f5" opacity=".9"/>
+    <rect x="916" y="207" width="92" height="48" rx="8" fill="#f4f4f5" opacity=".9"/>
+    <rect x="916" y="269" width="92" height="48" rx="8" fill="#f4f4f5" opacity=".9"/>
+  </g>
+</svg>

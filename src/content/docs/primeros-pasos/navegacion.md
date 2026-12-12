@@ -18,11 +18,35 @@ El sistema es **multi-empresa**: siempre trabajás dentro de una **empresa activ
 - El **menú lateral** agrupa los módulos por área (ERP, Stock, Logística, etc.).
 - Cuando están disponibles para tu empresa y tus permisos, **Tareas** aparece debajo de **Tesorería** y **Reportes** debajo de **Stock**. **Tareas** abre directamente [Todos los tableros](/procesos/tareas/#inicio-del-crm-y-selección-de-tableros).
 - Al seleccionar una sección con subopciones, se abre su primera página disponible; por ejemplo, **Configuración** abre el **Centro de configuración**. Las páginas sin subopciones abren directamente su destino. Las opciones se filtran según los permisos del usuario.
-- En modo **Fijo**, el menú lateral permanece visible en pantallas amplias y se puede abrir o cerrar desde el encabezado en pantallas pequeñas.
+- En modo **Normal** o **Colapsado**, usá el botón de panel para abrir o contraer el menú lateral. En pantallas amplias aparece junto al título de la página o en la barra superior si el encabezado no trae ese control. En pantallas pequeñas, abrilo desde la barra superior.
 - El **Centro de configuración** (`/settings`) reúne todos los parámetros.
-- En **Mi perfil → Preferencias de interfaz** podés ajustar la escala de texto y el modo del menú lateral. En modo **Superpuesto**, el menú desaparece al cerrarse y el logo cuadrado del encabezado lo abre al pasar el cursor o al tocarlo. El botón de panel junto al título de cada página permite abrirlo o cerrarlo. Al elegir una sección con submenús, el panel muestra solo sus opciones con una transición; usá la flecha de volver para subir un nivel. El panel se cierra al elegir una opción final.
+- En **Mi perfil → Apariencia** concentrás la personalización: tema claro u oscuro, color principal, tono de superficies, escala de texto, estilo de tarjetas, ancho del contenido y modo del menú lateral. En tema claro, elegí entre fondos **Gris**, **Celeste**, **Salvia**, **Lavanda**, **Arena** o **Blanco**; en oscuro están disponibles **Zinc**, **Pizarra**, **Gris**, **Neutro**, **Piedra** y **Negro**. Las preferencias se guardan automáticamente para tu usuario en este navegador.
+- El menú lateral tiene tres modos: **Normal**, siempre expandido; **Colapsado**, inicia compacto con acceso a expandirlo desde el encabezado; y **Superpuesto**, se abre sobre la página desde el logo de Asterisk. Al elegir una sección con submenús, el panel muestra sus opciones. Usá la flecha para subir un nivel. Cerrá el modo superpuesto con la **X**, al tocar fuera del panel o al elegir una página.
+- En el ancho **Centrado**, el contenido queda alineado al centro con un máximo de 64 rem. **Expandido** usa todo el espacio disponible. Las tarjetas **Elevadas** se separan del fondo con una sombra sutil y conservan sus divisiones internas; **Delimitadas** mantiene el borde habitual.
+
+![Ilustración de las preferencias de tema, colores, tarjetas y ancho del contenido](/images/interface-preferences.svg)
+
+![Ilustración de los modos normal, colapsado y superpuesto del menú lateral](/images/interface-sidebar-modes.svg)
+
+Para abrir rápidamente estas opciones, elegí **Apariencia**, debajo de **Mi perfil**, en el menú de usuario.
+
+![Ilustración del acceso Apariencia debajo de Mi perfil](/images/interface-profile-menu.svg)
 - El buscador global se abre con **Ctrl+K** (o **⌘+K** en Mac). Busca las páginas de forma recursiva, agrupa los resultados por módulo y muestra la sección de origen para distinguir destinos con nombres iguales, como **Comprobantes**. También encuentra palabras aunque se escriban sin tilde y solo ofrece páginas permitidas para tu rol.
 - Cuando existe una pantalla anterior dentro de la aplicación, la barra superior muestra **Volver** y podés usar **Esc**. Si estás escribiendo o hay un diálogo, menú o selector abierto, **Esc** actúa primero sobre ese contexto y no cambia de página.
+
+## Recorrido de preferencias de interfaz
+
+En **Inicio**, seleccioná **Ver recorrido** para ir a **Mi perfil → Apariencia** y aprender a personalizar la interfaz. Usá **Siguiente** para avanzar. Cada paso ilumina el control que explica y oscurece el resto de la pantalla. Podés probar el control iluminado durante el recorrido.
+
+1. **Tu nombre**. Buscá tu foto y tu nombre al pie del menú lateral; desde ahí se abren las opciones de tu usuario.
+2. **Apariencia**. En las opciones de tu usuario, elegí **Apariencia** para llegar a estas preferencias.
+3. **Tamaño de texto e interfaz**. Elegí entre Extra pequeña (XS), Pequeña (S), Normal (M), Grande (L) y Extra grande (XL); revisá la vista previa de textos, botones y etiquetas.
+4. **Tema y colores**. Elegí entre claro y oscuro y seleccioná los tonos de acento y de las superficies.
+5. **Tarjetas y ancho**. Compará los estilos con bordes o sombra, y el contenido centrado o expandido.
+6. **Menú lateral**. Compará los modos **Normal**, **Colapsado** y **Superpuesto**.
+7. **Abrir y cerrar el menú**. Ubicá el control que corresponde al modo que elegiste.
+
+Tus preferencias se guardan cuando seleccionás una opción. Si elegís **Finalizar** en el último paso o **Descartar** desde la invitación o el recorrido, Inicio deja de mostrarte la invitación en ese navegador. Para repetirlo, entrá en **Mi perfil → Apariencia** y seleccioná **Ver recorrido**.
 
 ## Crear un registro con el teclado
 

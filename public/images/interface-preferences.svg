@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 590" role="img" aria-labelledby="title description">
+  <title id="title">Preferencias de interfaz</title>
+  <desc id="description">Vista ilustrativa de Mi perfil con tema claro, seis fondos suaves diferenciados, separadores de tarjeta y ancho de página.</desc>
+  <rect width="1120" height="590" rx="24" fill="#f3f4f6"/>
+  <rect x="28" y="24" width="1064" height="542" rx="18" fill="#fff" stroke="#d4d4d8"/>
+  <text x="62" y="73" fill="#18181b" font-family="Arial, sans-serif" font-size="24" font-weight="700">Mi perfil</text>
+  <text x="62" y="112" fill="#18181b" font-family="Arial, sans-serif" font-size="19" font-weight="700">Preferencias de interfaz</text>
+  <text x="62" y="137" fill="#71717a" font-family="Arial, sans-serif" font-size="14">Los cambios se guardan automáticamente para tu usuario.</text>
+
+  <rect x="58" y="164" width="310" height="164" rx="14" fill="#fafafa" stroke="#e4e4e7"/>
+  <text x="82" y="198" fill="#3f3f46" font-family="Arial, sans-serif" font-size="15" font-weight="700">Tema</text>
+  <rect x="82" y="216" width="126" height="42" rx="9" fill="#fff" stroke="#d4d4d8"/>
+  <text x="145" y="242" text-anchor="middle" fill="#3f3f46" font-family="Arial, sans-serif" font-size="14">☾ Oscuro</text>
+  <rect x="218" y="216" width="126" height="42" rx="9" fill="#18181b"/>
+  <text x="281" y="242" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="14" font-weight="700">☼ Claro</text>
+  <text x="82" y="292" fill="#71717a" font-family="Arial, sans-serif" font-size="13">Elegí la apariencia de la aplicación.</text>
+
+  <rect x="390" y="164" width="310" height="164" rx="14" fill="#fafafa" stroke="#e4e4e7"/>
+  <text x="414" y="198" fill="#3f3f46" font-family="Arial, sans-serif" font-size="15" font-weight="700">Color principal</text>
+  <text x="414" y="219" fill="#71717a" font-family="Arial, sans-serif" font-size="13">Acentos, selección y acciones</text>
+  <circle cx="430" cy="264" r="16" fill="#00c16a"/>
+  <circle cx="474" cy="264" r="16" fill="#3b82f6" stroke="#1d4ed8" stroke-width="4"/>
+  <path d="m467 264 5 5 10-11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="518" cy="264" r="16" fill="#8b5cf6"/>
+  <circle cx="562" cy="264" r="16" fill="#f97316"/>
+  <circle cx="606" cy="264" r="16" fill="#06b6d4"/>
+  <circle cx="650" cy="264" r="16" fill="#f43f5e"/>
+  <text x="414" y="306" fill="#52525b" font-family="Arial, sans-serif" font-size="13">Seleccionado: Azul</text>
+
+  <rect x="722" y="164" width="340" height="164" rx="14" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="746" y="198" fill="#3f3f46" font-family="Arial, sans-serif" font-size="15" font-weight="700">Fondo y superficies</text>
+  <text x="746" y="219" fill="#71717a" font-family="Arial, sans-serif" font-size="13">El tono cambia fondos y controles</text>
+  <circle cx="762" cy="264" r="16" fill="#e4e4e7"/>
+  <circle cx="806" cy="264" r="16" fill="#dbeafe" stroke="#00a155" stroke-width="4"/>
+  <path d="m799 264 5 5 10-11" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="850" cy="264" r="16" fill="#dcebe0"/>
+  <circle cx="894" cy="264" r="16" fill="#e9e1f5"/>
+  <circle cx="938" cy="264" r="16" fill="#f1e6d4"/>
+  <circle cx="982" cy="264" r="16" fill="#ffffff" stroke="#d4d4d8" stroke-width="2"/>
+  <text x="746" y="306" fill="#52525b" font-family="Arial, sans-serif" font-size="13">Seleccionado: Celeste</text>
+
+  <text x="62" y="374" fill="#18181b" font-family="Arial, sans-serif" font-size="17" font-weight="700">Tarjetas y ancho de página</text>
+  <rect x="58" y="392" width="480" height="142" rx="14" fill="#fafafa" stroke="#e4e4e7"/>
+  <text x="82" y="423" fill="#3f3f46" font-family="Arial, sans-serif" font-size="14" font-weight="700">Tarjetas</text>
+  <rect x="82" y="439" width="198" height="70" rx="10" fill="#fff" stroke="#a1a1aa" stroke-width="2"/>
+  <text x="181" y="480" text-anchor="middle" fill="#52525b" font-family="Arial, sans-serif" font-size="14">Delimitadas</text>
+  <rect x="298" y="439" width="216" height="70" rx="10" fill="#fff"/>
+  <rect x="298" y="439" width="216" height="70" rx="10" fill="none" stroke="#fff" filter="drop-shadow(0 6px 8px #0002)"/>
+  <text x="406" y="458" text-anchor="middle" fill="#52525b" font-family="Arial, sans-serif" font-size="13" font-weight="700">Elevadas</text>
+  <line x1="314" y1="469" x2="498" y2="469" stroke="#e4e4e7"/>
+  <text x="406" y="493" text-anchor="middle" fill="#71717a" font-family="Arial, sans-serif" font-size="12">Divisiones internas visibles</text>
+
+  <rect x="558" y="392" width="504" height="142" rx="14" fill="#fafafa" stroke="#e4e4e7"/>
+  <text x="582" y="423" fill="#3f3f46" font-family="Arial, sans-serif" font-size="14" font-weight="700">Ancho del contenido</text>
+  <rect x="582" y="439" width="216" height="70" rx="10" fill="#fff" stroke="#00a155" stroke-width="2"/>
+  <rect x="627" y="457" width="126" height="34" rx="5" fill="#d9fbe8"/>
+  <text x="690" y="528" text-anchor="middle" fill="#52525b" font-family="Arial, sans-serif" font-size="13">Centrado · 64 rem</text>
+  <rect x="814" y="439" width="224" height="70" rx="10" fill="#fff" stroke="#d4d4d8"/>
+  <rect x="829" y="457" width="194" height="34" rx="5" fill="#e4e4e7"/>
+  <text x="926" y="528" text-anchor="middle" fill="#52525b" font-family="Arial, sans-serif" font-size="13">Expandido · todo el ancho</text>
+</svg>

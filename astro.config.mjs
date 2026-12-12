@@ -10,7 +10,10 @@ export default defineConfig({
 
   vite: {
     build: {
-      cssMinify: 'esbuild'
+      cssMinify: 'esbuild',
+      rollupOptions: {
+        external: ['satteri']
+      }
     },
     plugins: [
       {

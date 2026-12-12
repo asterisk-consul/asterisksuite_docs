@@ -19,6 +19,7 @@
     "@fontsource/jetbrains-mono": "^5.3.0",
     "@six-tech/starlight-theme-six": "^1.0.16",
     "astro": "^7.3.6",
+    "satteri": "0.10.5",
     "sharp": "^0.35.5"
   }
 }
