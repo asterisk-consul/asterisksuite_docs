@@ -26,6 +26,8 @@ El menú de acciones está al inicio de la tabla. **Duplicar como borrador** apa
 - Para buscar en el catálogo de ubicaciones se requiere `locations.read`. Para asociar una ubicación existente a la ficha del cliente se requiere `business_parties.update`; para crear y asociar una nueva, también `locations.create`. Para guardar un contacto se requiere `contacts.create`. Sin permiso de edición, una ubicación del catálogo igual se puede copiar a la OV sin asociarla al cliente.
 :::
 
+Los archivos adjuntos de la OV se pueden consultar desde su detalle y agregar o quitar en cualquier estado, incluso después de confirmarla. Se requiere `media.read` para verlos y `media.upload` para agregar o quitar archivos. Esta acción no modifica la OV ni sus importes.
+
 ## Configuración previa
 
 - El **cliente** debe existir (Contrapartes).

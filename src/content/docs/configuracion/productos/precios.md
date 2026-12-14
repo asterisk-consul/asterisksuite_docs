@@ -38,6 +38,8 @@ Para cada moneda se pueden definir:
 
 Se agregan filas por moneda, se editan y se eliminan. Cada cambio queda registrado en el **historial**.
 
+Al cargar el **Precio** de venta en la ficha del producto, podés ingresar centavos. Por ejemplo, el importe `18,65` se guarda con sus decimales.
+
 ## Actualización automática al confirmar facturas
 
 En **Configuración → Productos, stock y precios → Actualización de precios** se pueden habilitar por separado cuatro opciones. También se encuentra buscando **Actualización de precios** en el Centro de configuración:

@@ -15,12 +15,18 @@ En la tabla de comprobantes, el menú de acciones está en la primera columna. *
 
 Para crear una **nota de crédito o débito**, abrí una **factura confirmada** y elegí **Crear NC** o **Crear ND**. El cliente y la relación de origen se toman de esa factura. Si abriste la pantalla de nota sin partir de una factura, el sistema te indica cómo volver al listado. Al editar un borrador podés cambiar la factura de referencia; el cliente se actualiza automáticamente y el servidor valida que coincida.
 
+## Actualización de precios e impuestos
+
+Al crear o editar una factura, el total se actualiza después de cambiar los datos del cálculo. Si guardás justo después de editar un importe, el sistema espera el resultado vigente. Si aparece **Actualizando precios e impuestos**, esperá a que termine la actualización del cliente o la moneda y volvé a guardar. Si falla el cálculo, el formulario queda abierto para que puedas reintentar.
+
 ## Permisos necesarios
 
 :::note[Permisos necesarios]
 - Ver ventas · Crear ventas · Editar ventas · Confirmar ventas · Anular ventas
 - También aplican los permisos por tipo de documento (facturas, notas de crédito/débito) si tu empresa los usa.
 :::
+
+Desde el detalle podés consultar los archivos adjuntos y agregar o quitar imágenes o PDF en cualquier estado, incluso después de confirmar o anular la factura. Se requiere `media.read` para ver los archivos y `media.upload` para agregarlos o quitarlos. Los adjuntos no cambian los importes ni el estado fiscal.
 
 ## Configuración previa
 

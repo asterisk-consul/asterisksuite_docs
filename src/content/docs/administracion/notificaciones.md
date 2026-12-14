@@ -19,7 +19,7 @@ Si tenés notificaciones sin leer, en la parte superior del panel aparece **Marc
 
 ## Alertas de la empresa
 
-La campana también puede mostrar autorizaciones fiscales próximas a vencer o agotar su numeración, obligaciones de impuestos y servicios que están por vencer o vencidas, cuotas de tarjetas corporativas próximas a vencer y liquidaciones de cobros con tarjeta pendientes. Estas alertas se consultan al abrir la campana; no dependen de una tarea periódica del servidor. Al abrir una alerta operativa se oculta hasta el día siguiente. Las obligaciones y los vencimientos de tarjeta vuelven a aparecer si siguen pendientes; dejan de mostrarse cuando cambia su estado.
+La campana también puede mostrar autorizaciones fiscales próximas a vencer o agotar su numeración, obligaciones de impuestos y servicios que están por vencer o vencidas, cuotas de tarjetas corporativas próximas a vencer y liquidaciones de cobros con tarjeta pendientes. Estas alertas se consultan al abrir la campana. Al abrir una alerta operativa se oculta hasta el día siguiente. Las obligaciones y los vencimientos de tarjeta vuelven a aparecer si siguen pendientes y dejan de mostrarse cuando cambia su estado.
 
 También se muestran productos que llegaron o bajaron del punto de reposición configurado, y cuentas corrientes de clientes o proveedores con saldo pendiente sin movimientos durante 30 días o más. El aviso de stock usa el disponible de cada depósito físico y solo considera políticas activas con punto de reposición mayor a cero. El aviso de cuenta corriente usa la fecha del último movimiento; no equivale a la fecha de vencimiento de una factura. Los saldos se expresan en la moneda base de la empresa.
 
@@ -39,11 +39,15 @@ Los avisos se muestran dentro de Asterisk Suite. WhatsApp puede enviar las asign
 
 Las OV asignadas se envían directamente a la persona responsable con un enlace absoluto que usa el subdominio de la empresa. El mensaje separa en líneas el número de OV, el cliente y la referencia para facilitar su lectura; también indica que se puede buscar por referencia o número si hace falta. Cuando la orden alcanza las condiciones configuradas para quedar **lista para entrega** (por ejemplo, el porcentaje de pago requerido y, si corresponde, una factura emitida), también se avisa a su responsable con el mismo formato. El aviso de disponibilidad se genera al pasar de pendiente a lista; no se repite en cada actualización de la orden. Ambos avisos usan la categoría **Asignaciones** y llegan al número habilitado del responsable.
 
-Los saldos de clientes y proveedores se resumen cada día a las 09:00 cuando tienen saldo positivo y llevan 30 días o más sin movimientos; esto mide antigüedad de cuenta y no representa una fecha de vencimiento de factura. Los cheques próximos a vencer se avisan dentro de los dos días previos y los vencidos pendientes se recuerdan diariamente. Estos resúmenes solo se envían a las personas configuradas para cada categoría.
+Los saldos de clientes y proveedores se resumen cada día a las 09:00 cuando tienen saldo positivo y llevan 30 días o más sin movimientos. Esto mide antigüedad de cuenta y no representa una fecha de vencimiento de factura. A las 09:05 se revisan los cheques próximos a vencer dentro de los dos días siguientes y los vencidos pendientes. Estos resúmenes solo se envían a las personas configuradas para cada categoría.
 
 Los avisos se agrupan por destinatario durante la ventana configurada. La cola envía un mensaje por vez y respeta una pausa mínima de 15 segundos entre mensajes para no disparar muchos avisos juntos. Si un usuario no tiene número válido o no aceptó WhatsApp, no recibe mensajes aunque esté seleccionado en una lista.
 
 La configuración y la cola operativa requieren las tablas de WhatsApp Notifications del esquema público. Aplicá la migración del backend antes de activar esta función.
+
+## Cuándo se actualizan los avisos
+
+Los horarios corresponden a Argentina. A las 09:10 se actualizan las alertas de autorizaciones fiscales. Si están habilitados los recordatorios de anticipos, el sistema revisa cada hora, en el minuto 23, si hay anticipos con comprobantes compatibles que ya cumplieron el plazo configurado. La revisión genera avisos y deja la asociación del anticipo en manos de la persona autorizada.
 
 ## Problemas frecuentes
 

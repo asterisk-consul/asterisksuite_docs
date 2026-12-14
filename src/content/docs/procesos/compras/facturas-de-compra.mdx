@@ -13,12 +13,18 @@ La **factura de compra** registra el comprobante del proveedor y es el eslabón 
 
 En la tabla de comprobantes, el menú de acciones está en la primera columna. **Duplicar como borrador** aparece primero cuando está disponible; después podés editar, pagar, anular o crear una NC/ND desde una factura confirmada. Las acciones dependen del estado del documento y tus permisos. La anulación pide confirmación y valida los efectos asociados.
 
+## Actualización de precios e impuestos
+
+Al crear o editar la factura, esperá a que se actualicen los precios si cambiaste de proveedor o moneda. Al guardar, el sistema espera el cálculo de impuestos correspondiente a los últimos importes. Si el cálculo falla, revisá los datos y volvé a guardar desde el mismo formulario.
+
 ## Permisos necesarios
 
 :::note[Permisos necesarios]
 - Ver compras · Crear compras · Editar compras · Confirmar compras · Cancelar compras
 - Además: permisos por tipo de documento, p. ej. *Crear facturas de compras*, *Crear remitos de compras* y *Crear notas de crédito de compras*.
 :::
+
+Los adjuntos se pueden consultar desde el detalle y agregar o quitar en cualquier estado, incluso después de confirmar o anular la factura. Para verlos se requiere `media.read`; para agregar o quitar archivos, `media.upload`. Adjuntar archivos no modifica el estado ni los importes de la factura.
 
 ## Configuración previa
 
