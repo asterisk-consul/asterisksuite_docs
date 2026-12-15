@@ -70,6 +70,14 @@ En el **Dashboard de Tesorería**, el bloque **Cajas** muestra el saldo de cada 
 - **Cerrar sesión**: al finalizar, se cierra con el recuento.
 - **Rendiciones** y **transferencias entre cajas** según los permisos.
 
+### Histórico y conciliación de la sesión
+
+En **Histórico**, los movimientos se ordenan por **fecha de impacto**. Si cargás hoy un movimiento del día 11, queda antes de los movimientos del día 14. Cuando coinciden las fechas, se usa la fecha de carga para desempatar. La columna **Saldo** y el detalle muestran la secuencia reconstruida por fecha de impacto a partir del saldo actual de la caja.
+
+El **Saldo sesión** se calcula con el saldo de apertura y los ingresos y egresos vinculados a la sesión abierta. Si difiere del saldo de caja o los totales guardados difieren de los movimientos, aparece **Revisar conciliación de la sesión**. Abrí **Ver cálculo** para comparar los importes y revisar los movimientos cargados desde la apertura fuera de esa sesión. La consulta no modifica saldos guardados. Antes de cerrar la sesión, verificá la apertura y los movimientos vinculados si hay diferencias.
+
+Al recalcular una caja, se conserva la apertura de la primera sesión cuando ese saldo inicial no figura como movimiento previo. Los movimientos de apertura ya registrados se descuentan de esa base para evitar contarlos dos veces. Si una caja antigua presenta diferencias, revisá la apertura y el cierre de sus sesiones antes de solicitar una corrección de saldos.
+
 ## Compartir una caja con otras empresas
 
 Al editar una caja, el Owner, el Admin o una persona con permiso para editar cajas puede abrir **Uso entre empresas** y habilitar empresas vinculadas a su usuario. Al crear una caja nueva, primero hay que guardarla; luego la aplicación abre su ficha para configurar el uso. Para cada empresa se pueden autorizar por separado **Pagos y sueldos**, **Cobros** y **Vales de socios**. Si se desactiva una empresa o se quita un uso, deja de aparecer como opción para nuevas operaciones.
