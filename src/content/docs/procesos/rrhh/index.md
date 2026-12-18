@@ -17,6 +17,7 @@ La portada resume empleados y socios activos, vales pendientes y actividad mensu
 
 - **Empleados** — datos, puesto, sueldo y comisiones.
 - **Socios** — participación y cuenta corriente.
+- **Grupos de vendedores** — agrupación de empleados y socios para Comisiones de venta.
 - **Vales** — sueldos, adelantos, extras, retiros, aportes y préstamos.
 - **Comisiones** — bandeja mensual para asignar vendedores a un período, seguir lo devengado y generar vales de comisión (`/erp/rrhh/commissions`).
 - **Cuentas corrientes** — saldos por empleado/socio.
@@ -26,6 +27,7 @@ La portada resume empleados y socios activos, vales pendientes y actividad mensu
 
 - [Empleados](/procesos/rrhh/empleados/)
 - [Socios](/procesos/rrhh/socios/)
+- [Grupos de vendedores](/procesos/rrhh/grupos-de-vendedores/)
 - [Vales y comisiones](/procesos/rrhh/vales-y-comisiones/)
 
 ## Permisos necesarios

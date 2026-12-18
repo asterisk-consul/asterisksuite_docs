@@ -145,6 +145,12 @@ En el detalle de un cobro **Anulado** en efectivo o por transferencia, alguien c
 
 No se puede recuperar desde esta acción un cobro mixto, con cheque o tarjeta, ni uno con retenciones certificadas, remitidas o con imputaciones fiscales activas. En esos casos, primero hay que resolver el circuito relacionado.
 
+## Anular un cobro
+
+Al anular un cobro confirmado o pagado, se libera el importe aplicado a cada comprobante. Si no tiene otras aplicaciones vigentes ni créditos o ajustes, vuelve a figurar impago y disponible para asociarlo a un nuevo cobro. Si conserva otras aplicaciones, mantiene el saldo que corresponda. El comprobante conserva su estado fiscal.
+
+Al volver a borrador se conservan los comprobantes asociados y sus importes guardados. Si otro pago o cobro ya saldó un comprobante, la asociación sigue visible con un aviso para que revises el saldo antes de confirmar. Podés quitarla del borrador.
+
 ## Reglas y validaciones
 
 - El **importe aplicado** no puede superar el **saldo pendiente** del documento después de descontar cobros y notas de crédito confirmadas vigentes.

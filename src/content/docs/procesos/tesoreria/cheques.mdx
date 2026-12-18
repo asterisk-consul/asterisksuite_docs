@@ -151,6 +151,8 @@ Si el banco pertenece a otra empresa, el cheque y su pago o cobro permanecen en 
 
 ## Reglas y validaciones
 
+Al eliminar un cheque, se libera su asociación con pagos en borrador o anulados. Las facturas asociadas al pago se conservan. Si el cheque pertenece a un pago confirmado o pagado, primero anulá el pago. Los cheques ya cobrados o debitados no se pueden eliminar.
+
 - El **número**, **banco**, **emisor**, **monto** (mayor a 0), **moneda** y **fechas** son obligatorios.
 - Para evitar duplicados, no se puede registrar dos veces el mismo número para el mismo emisor. En cheques propios se usa la empresa activa como emisor. Se considera repetido si coincide el DNI/CUIT o el nombre normalizado del emisor, ignorando espacios y puntuación.
 - Para **depositar** hay que elegir una **cuenta bancaria** (activa y en la moneda del cheque).

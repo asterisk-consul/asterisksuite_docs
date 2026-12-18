@@ -1,6 +1,6 @@
 ---
-title: Conexión con ARCA (homologación)
-description: Guardar las credenciales de prueba y comprobar el acceso de una empresa a WSAA y WSFE.
+title: Configurar ARCA por empresa
+description: Activá el módulo, asigná permisos, probá la conexión de homologación y consultá los VEP registrados.
 sidebar:
   order: 5
 ---
@@ -11,13 +11,30 @@ import { Steps } from '@astrojs/starlight/components'
 
 Esta pantalla configura el entorno de **homologación** para una empresa y comprueba el acceso a WSAA/WSFE. La prueba no emite comprobantes ni modifica la numeración de producción. La emisión de facturas desde Asterisk Suite es un paso posterior.
 
-Se encuentra en **Configuración → Fiscal e impuestos → Conexión con ARCA** (`/settings/arca`). Solo pueden administrarla usuarios con rol **OWNER** o **ADMIN**.
+En el **Centro de configuración**, abrí **Fiscal e impuestos → ARCA** (`/settings/arca`). La pantalla tiene tres pestañas.
+
+- **Conexión** muestra el CUIT de la empresa activa, el resultado de la prueba y el punto de venta de homologación.
+- **VEP** abre **Tesorería → Impuestos y servicios → VEP ARCA**, donde se consultan los VEP registrados manualmente y sus pagos. El acceso requiere Tesorería habilitada y permiso para ver pagos.
+- **Accesos** describe los permisos de ARCA y enlaza a **Roles y permisos**.
+
+Si trabajás con varias empresas en Asterisk Suite, usá **Empresa activa** para cambiar entre las empresas a las que ya tenés acceso. El módulo y los roles se verifican en cada empresa. La gestión de varias conexiones para un mismo estudio, con delegaciones de ARCA, requiere una integración adicional.
 
 ## Activar o desactivar ARCA para una empresa
 
 ARCA se incorpora al catálogo de módulos de plataforma y queda **desactivado por defecto** en los planes existentes. Un **PLATFORM_OWNER** puede habilitarlo para un plan completo. Para activarlo solo en una empresa o apagarlo en una empresa puntual, un administrador de plataforma con acceso a esa empresa puede ir a **Configuración → Planes y módulos → Empresas y módulos** y cambiar la excepción de ARCA a **Habilitado** o **Deshabilitado**. La opción **Según el plan** elimina la excepción y vuelve a heredar el plan.
 
-Con ARCA desactivado, la opción desaparece del Centro de configuración, el acceso directo redirige a “Módulo no disponible” y la API rechaza las solicitudes. Si ya había credenciales guardadas, se conservan cifradas mientras el módulo esté apagado.
+Con ARCA desactivado, la opción desaparece del Centro de configuración, el acceso directo redirige a “Módulo no disponible” y la API rechaza las solicitudes. Si ya había credenciales guardadas, se conservan cifradas mientras el módulo esté apagado. En **Solo lectura** se pueden consultar esos datos sin cambiar credenciales, ejecutar pruebas ni guardar el punto de venta.
+
+## Dar acceso a ARCA a un usuario
+
+Abrí **Configuración → Roles y permisos**, editá el rol asignado al usuario y buscá el grupo **ARCA**.
+
+| Permiso | Qué habilita |
+|---|---|
+| Consultar el estado y la configuración de ARCA (`arca.read`) | Ver el CUIT, el resultado y el punto de venta. |
+| Administrar credenciales, pruebas y punto de venta de ARCA (`arca.connections.manage`) | Consultar la configuración, guardar credenciales y punto de venta, y ejecutar pruebas. |
+
+Los propietarios y administradores de la empresa mantienen acceso al módulo. En empresas existentes, si el grupo **ARCA** aún no aparece al editar roles, registrá los permisos mediante el seed de RBAC del backend (`pnpm run seed:rbac <tenant>`) antes de asignarlos.
 
 ## Requisitos previos
 
@@ -56,7 +73,7 @@ Este modo no prueba certificados, permisos WSASS, conectividad con ARCA ni emisi
 
 <Steps>
 
-1. Iniciá sesión en la empresa y abrí **Conexión con ARCA**.
+1. Iniciá sesión en la empresa y abrí **ARCA → Conexión**.
 2. Ingresá el **CUIT emisor/representado** de homologación, sin guiones.
 3. Seleccioná el certificado y su clave privada PEM.
 4. Presioná **Guardar credenciales**. El sistema verifica que la clave corresponda al certificado y lo cifra antes de guardarlo.

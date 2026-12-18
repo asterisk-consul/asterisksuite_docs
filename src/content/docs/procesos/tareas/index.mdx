@@ -9,7 +9,7 @@ La sección **Tareas** permite organizar el seguimiento operativo de una empresa
 
 Al abrir **Tareas**, **Todos los tableros** presenta un selector visual de tableros, sin tarjetas de tareas. En **Forma de ver los tableros** podés elegir entre **Carrusel**, **Tarjetas** y **Lista**; la opción se recuerda para tu usuario. El carrusel recorre los tableros con flechas visibles y muestra la cantidad de tareas y listas, sin repetir otro listado debajo. Las vistas **Tarjetas** y **Lista** permiten revisar rápidamente esos mismos totales y abrir cada tablero. Buscá por nombre o filtrá por cliente. **Abrir tablero** lleva a sus vistas de trabajo. **Proyectos** muestra el listado integrado con búsqueda, filtro por cliente y datos generales de cada tablero.
 
-La barra flotante inferior permite ir a **Inicio**, **Mis tareas**, **Compartidas**, **Proyectos** y **Seguimiento**. Si tenés permiso para crear tableros, el botón **+** abre **Nuevo tablero**. Al pasar el cursor sobre un icono, este se eleva y los iconos vecinos crecen un poco. Si tenés activado el movimiento reducido, la barra permanece quieta.
+La barra flotante inferior permite ir a **Inicio**, **Mis tareas**, **Compartidas**, **Proyectos**, **Seguimiento** y **Ventas**. Si tenés permiso para crear tableros, el botón **+** abre **Nuevo tablero**. Al pasar el cursor sobre un icono, este se eleva y los iconos vecinos crecen un poco. Si tenés activado el movimiento reducido, la barra permanece quieta.
 
 **Compartidas** mantiene su vista de solo lectura. **Seguimiento** agrupa por tablero las tareas antiguas sin responsable y las asignadas al usuario actual que siguen abiertas. La antigüedad mínima es configurable entre 1 y 365 días, empieza en 7 días y se recuerda en el navegador.
 
@@ -28,6 +28,24 @@ En la tarjeta destacada, **Comentarios**, **Adjuntos**, **Subtareas** y **Vincul
 **Abrir tarea** lleva al detalle en su tablero. **Completar** cambia el estado y, si el tablero exige registrar tiempo, solicita el registro antes de guardar.
 
 En **Seguimiento**, ajustá **Antigüedad mínima** debajo del encabezado y elegí **Aplicar**. Los resultados se separan en **Sin responsable** y **Asignadas a vos**.
+
+## Oportunidades y seguimiento comercial en el CRM
+
+Desde **Tareas**, abrí **Ventas** en la barra inferior. **Resumen** muestra las oportunidades abiertas y ganadas, los próximos seguimientos ordenados por vencimiento y los comprobantes recientes del ERP a los que tenés acceso.
+
+1. Elegí **Agregar tarea** para buscar por título, código o cliente y usar una tarea existente como oportunidad. Con **Nueva oportunidad** podés crear una tarea en el tablero y la lista que elijas. También podés indicar su cliente y vencimiento.
+2. En **Oportunidades**, abrí una tarjeta, elegí su etapa comercial y guardá. El cambio queda en el historial de la tarea. Las etapas comerciales son independientes de la lista de trabajo, y podés mostrar las ganadas y perdidas con el interruptor de esa vista.
+3. En **Clientes**, buscá por nombre o CUIT para ver sus tareas y comprobantes. Desde cada registro podés abrir el detalle original. Para asociar un comprobante, pago o cheque a la oportunidad, usá [Seguimiento del ERP](#vincular-una-tarea-con-registros-del-erp) en la tarea.
+
+En **Oportunidades**, la búsqueda y **Filtros** permiten combinar cliente, persona asignada, prioridad, vencimiento, categoría y etiqueta. Usá **Limpiar** para volver a ver todas. Con permiso de edición, arrastrá una tarjeta a otra etapa para cambiarla. Para mostrar las etapas Ganada y Perdida, activá **Mostrar ganadas y perdidas**.
+
+En **Clientes**, el selector muestra inicialmente hasta 30 clientes activos disponibles. Escribí un nombre o CUIT para buscar otros. Si no se pudieron cargar, revisá el acceso a clientes. Con un cliente seleccionado, **Nueva oportunidad** abre el formulario con ese cliente y ofrece tableros generales o asociados a él. La sección **Contactos del cliente** muestra los contactos registrados en la empresa seleccionada. Podés agregarlos o editarlos con los permisos correspondientes de contactos. El ancho de la página de Ventas sigue la preferencia **Ancho del contenido** del perfil.
+
+Para aprovechar una tarea existente, usá **Convertir en oportunidad** junto a la tarea en **Clientes** y elegí su etapa comercial. Luego abrí **Ver oportunidad** para consultar o vincular presupuestos, órdenes, facturas, cobros y cheques desde **Presupuesto y seguimiento del ERP**. Los registros vinculados muestran sus estados, importes y fechas de entrega cuando están disponibles y los permisos lo permiten.
+
+También podés abrir una tarea desde su tablero y pulsar **Asociar a oportunidad** junto a **Vincular ERP**. Elegí la etapa comercial y guardá con **Asociar**. La tarea aparecerá en Ventas. Si ya está asociada, el botón **Oportunidad** permite cambiar la etapa o quitarla de Ventas.
+
+**Quitar de Ventas** retira la oportunidad del seguimiento comercial y conserva la tarea original. Las tareas anteriores se incorporan mediante **Agregar tarea**. Consultar la vista requiere acceso al CRM y permiso de lectura de tareas. Crear oportunidades requiere permiso de creación de tareas. Agregar, cambiar de etapa o quitar una tarea requiere permiso de edición. Los comprobantes y sus importes respetan los permisos del módulo Ventas.
 
 ## Abrir el tablero
 

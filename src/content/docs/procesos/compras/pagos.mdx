@@ -135,6 +135,12 @@ En el detalle de un pago **Anulado** en efectivo, por transferencia o con cheque
 
 No se puede recuperar desde esta acción un pago con tarjeta ni uno con retenciones certificadas, remitidas o con imputaciones fiscales activas. Tampoco se puede recuperar si uno de sus cheques ya tuvo otro movimiento o quedó asociado a otro pago. En esos casos, primero hay que resolver el circuito relacionado.
 
+## Anular un pago
+
+Al anular un pago confirmado o pagado, se libera el importe aplicado a cada comprobante. Si no tiene otras aplicaciones vigentes ni créditos o ajustes, vuelve a figurar impago y disponible para asociarlo a un nuevo pago. Si conserva otras aplicaciones, mantiene el saldo que corresponda. El comprobante conserva su estado fiscal.
+
+Al volver a borrador se conservan los comprobantes asociados y sus importes guardados. Si otro pago o cobro ya saldó un comprobante, la asociación sigue visible con un aviso para que revises el saldo antes de confirmar. Podés quitarla del borrador.
+
 ## Reglas y validaciones
 
 - El **importe aplicado** no puede superar el **saldo pendiente** del documento. En las facturas de compra, el pendiente descuenta las notas de crédito de compra confirmadas y activas vinculadas a esa factura.

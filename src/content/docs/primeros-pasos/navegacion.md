@@ -21,7 +21,7 @@ El sistema es **multi-empresa**: siempre trabajás dentro de una **empresa activ
 - En modo **Normal** o **Colapsado**, usá el botón de panel para abrir o contraer el menú lateral. En pantallas amplias aparece junto al título de la página o en la barra superior si el encabezado no trae ese control. En pantallas pequeñas, abrilo desde la barra superior.
 - El **Centro de configuración** (`/settings`) reúne todos los parámetros.
 - En **Mi perfil → Apariencia** concentrás la personalización: tema claro u oscuro, color principal, tono de superficies, escala de texto, estilo de tarjetas, ancho del contenido y modo del menú lateral. En tema claro, elegí entre fondos **Gris**, **Celeste**, **Salvia**, **Lavanda**, **Arena** o **Blanco**; en oscuro están disponibles **Zinc**, **Pizarra**, **Gris**, **Neutro**, **Piedra** y **Negro**. Las preferencias se guardan automáticamente para tu usuario en este navegador.
-- El menú lateral tiene tres modos: **Normal**, siempre expandido; **Colapsado**, inicia compacto con acceso a expandirlo desde el encabezado; y **Superpuesto**, se abre sobre la página desde el logo de Asterisk. Al elegir una sección con submenús, el panel muestra sus opciones. Usá la flecha para subir un nivel. Cerrá el modo superpuesto con la **X**, al tocar fuera del panel o al elegir una página.
+- El modo inicial del menú lateral es **Normal**. El menú lateral tiene tres modos: **Normal**, siempre expandido; **Colapsado**, inicia compacto con acceso a expandirlo desde el encabezado; y **Superpuesto**, se abre sobre la página desde el logo de Asterisk. Al elegir una sección con submenús, el panel muestra sus opciones. Usá la flecha para subir un nivel. Cerrá el modo superpuesto con la **X**, al tocar fuera del panel o al elegir una página.
 - En el ancho **Centrado**, el contenido queda alineado al centro con un máximo de 64 rem. **Expandido** usa todo el espacio disponible. Las tarjetas **Elevadas** se separan del fondo con una sombra sutil y conservan sus divisiones internas; **Delimitadas** mantiene el borde habitual.
 
 ![Ilustración de las preferencias de tema, colores, tarjetas y ancho del contenido](/images/interface-preferences.svg)
@@ -35,6 +35,8 @@ Para abrir rápidamente estas opciones, elegí **Apariencia**, debajo de **Mi pe
 - Cuando existe una pantalla anterior dentro de la aplicación, la barra superior muestra **Volver** y podés usar **Esc**. Si estás escribiendo o hay un diálogo, menú o selector abierto, **Esc** actúa primero sobre ese contexto y no cambia de página.
 
 ## Recorrido de preferencias de interfaz
+
+La invitación de Inicio se muestra hasta que elijas **Ver recorrido** o **Descartar**. Tu decisión se guarda por usuario y deja de mostrarse al volver a entrar. Siempre podés abrir el recorrido desde **Mi perfil → Apariencia**.
 
 En **Inicio**, seleccioná **Ver recorrido** para ir a **Mi perfil → Apariencia** y aprender a personalizar la interfaz. Usá **Siguiente** para avanzar. Cada paso ilumina el control que explica y oscurece el resto de la pantalla. Podés probar el control iluminado durante el recorrido.
 
