@@ -137,7 +137,19 @@ No se puede recuperar desde esta acción un pago con tarjeta ni uno con retencio
 
 ## Anular un pago
 
-Al anular un pago confirmado o pagado, se libera el importe aplicado a cada comprobante. Si no tiene otras aplicaciones vigentes ni créditos o ajustes, vuelve a figurar impago y disponible para asociarlo a un nuevo pago. Si conserva otras aplicaciones, mantiene el saldo que corresponda. El comprobante conserva su estado fiscal.
+Al anular un pago confirmado o pagado, o al rechazar uno confirmado, el sistema recalcula cuánto se pagó de cada comprobante afectado. Suma las aplicaciones de los pagos confirmados o pagados que siguen vigentes y las retenciones imputadas por separado. Las retenciones incluidas en el importe bruto de un pago se cuentan una sola vez. El pago anulado queda en el historial.
+
+Por ejemplo, si una factura de $192.000 tenía dos pagos de $144.800 y $47.200 y anulás el segundo, quedan $144.800 pagados y $47.200 pendientes, siempre que no haya créditos ni ajustes. La factura conserva su estado fiscal.
+
+El recálculo también se realiza al quitar una aplicación o al volver un pago anulado a borrador. Si detectás una diferencia en un pago anulado anteriormente, revisá **Pagos y cobros asociados**, las retenciones, las notas de crédito y los ajustes del comprobante. La actualización no modifica en bloque los comprobantes históricos.
+
+### Regularizar pagos anulados históricos
+
+En **Ajustes → Tesorería → Opciones avanzadas → Regularizar pagos anulados**, OWNER y ADMIN pueden consultar las diferencias de la empresa activa. Cargá la vista previa, revisá los importes y seleccioná los comprobantes corregibles. Confirmá la regularización para guardar el importe pagado recalculado y su auditoría.
+
+La vista previa muestra únicamente diferencias que la herramienta puede corregir. Omite comprobantes que ya coinciden con las aplicaciones vigentes. Si hay casos que requieren revisión manual, se informa su cantidad en las páginas consultadas. Si no aparecen vínculos, el aviso indica cuántos pagos anulados o revertidos y vínculos activos se encontraron en la empresa consultada.
+
+Solo se corrigen diferencias que coinciden con aplicaciones de pagos anulados o revertidos. Los casos que requieren revisión manual quedan fuera. La herramienta conserva los movimientos de caja, banco y cuenta corriente. Podés volver a consultar para verificar el resultado.
 
 Al volver a borrador se conservan los comprobantes asociados y sus importes guardados. Si otro pago o cobro ya saldó un comprobante, la asociación sigue visible con un aviso para que revises el saldo antes de confirmar. Podés quitarla del borrador.
 

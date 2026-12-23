@@ -1,6 +1,6 @@
 ---
 title: Configurar ARCA por empresa
-description: Activá el módulo, asigná permisos, probá la conexión de homologación y consultá los VEP registrados.
+description: Activá el módulo, asigná permisos, descargá el CSR, subí el certificado y traé los VEP de ARCA desde un CSV.
 sidebar:
   order: 5
 ---
@@ -9,12 +9,12 @@ import { Steps } from '@astrojs/starlight/components'
 
 ## Alcance
 
-Esta pantalla configura el entorno de **homologación** para una empresa y comprueba el acceso a WSAA/WSFE. La prueba no emite comprobantes ni modifica la numeración de producción. La emisión de facturas desde Asterisk Suite es un paso posterior.
+Esta pantalla configura los entornos de **homologación y producción** para una empresa y comprueba el acceso a WSAA/WSFE. Probar la conexión no solicita un CAE. En homologación podés habilitar por separado la autorización de facturas de prueba. La emisión en producción sigue deshabilitada.
 
 En el **Centro de configuración**, abrí **Fiscal e impuestos → ARCA** (`/settings/arca`). La pantalla tiene tres pestañas.
 
-- **Conexión** muestra el CUIT de la empresa activa, el resultado de la prueba y el punto de venta de homologación.
-- **VEP** abre **Tesorería → Impuestos y servicios → VEP ARCA**, donde se consultan los VEP registrados manualmente y sus pagos. El acceso requiere Tesorería habilitada y permiso para ver pagos.
+- **Conexión** muestra el CUIT de la empresa activa, el resultado de la prueba y el punto de venta del ambiente elegido.
+- **VEP** permite revisar el CSV de ARCA y abre **Tesorería → Impuestos y servicios → VEP ARCA**, donde se consultan los VEP registrados manualmente y sus pagos. El acceso requiere Tesorería habilitada y permiso para ver pagos.
 - **Accesos** describe los permisos de ARCA y enlaza a **Roles y permisos**.
 
 Si trabajás con varias empresas en Asterisk Suite, usá **Empresa activa** para cambiar entre las empresas a las que ya tenés acceso. El módulo y los roles se verifican en cada empresa. La gestión de varias conexiones para un mismo estudio, con delegaciones de ARCA, requiere una integración adicional.
@@ -33,14 +33,14 @@ Abrí **Configuración → Roles y permisos**, editá el rol asignado al usuario
 |---|---|
 | Consultar el estado y la configuración de ARCA (`arca.read`) | Ver el CUIT, el resultado y el punto de venta. |
 | Administrar credenciales, pruebas y punto de venta de ARCA (`arca.connections.manage`) | Consultar la configuración, guardar credenciales y punto de venta, y ejecutar pruebas. |
+| Solicitar y consultar CAE de prueba (`arca.invoices.authorize`) | Junto con Ver ventas (`sales.read`), permite operar desde una factura confirmada. |
 
 Los propietarios y administradores de la empresa mantienen acceso al módulo. En empresas existentes, si el grupo **ARCA** aún no aparece al editar roles, registrá los permisos mediante el seed de RBAC del backend (`pnpm run seed:rbac <tenant>`) antes de asignarlos.
 
 ## Requisitos previos
 
-- Tener habilitado el acceso a **WSASS** y generar un certificado para testing.
-- Autorizar el certificado a usar el servicio de facturación electrónica para el CUIT representado en homologación.
-- Contar con el certificado X.509 en PEM y su clave privada PEM sin contraseña. Cada archivo puede pesar hasta 64 KB.
+- En homologación se necesita **WSASS**. En producción usá **Administración de Certificados Digitales** y el **Administrador de Relaciones de Clave Fiscal**.
+- Para probar la conexión, autorizá el servicio de facturación electrónica WSFE para el CUIT representado en el ambiente elegido.
 - En el backend local, definir `ARCA_CREDENTIALS_ENCRYPTION_KEY` con una clave hexadecimal de 64 caracteres y disponer de OpenSSL. Se puede generar la clave con:
 
 ```bash
@@ -71,29 +71,82 @@ Reiniciá el backend y verificá que ARCA esté habilitado para esa empresa desd
 
 Este modo no prueba certificados, permisos WSASS, conectividad con ARCA ni emisión de comprobantes. Para validar eso necesitás credenciales reales de homologación.
 
+## Descargar el CSR y subir solo el certificado de ARCA
+
 <Steps>
 
-1. Iniciá sesión en la empresa y abrí **ARCA → Conexión**.
-2. Ingresá el **CUIT emisor/representado** de homologación, sin guiones.
-3. Seleccioná el certificado y su clave privada PEM.
-4. Presioná **Guardar credenciales**. El sistema verifica que la clave corresponda al certificado y lo cifra antes de guardarlo.
-5. Presioná **Probar conexión con ARCA**. El backend solicita un ticket a WSAA y consulta los puntos de venta disponibles en WSFE.
-6. Elegí un punto de venta devuelto por ARCA y guardalo.
+1. En **ARCA → Conexión**, revisá la empresa activa y elegí **Homologación** o **Producción**.
+2. Verificá el CUIT y el alias. Presioná **Generar y descargar CSR**. AsteriskSuite guarda cifrada la clave privada. **Volver a descargar CSR** recupera la misma solicitud, incluso después de cerrar la pantalla.
+3. Entregá el archivo `.csr` a **Administración de Certificados Digitales** para producción o usá el contenido del archivo en **WSASS** para homologación. Autorizá WSFE en el ambiente correspondiente.
+4. Volvé a la misma empresa y ambiente. Subí únicamente el certificado que emitió ARCA en formato PEM (`.crt`, `.cer` o `.pem`, hasta 64 KB). Elegí **Guardar certificado**. Si la clave no corresponde al certificado, podés corregir el archivo y volver a intentar.
+5. Presioná **Probar conexión con ARCA**. Elegí el punto de venta que corresponda entre los que devuelve WSFE y guardalo.
 
 </Steps>
+
+Al renovar, la solicitud pendiente conserva el certificado anterior hasta guardar el nuevo. Después hay que volver a probar la conexión y elegir el punto de venta.
+
+Si generaste la solicitud fuera de la aplicación, usá **Ya tengo un certificado y su clave privada**. Necesitás la clave original en formato PEM sin contraseña (`.key` o `.pem`, hasta 64 KB). El CSR no contiene la clave privada. Si la perdiste, solicitá otro certificado. Guardar una importación reemplaza también cualquier solicitud pendiente de ese ambiente.
+
+Para producción aplicá la migración `20261222_arca_production` en la base pública con `pnpm migrate:arca-settings` desde el backend compilado. Conservá la misma clave de cifrado entre despliegues.
+
+## Consultar el último comprobante autorizado
+
+Desde **ARCA → Conexión**, probá la conexión y guardá el punto de venta. Con permiso para administrar conexiones y el módulo habilitado para escritura, en **Último comprobante autorizado** vas a ver el ambiente y el PV guardado.
+
+1. Elegí **Traer tipos de comprobante de ARCA** y seleccioná un tipo, por ejemplo Factura A.
+2. Presioná **Consultar último autorizado**. La consulta usa el CUIT de ese ambiente y el punto de venta guardado. Si ARCA informa cero, todavía no hay comprobantes autorizados para esa combinación.
+3. El próximo número es una estimación. Si otra persona factura desde otro sistema, volvé a consultar. Esta operación no emite comprobantes, no solicita CAE ni cambia la numeración local.
+
+## Solicitar un CAE de prueba
+
+El administrador debe actualizar la base pública con `pnpm migrate:arca-settings:dev` desde el backend, incluso si ya configuró ARCA antes. La actualización agrega el interruptor y el registro de pruebas por empresa. El interruptor empieza apagado.
+
+1. En **Configuración → ARCA → Conexión**, elegí **Homologación**. Usá un certificado de WSASS, probá la conexión y guardá un punto de venta del CUIT de la empresa.
+2. Activá **Probar facturas de venta en homologación**. Si cambiás el certificado o el punto de venta, tenés que volver a activarlo.
+3. En **Ventas → Facturas**, abrí una factura A, B o C confirmada. Para practicar usá una empresa de prueba con datos de prueba. La confirmación interna conserva sus efectos habituales en el ERP.
+4. Elegí **Solicitar CAE de prueba**. Revisá el CUIT, el documento del cliente, la letra, el punto de venta, el IVA y el total antes de elegir **Enviar a homologación**.
+
+Se admiten productos en pesos argentinos, con CUIT del cliente o DNI para consumidores finales. Las facturas A y B admiten IVA sin otros tributos. La C se envía sin IVA discriminado. Los servicios y las operaciones en otras monedas quedan fuera de esta etapa.
+
+- **Aprobada**. Se muestran el número de homologación, el CAE y su vencimiento. El resultado no tiene valor fiscal. No reemplaza la numeración interna ni modifica el PDF.
+- **Rechazada**. Revisá la observación de ARCA antes de volver a intentarlo.
+- **Resultado pendiente**. Usá **Consultar resultado** para verificar el número reservado. Si ARCA no lo encuentra o devuelve datos diferentes, pedí una revisión antes de seguir con esa numeración. La consulta nunca vuelve a enviar la factura.
+
+## Cómo traer los VEP de ARCA a pagar
+
+1. En ARCA, abrí **Presentación de DDJJ y Pagos → Pagos → Consulta**, elegí **Pendientes** y filtrá por CUIT. Copiá los resultados con los encabezados o exportalos a CSV.
+2. En AsteriskSuite, entrá a **Configuración → ARCA → VEP** y revisá el CUIT. Se usa el de la empresa o, si falta, el de la conexión de producción al seleccionar ese ambiente.
+3. Elegí **Pegar consulta** y luego **Revisar pendientes**, o usá **Abrir CSV**. Incluí **Nro. VEP**, **CUIT**, **Importe** en pesos y **Estado**. Se admiten hasta 500 filas y 512 KB con columnas separadas por tabulaciones, punto y coma o comas. Corregí cualquier CUIT ajeno, número repetido o importe inválido antes de volver a intentar.
+
+**Solo a pagar** viene activo. El total toma todos los pendientes reconocidos en la consulta importada, incluso si filtrás la tabla. Se excluyen los vencidos según el estado o la fecha informada, los anulados o revertidos, los estados desconocidos y los pagos que figuran en ARCA o en Tesorería. Un VEP asociado que aún no fue pagado sigue sumando. Desactivá el filtro para revisar todas las filas.
+
+El sistema procesa el archivo en el navegador y consulta los números en Tesorería para comparar sus estados. La vista previa se descarta al salir. Para actualizar los estados de ARCA, repetí la consulta en el portal y volvé a traer los datos.
+
+Si el VEP corresponde a retenciones pendientes, elegí **Asociar**. Revisá número, importe y vencimiento en **Retenciones**, seleccioná las retenciones en pesos y confirmá con **Asociar VEP**. Se requiere permiso para crear pagos y ambos módulos habilitados para escritura. El pago se registra por separado en Tesorería.
+
+La autorización de facturación WSFE no sincroniza los VEP. La [API de pagos de ARCA](https://www.afip.gob.ar/ws/SETIWS-PAGO-API/Manual_para_el_desarrollador_setiws-pago-api.pdf) exige a los organismos externos un convenio de intercambio de información. Documenta la consulta por número de VEP o identificador de transacción del organismo. Para conocer la disponibilidad de un servicio de listado por CUIT, consultá a soporte técnico de ARCA en `sri@arca.gob.ar`.
 
 ## Resultado y seguridad
 
 - **Conexión comprobada** indica que WSAA entregó el ticket y WSFE respondió la consulta de puntos de venta.
 - **No se pudo validar** muestra el último error recibido o una indicación de conectividad.
 - La clave privada y el ticket de acceso se guardan cifrados en la base pública. No se devuelven al frontend. El backend necesita la misma clave de cifrado para leerlos.
-- La prueba usa únicamente homologación. La conexión de producción y la emisión de comprobantes no están habilitadas desde esta pantalla.
+- La prueba usa el ambiente seleccionado. El botón de autorización de facturas opera exclusivamente en homologación.
 
 ## Problemas frecuentes
+
+### Certificado no emitido por AC de confianza
+
+Si ARCA muestra este mensaje, revisá el ambiente del certificado. Un certificado de producción, aunque esté vigente, será rechazado en homologación. Conservá el certificado de producción y su clave por separado.
+
+Para probar en homologación, solicitá un certificado de pruebas mediante **WSASS**, autorizalo para **WSFE** y el CUIT representado, y subí el certificado en el mismo ambiente. Al guardar vas a reemplazar las credenciales de homologación de la empresa activa. Después elegí **Probar conexión con ARCA**.
+
+### Otros errores de conexión
 
 | Mensaje o síntoma | Posible causa | Qué revisar |
 |---|---|---|
 | No se pudo firmar la solicitud | OpenSSL no está instalado o no se encuentra en el `PATH`. | Instalá OpenSSL o configurá `OPENSSL_BIN` con la ruta al ejecutable. |
+| No se pudo resolver el servidor o se agotó el tiempo de espera | El backend no pudo completar la conexión con ARCA. | Revisá desde el servidor el DNS y la salida HTTPS al servicio indicado, [autenticación (WSAA)](https://wsaahomo.afip.gov.ar/ws/services/LoginCms?WSDL) o [puntos de venta (WSFE)](https://wswhomo.afip.gov.ar/wsfev1/service.asmx?WSDL). Abrir estas direcciones comprueba la conectividad sin validar credenciales. |
 | Certificado o clave inválidos | Formato no PEM, clave protegida con contraseña o archivos que no corresponden entre sí. | Volvé a exportar el certificado X.509 y la clave privada sin contraseña. |
 | Computador no autorizado | El certificado no está habilitado para WSFE en WSASS o se usó uno de producción. | Autorizá el certificado para facturación electrónica en homologación y verificá el entorno. |
 | No aparecen puntos de venta | El CUIT representado no tiene puntos de venta habilitados para WSFE en el entorno de prueba. | Revisá el CUIT y el alta de puntos de venta de homologación. |
