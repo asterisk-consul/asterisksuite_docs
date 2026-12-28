@@ -22,6 +22,8 @@ Los permisos se administran en **Tesorería → Acreedores y préstamos** dentro
 
 Para crear un movimiento también se necesita `payments.create`; la confirmación usa `payments.confirm`. Se verifican los permisos sobre la caja o banco elegido. El alta de una nueva ficha de tercero requiere `business_parties.create`.
 
+En **Tesorería → Pagos → Nuevo pago/cobro**, la pestaña **Acreedores** aparece junto a **Documentos** en el paso 2 para pagos y cobros en modo **Normal**. Requiere que la empresa tenga el módulo activo y que puedas consultar acreedores. Si está desactivado, se muestra directamente el listado de documentos. En modo de solo lectura podés consultar saldos, sin crear movimientos.
+
 ## Reutilizar una parte interesada
 
 En **Acreedores y préstamos**, usá **Nuevo acreedor** para crear una ficha directamente desde el módulo, sin ir a Partes interesadas. El formulario queda limitado al tipo **Acreedor** y la ficha queda disponible para seleccionar al simular un préstamo. Esta acción no crea una simulación ni registra deuda.
@@ -41,7 +43,7 @@ Los préstamos tienen un registro de financiación propio. No se mezclan con las
 
 Si es **Deuda existente**, ingresá el capital original y sus condiciones. Al registrar la deuda podés cargar una acción por cada pago previo: marcar cuotas completas o indicar un importe. El importe se aplica desde las cuotas más antiguas, primero a intereses y después a capital. Ingresá la fecha y, si corresponde, la cotización ARS/USD de cada acción; así el resumen en dólares respeta las cotizaciones históricas. Queda como antecedente de apertura: no crea movimientos ficticios de caja, banco o Tesorería.
 
-Para **Dinero nuevo**, después de registrar el acuerdo se crea el **Ingreso del préstamo** desde el detalle. Es un movimiento de financiación, no un cobro comercial: queda asociado al acreedor, pero no se le asocian facturas ni genera cuenta corriente comercial. Al crearlo podés asociar una **cuenta contable** opcional. Confirmalo desde el mismo detalle, en **Movimientos**. Si ya existe un borrador, se reutiliza para evitar duplicarlo. Hasta confirmarlo, figura **Ingreso pendiente**, no entra en el resumen de deuda y no admite devoluciones.
+Para **Dinero nuevo**, después de registrar el acuerdo podés crear el **Ingreso del préstamo** desde el detalle o desde **Nuevo pago/cobro**. Elegí **Cobro → Normal → Acreedores** y usá **Registrar ingreso**. El cobro queda asociado al acreedor y al préstamo, sin afectar facturas ni la cuenta corriente comercial. Podés asociar una **cuenta contable** opcional. Se abre el detalle del movimiento para confirmarlo. Si ya existe un borrador de ingreso, se reutiliza. Hasta confirmarlo, el préstamo figura como **Ingreso pendiente**, queda fuera del resumen de deuda y no admite devoluciones.
 
 La tasa siempre es **mensual** y se multiplica por los meses entre cuotas. Los intereses iniciales son una proyección mientras la propuesta es una simulación; al registrar el acuerdo integran la deuda pactada. No hay capitalización automática ni cálculo automático de mora.
 
@@ -57,9 +59,13 @@ Podés cargar intereses al simular o comenzar con capital solamente. Después de
 
 La tasa de un ajuste posterior toma el capital original o el capital pendiente **actual**, según la opción elegida. La fecha documenta a qué día corresponde; no reconstruye una deuda histórica para calcular retroactivamente. Los ajustes quedan en el historial con su motivo, cálculo y distribución; no se sobrescriben los pagos.
 
-## Pagar varias cuotas o una parte
+## Pagar cuotas desde Tesorería
 
-Desde **Pagar cuotas**, marcá una o varias cuotas y completá cuánto devolver de capital e intereses en cada una. Se admite pago parcial. El importe aplicado reduce la deuda en la moneda contractual del préstamo.
+En **Nuevo pago/cobro**, elegí **Pago → Normal → Acreedores**. Buscá por nombre del acreedor o descripción del préstamo. Cada fila muestra el total acordado, cuánto se pagó y el saldo pendiente en la moneda del préstamo. Elegí **Pagar cuotas** para abrir la distribución del pago. También podés iniciar esta acción desde el detalle del préstamo.
+
+### Pagar varias cuotas o una parte
+
+Marcá una o varias cuotas del mismo préstamo y completá cuánto devolver de capital e intereses en cada una. Se admite pago parcial. Al confirmar el movimiento, el importe aplicado reduce la deuda en la moneda del préstamo.
 
 Podés elegir efectivo o transferencia y cualquier fondo activo disponible. También podés asociar una **cuenta contable** opcional al pago, igual que en pagos y cobros. Si la moneda del fondo difiere de la moneda del préstamo, el sistema convierte el importe para la caja o banco; para ARS/USD se informa la cotización del día del pago. Las cuotas seleccionadas no cambian al actualizar la cotización. El movimiento se crea desde el préstamo y queda asociado al acreedor. Se confirma o anula desde la pestaña **Movimientos**; al anularlo se revierte caja o banco y se recalcula el saldo del préstamo. No hace falta asociar una factura: no genera un cobro comercial ni un movimiento de cuenta corriente comercial.
 

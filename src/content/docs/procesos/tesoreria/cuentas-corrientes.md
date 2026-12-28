@@ -59,6 +59,12 @@ Cuando se paga o cobra un comprobante en **USD**, se conserva la cotización his
 
 Al confirmar un pago o cobro **A cuenta**, el saldo disponible se registra en la cuenta corriente del cliente o proveedor. Cuando se aplica a una factura, a un saldo inicial o a una OV permitida por el circuito, disminuye el disponible y se registra la imputación en el comprobante sin duplicar el saldo. En el detalle de la cuenta, estos movimientos se identifican como **A cuenta**. Si se quita la aplicación, el importe vuelve a quedar disponible.
 
+### Facturas y órdenes de venta en la cuenta corriente
+
+En el circuito **OV y luego factura**, una factura directa suma su importe completo a la deuda del cliente. Si parte de una orden de venta, el crédito **Reemplazo OV → factura** descuenta como máximo la deuda provisoria de esa orden que aún queda por reemplazar. Consultá el [ejemplo de facturación parcial](/procesos/ventas/facturacion/#facturas-directas-y-reemplazo-de-deuda-de-la-ov).
+
+Los movimientos de una OV en estado **Lista despacho** siguen visibles. El historial excluye los de una OV **Cancelada** o una factura **Anulada**, tanto en moneda base como en la vista en USD.
+
 ## Saldo inicial
 
 Desde la pantalla se puede registrar un **saldo inicial** por tercero, para migrar cuentas existentes.

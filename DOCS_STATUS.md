@@ -6,14 +6,71 @@
 
 | | |
 | --- | --- |
-| Última versión de la app | **v0.197.1-alpha** (2026-12-15) |
+| Última versión de la app | **v0.203.0-alpha** (2026-12-28) |
 | Documentación al día hasta | **v0.135.0-alpha** |
 | Última revisión de docs | 2026-11-05 |
-| Versiones pendientes de revisar | **120** (0.197.1-alpha, 0.197.0-alpha, 0.196.1-alpha, 0.196.0-alpha, 0.195.0-alpha, 0.194.1-alpha, 0.194.0-alpha, 0.193.1-alpha, 0.193.0-alpha, 0.192.0-alpha, 0.191.2-alpha, 0.191.1-alpha, 0.191.0-alpha, 0.190.0-alpha, 0.189.0-alpha, 0.188.0-alpha, 0.187.5-alpha, 0.187.4-alpha, 0.187.3-alpha, 0.187.2-alpha, 0.187.1-alpha, 0.187.0-alpha, 0.186.0-alpha, 0.185.0-alpha, 0.184.3-alpha, 0.184.2-alpha, 0.184.1-alpha, 0.184.0-alpha, 0.183.13-alpha, 0.183.12-alpha, 0.183.11-alpha, 0.183.10-alpha, 0.183.9-alpha, 0.183.8-alpha, 0.183.7-alpha, 0.183.6-alpha, 0.183.5-alpha, 0.183.4-alpha, 0.183.3-alpha, 0.183.2-alpha, 0.183.1-alpha, 0.183.0-alpha, 0.182.1-alpha, 0.182.0-alpha, 0.181.1-alpha, 0.181.0-alpha, 0.180.4-alpha, 0.180.3-alpha, 0.180.2-alpha, 0.180.1-alpha, 0.180.0-alpha, 0.179.0-alpha, 0.178.3-alpha, 0.178.1-alpha, 0.178.0-alpha, 0.177.0-alpha, 0.176.1-alpha, 0.176.0-alpha, 0.175.0-alpha, 0.174.0-alpha, 0.173.3-alpha, 0.173.2-alpha, 0.173.1-alpha, 0.173.0-alpha, 0.172.0-alpha, 0.171.0-alpha, 0.170.0-alpha, 0.169.0-alpha, 0.168.2-alpha, 0.168.1-alpha, 0.168.0-alpha, 0.167.0-alpha, 0.166.0-alpha, 0.165.1-alpha, 0.165.0-alpha, 0.164.1-alpha, 0.164.0-alpha, 0.163.0-alpha, 0.162.0-alpha, 0.161.0-alpha, 0.160.0-alpha, 0.159.0-alpha, 0.158.1-alpha, 0.158.0-alpha, 0.157.0-alpha, 0.156.0-alpha, 0.155.1-alpha, 0.155.0-alpha, 0.154.0-alpha, 0.153.3-alpha, 0.153.2-alpha, 0.153.1-alpha, 0.153.0-alpha, 0.152.0-alpha, 0.151.3-alpha, 0.151.1-alpha, 0.151.0-alpha, 0.150.0-alpha, 0.149.0-alpha, 0.148.5-alpha, 0.148.4-alpha, 0.148.3-alpha, 0.148.0-alpha, 0.147.0-alpha, 0.146.0-alpha, 0.145.0-alpha, 0.144.1-alpha, 0.144.0-alpha, 0.143.0-alpha, 0.142.0-alpha, 0.141.0-alpha, 0.140.2-alpha, 0.140.1-alpha, 0.140.0-alpha, 0.139.0-alpha, 0.138.2-alpha, 0.138.1-alpha, 0.138.0-alpha, 0.137.1-alpha, 0.136.0-alpha) |
+| Versiones pendientes de revisar | **127** (0.203.0-alpha, 0.202.0-alpha, 0.201.0-alpha, 0.200.1-alpha, 0.200.0-alpha, 0.199.0-alpha, 0.198.0-alpha, 0.197.1-alpha, 0.197.0-alpha, 0.196.1-alpha, 0.196.0-alpha, 0.195.0-alpha, 0.194.1-alpha, 0.194.0-alpha, 0.193.1-alpha, 0.193.0-alpha, 0.192.0-alpha, 0.191.2-alpha, 0.191.1-alpha, 0.191.0-alpha, 0.190.0-alpha, 0.189.0-alpha, 0.188.0-alpha, 0.187.5-alpha, 0.187.4-alpha, 0.187.3-alpha, 0.187.2-alpha, 0.187.1-alpha, 0.187.0-alpha, 0.186.0-alpha, 0.185.0-alpha, 0.184.3-alpha, 0.184.2-alpha, 0.184.1-alpha, 0.184.0-alpha, 0.183.13-alpha, 0.183.12-alpha, 0.183.11-alpha, 0.183.10-alpha, 0.183.9-alpha, 0.183.8-alpha, 0.183.7-alpha, 0.183.6-alpha, 0.183.5-alpha, 0.183.4-alpha, 0.183.3-alpha, 0.183.2-alpha, 0.183.1-alpha, 0.183.0-alpha, 0.182.1-alpha, 0.182.0-alpha, 0.181.1-alpha, 0.181.0-alpha, 0.180.4-alpha, 0.180.3-alpha, 0.180.2-alpha, 0.180.1-alpha, 0.180.0-alpha, 0.179.0-alpha, 0.178.3-alpha, 0.178.1-alpha, 0.178.0-alpha, 0.177.0-alpha, 0.176.1-alpha, 0.176.0-alpha, 0.175.0-alpha, 0.174.0-alpha, 0.173.3-alpha, 0.173.2-alpha, 0.173.1-alpha, 0.173.0-alpha, 0.172.0-alpha, 0.171.0-alpha, 0.170.0-alpha, 0.169.0-alpha, 0.168.2-alpha, 0.168.1-alpha, 0.168.0-alpha, 0.167.0-alpha, 0.166.0-alpha, 0.165.1-alpha, 0.165.0-alpha, 0.164.1-alpha, 0.164.0-alpha, 0.163.0-alpha, 0.162.0-alpha, 0.161.0-alpha, 0.160.0-alpha, 0.159.0-alpha, 0.158.1-alpha, 0.158.0-alpha, 0.157.0-alpha, 0.156.0-alpha, 0.155.1-alpha, 0.155.0-alpha, 0.154.0-alpha, 0.153.3-alpha, 0.153.2-alpha, 0.153.1-alpha, 0.153.0-alpha, 0.152.0-alpha, 0.151.3-alpha, 0.151.1-alpha, 0.151.0-alpha, 0.150.0-alpha, 0.149.0-alpha, 0.148.5-alpha, 0.148.4-alpha, 0.148.3-alpha, 0.148.0-alpha, 0.147.0-alpha, 0.146.0-alpha, 0.145.0-alpha, 0.144.1-alpha, 0.144.0-alpha, 0.143.0-alpha, 0.142.0-alpha, 0.141.0-alpha, 0.140.2-alpha, 0.140.1-alpha, 0.140.0-alpha, 0.139.0-alpha, 0.138.2-alpha, 0.138.1-alpha, 0.138.0-alpha, 0.137.1-alpha, 0.136.0-alpha) |
 
 ## Pendientes
 
 Cada entrada es una versión de la app que todavía no se revisó contra los contenidos de `src/content/docs/`.
+
+### v0.203.0-alpha (2026-12-28) — pendiente
+
+- Alternar entre Documentos y Acreedores en pagos y cobros normales cuando la empresa tenga el módulo activo y el usuario tenga permiso de consulta
+- Buscar préstamos por acreedor o descripción, consultar saldos y aplicar pagos totales o parciales a capital e intereses
+- Registrar desde Cobros el ingreso pendiente de un préstamo en caja o banco
+- Registrar el importe completo de las facturas directas y limitar el reemplazo de deuda al saldo provisorio de la OV vinculada
+- Recalcular las cantidades facturadas por producto y variante al editar facturas, anularlas o eliminar borradores de una OV
+- Contar solo facturas confirmadas para habilitar la entrega e impedir que se anule una OV con facturas confirmadas
+- Mantener visibles los movimientos de las OV listas para despacho y excluir los comprobantes anulados según su tipo, también en la vista en USD
+- Actualizar las guías de pagos, cobros, acreedores, facturación y cuentas corrientes
+
+### v0.202.0-alpha (2026-12-15) — pendiente
+
+- Recalcular los importes pagados de los comprobantes al anular o revertir pagos
+- Agregar una herramienta avanzada para revisar y regularizar pagos anulados con diferencias justificadas y auditoría
+- Mostrar en la vista previa solo comprobantes corregibles y avisar los casos que requieren revisión manual
+- Documentar la regularización de pagos anulados desde Ajustes
+
+### v0.201.0-alpha (2026-12-21) — pendiente
+
+- Exportar movimientos de caja a Excel y CSV con importes, moneda, saldos y estado
+- Documentar la descarga de movimientos de caja y el alcance de los anulados
+
+### v0.200.1-alpha (2026-12-18) — pendiente
+
+- Actualizar el archivo de bloqueo de dependencias
+- Agregar @nuxthub/core y actualizar el archivo de bloqueo de dependencias
+- Retirar las guías antiguas de corredores y la política de versionado anterior
+- Ajustar el ejemplo HTTP de vehículos
+
+### v0.200.0-alpha (2026-12-17) — pendiente
+
+- Crear órdenes de venta en borrador con productos, precios y datos de entrega
+- Cargar facturas de compra manualmente en borrador sin una captura previa
+- Buscar, crear, editar y mover tareas del CRM según los permisos del usuario
+- Elegir los accesos OAuth al conectar una IA y revisarlos desde Conexiones de IA
+- Consultar si una acción requiere habilitar un módulo, autorizar un alcance OAuth o conceder un permiso al usuario
+- Aplicar en las consultas de ventas las restricciones de visibilidad de importes de las órdenes
+- Documentar las nuevas operaciones y cómo actualizar y volver a autorizar la conexión
+
+### v0.199.0-alpha (2026-12-16) — pendiente
+
+- Crear y editar grupos de vendedores empleados o socios por empresa
+- Mostrar y filtrar los grupos configurados en Comisiones de venta multiempresa
+- Guardar por usuario el descarte o la apertura del recorrido de interfaz para evitar invitaciones repetidas
+- Usar el menú lateral Normal como valor inicial y actualizar la preferencia anterior por defecto
+- Documentar los grupos de vendedores, su uso en reportes y las preferencias de navegación
+
+### v0.198.0-alpha (2026-12-15) — pendiente
+
+- Reunir conexión de homologación, puntos de venta, VEP registrados y accesos en el centro de configuración de ARCA
+- Cambiar entre empresas con acceso existente y consultar el estado de ARCA de cada una
+- Asignar permisos independientes para consultar ARCA y administrar credenciales desde Roles y permisos
+- Respetar el modo solo lectura en la configuración y facilitar la activación del módulo por empresa
+- Mostrar Conexión con ARCA en el submenú Fiscal e impuestos y abrir los VEP desde su pestaña
+- Actualizar la guía de activación, conexión y permisos de ARCA
 
 ### v0.197.1-alpha (2026-12-15) — parcial
 

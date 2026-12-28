@@ -16,7 +16,7 @@ Al cambiar las condiciones para remitir, el sistema vuelve a evaluar las órdene
 - **La deuda se registra desde**:
   - **Factura** — la deuda nace al confirmar la factura.
   - **Orden de venta** — la deuda nace al confirmar la OV.
-  - **OV y luego factura** — la OV genera deuda provisoria y la factura la reemplaza sin duplicarla.
+  - **OV y luego factura** — la OV genera deuda provisoria. Una factura directa genera deuda por su importe completo. Si la factura proviene de una OV con deuda provisoria, la cuenta corriente muestra también el crédito **Reemplazo OV → factura** hasta el importe que falta reemplazar.
 - **El cobro se puede aplicar a**: Factura, Orden de venta u **OV o factura**.
 - **Condición para remitir**: porcentaje mínimo cobrado y/o factura confirmada. Al cambiar estas reglas, se recalcula la disponibilidad de entrega de las OV que aún no tienen remito.
 - **Dirección de entrega en la OV**: puede ser opcional u obligatoria. Si es obligatoria, se valida al guardar y al confirmar; el resto de los datos de entrega sigue siendo opcional. Si queda opcional, podés activar o desactivar los avisos cuando toda la sección está vacía: al guardar se pide confirmación para crearla sin datos y, al confirmar una OV, se vuelve a advertir antes de permitir continuar.
