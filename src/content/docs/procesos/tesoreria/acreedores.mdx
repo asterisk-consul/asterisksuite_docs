@@ -16,7 +16,7 @@ Los permisos se administran en **Tesorería → Acreedores y préstamos** dentro
 | `creditors.read` | Consultar propuestas, préstamos y cuenta por acreedor. |
 | `creditors.create` | Guardar simulaciones, registrar una deuda directa y asociar el tercero como acreedor. |
 | `creditors.confirm` | Registrar la deuda acordada. |
-| `creditors.interest` | Previsualizar, agregar o reducir intereses. |
+| `creditors.interest` | Previsualizar y ajustar deuda adicional e intereses. |
 | `creditors.pay` | Crear ingresos y devoluciones vinculadas al préstamo. |
 | `creditors.cancel` | Anular propuestas y préstamos sin movimientos vigentes. |
 
@@ -34,8 +34,8 @@ Los préstamos tienen un registro de financiación propio. No se mezclan con las
 
 ## Simular y registrar
 
-1. Ingresá descripción, capital, moneda, fecha de inicio, primer vencimiento, cantidad de cuotas y frecuencia.
-2. Elegí **Sin intereses / definir después**, un importe total pactado o una tasa mensual sobre capital original o pendiente.
+1. Ingresá descripción, capital, moneda, fecha de inicio, primer vencimiento, cantidad de cuotas y frecuencia de devolución.
+2. Elegí **Sin intereses / definir después**, un importe total pactado o una tasa por período sobre capital original o pendiente. Para la tasa, seleccioná frecuencia mensual, bimestral o anual.
 3. Usá **Calcular proyección** para revisar capital, intereses, importe de las cuotas y capital restante. Las cuotas amortizan capital en partes iguales; los centavos se distribuyen conservando el total.
 4. Guardá la simulación para comparar propuestas. Este paso no mueve fondos ni genera deuda activa.
 5. Si las condiciones ya están definidas, usá **Crear deuda** desde el listado para omitir la simulación. Requiere los permisos de creación y confirmación. En una deuda existente, indicá si hubo pagos previos: si los hubo, se abre su carga con fechas e importes antes de registrarla; si no, queda registrada directamente. Para dinero nuevo, el ingreso en caja o banco se registra después desde el detalle.
@@ -45,11 +45,11 @@ Si es **Deuda existente**, ingresá el capital original y sus condiciones. Al re
 
 Para **Dinero nuevo**, después de registrar el acuerdo podés crear el **Ingreso del préstamo** desde el detalle o desde **Nuevo pago/cobro**. Elegí **Cobro → Normal → Acreedores** y usá **Registrar ingreso**. El cobro queda asociado al acreedor y al préstamo, sin afectar facturas ni la cuenta corriente comercial. Podés asociar una **cuenta contable** opcional. Se abre el detalle del movimiento para confirmarlo. Si ya existe un borrador de ingreso, se reutiliza. Hasta confirmarlo, el préstamo figura como **Ingreso pendiente**, queda fuera del resumen de deuda y no admite devoluciones.
 
-La tasa siempre es **mensual** y se multiplica por los meses entre cuotas. Los intereses iniciales son una proyección mientras la propuesta es una simulación; al registrar el acuerdo integran la deuda pactada. No hay capitalización automática ni cálculo automático de mora.
+La frecuencia de la tasa puede ser mensual, bimestral o anual. El interés simple de cada cuota se prorratea por el tiempo transcurrido desde el inicio hasta el primer vencimiento y, después, por el intervalo entre cuotas. Por ejemplo, una tasa anual del 10% con una única cuota vencida al año agrega 10% de interés sobre su base. El formulario muestra el cálculo y su ayuda explica la fórmula. Los intereses iniciales son una proyección mientras la propuesta es una simulación; al registrar el acuerdo integran la deuda pactada. No hay capitalización automática ni cálculo automático de mora.
 
 ## Intereses al inicio o después
 
-Podés cargar intereses al simular o comenzar con capital solamente. Después de registrar el préstamo, usá **Agregar / ajustar intereses**:
+Podés cargar intereses al simular o comenzar con capital solamente. Después de registrar el préstamo, usá **Ajustar intereses**:
 
 - Indicá fecha, motivo e importe fijo o tasa mensual y cantidad de meses.
 - Elegí las cuotas pendientes entre las que se repartirá el interés.
@@ -59,13 +59,21 @@ Podés cargar intereses al simular o comenzar con capital solamente. Después de
 
 La tasa de un ajuste posterior toma el capital original o el capital pendiente **actual**, según la opción elegida. La fecha documenta a qué día corresponde; no reconstruye una deuda histórica para calcular retroactivamente. Los ajustes quedan en el historial con su motivo, cálculo y distribución; no se sobrescriben los pagos.
 
+## Agregar capital o deuda a un préstamo activo
+
+Desde el detalle de un préstamo activo, elegí **Agregar deuda** para sumar capital al préstamo. Ingresá el importe, la fecha y el motivo. Distribuí el capital entre una o varias cuotas pendientes o creá una cuota nueva con vencimiento propio. El sistema recalcula el capital total, el saldo pendiente y el total del préstamo sin cambiar lo que ya se pagó. Este ajuste no crea movimientos en caja ni banco.
+
+Si hace falta, activá **Calcular intereses sobre la deuda agregada** e indicá la tasa por período, su frecuencia (mensual, bimestral o anual) y la cantidad de períodos. El interés simple se calcula como capital agregado × tasa ÷ 100 × períodos, sin capitalización ni cambios sobre los intereses ya acordados. El importe calculado aparece mientras completás el formulario. El ícono de ayuda junto a **Intereses** explica la fórmula. Por ejemplo, una tasa anual aplicada por un período suma el interés de un año. Podés crear una cuota nueva y fijarle el vencimiento para que reúna el capital y sus intereses. Antes de confirmar, **Ver deuda recalculada** muestra el nuevo total y el reparto por cuota. Si cambió el saldo, volvé a calcular para confirmar.
+
+El ajuste conserva fecha, motivo, cálculo y distribución en el historial. En la vista en dólares, el capital adicional usa la cotización histórica de la fecha del ajuste cuando está disponible.
+
 ## Pagar cuotas desde Tesorería
 
 En **Nuevo pago/cobro**, elegí **Pago → Normal → Acreedores**. Buscá por nombre del acreedor o descripción del préstamo. Cada fila muestra el total acordado, cuánto se pagó y el saldo pendiente en la moneda del préstamo. Elegí **Pagar cuotas** para abrir la distribución del pago. También podés iniciar esta acción desde el detalle del préstamo.
 
 ### Pagar varias cuotas o una parte
 
-Marcá una o varias cuotas del mismo préstamo y completá cuánto devolver de capital e intereses en cada una. Se admite pago parcial. Al confirmar el movimiento, el importe aplicado reduce la deuda en la moneda del préstamo.
+Marcá una o varias cuotas del mismo préstamo y completá cuánto devolver de capital e intereses en cada una. El selector comienza mostrando las cuotas pendientes del mes actual; podés elegir otro mes o **Todos los meses**. La selección puede incluir cuotas de varios meses. Se admite pago parcial. Al confirmar el movimiento, el importe aplicado reduce la deuda en la moneda del préstamo.
 
 Podés elegir efectivo o transferencia y cualquier fondo activo disponible. También podés asociar una **cuenta contable** opcional al pago, igual que en pagos y cobros. Si la moneda del fondo difiere de la moneda del préstamo, el sistema convierte el importe para la caja o banco; para ARS/USD se informa la cotización del día del pago. Las cuotas seleccionadas no cambian al actualizar la cotización. El movimiento se crea desde el préstamo y queda asociado al acreedor. Se confirma o anula desde la pestaña **Movimientos**; al anularlo se revierte caja o banco y se recalcula el saldo del préstamo. No hace falta asociar una factura: no genera un cobro comercial ni un movimiento de cuenta corriente comercial.
 
@@ -73,11 +81,11 @@ El movimiento enlaza al préstamo mediante **Ver préstamo**. Para cambiar una a
 
 ## Consultar la cuenta y anular
 
-El listado permite filtrar por acreedor desde **Filtros** en la tabla. Cada préstamo muestra el capital original, la **deuda total acordada** (capital más intereses vigentes del plan), el importe pagado, el saldo pendiente y la fecha del último pago. El resumen agrupa la deuda acordada por moneda y muestra cuántos acreedores únicos aportan a cada total. No incluye simulaciones ni ingresos pendientes. El switch **Ocultar deudas saldadas** viene activado: excluye de la lista y del resumen los préstamos activos cuyo saldo actual es cero; al desactivarlo vuelven a aparecer. Así, el resumen muestra el monto acordado de las deudas incluidas, mientras que la tabla permite consultar cuánto se pagó y cuánto queda pendiente.
+El listado permite filtrar por acreedor desde **Filtros** en la tabla. Cada préstamo muestra el capital vigente, la **deuda total acordada** (capital más intereses vigentes del plan y ajustes), el importe pagado, el saldo pendiente y la fecha del último pago. El resumen agrupa la deuda acordada por moneda y muestra cuántos acreedores únicos aportan a cada total. No incluye simulaciones ni ingresos pendientes. El switch **Ocultar deudas saldadas** viene activado: excluye de la lista y del resumen los préstamos activos cuyo saldo actual es cero; al desactivarlo vuelven a aparecer. Así, el resumen muestra el monto acordado de las deudas incluidas, mientras que la tabla permite consultar cuánto se pagó y cuánto queda pendiente.
 
 El selector **Moneda original / Dólares** muestra los totales en su moneda contractual o los convierte según la cotización histórica de cada componente de la deuda. Si falta una cotización histórica, el resumen lo informa y no presenta un total convertido como si fuera completo. El buscador por descripción filtra la tabla; el resumen corresponde al acreedor elegido en los filtros.
 
-En cada fila, el ícono de ojo abre el detalle del préstamo. El menú de tres puntos ofrece las acciones disponibles para el estado actual: **Registrar deuda** en una simulación; **Pagar cuotas** para una deuda existente o **Registrar ingreso / pagar cuotas** para fondos nuevos; y **Ajustar intereses** en préstamos activos. La opción de pago abre el formulario correspondiente según si el préstamo todavía necesita recibir los fondos. La anulación se mantiene en el detalle para revisar allí los movimientos vinculados.
+En cada fila, el ícono de ojo abre el detalle del préstamo. El menú de tres puntos ofrece las acciones disponibles para el estado actual: **Registrar deuda** en una simulación; **Pagar cuotas** para una deuda existente o **Registrar ingreso / pagar cuotas** para fondos nuevos; y **Agregar deuda** o **Ajustar intereses** en préstamos activos. La opción de pago abre el formulario correspondiente según si el préstamo todavía necesita recibir los fondos. La anulación se mantiene en el detalle para revisar allí los movimientos vinculados.
 
 El detalle separa **Cuotas y saldos**, **Movimientos** e **Intereses** en pestañas. La vista comienza en la moneda contractual del préstamo; para consultar equivalentes, el selector **Moneda nativa / Dólares** convierte el capital, los intereses y los pagos según la cotización histórica de cada acción. Prioriza la cotización guardada en la acción y, si no hay, usa la última cotización histórica disponible para esa fecha (del tipo correspondiente o la oficial); no usa la cotización actual. Cuando existe, el tipo aplicado se muestra como `@ cotización` junto al importe. Si falta una cotización histórica, se indica y los importes afectados aparecen sin conversión. En una cuota pendiente aparece la acción **Pagar**, que abre el formulario con esa cuota seleccionada. Las condiciones originales (origen, inicio, plan e intereses) y las notas se consultan desde **Condiciones** junto al encabezado. Las tarjetas de capital pendiente, intereses pendientes y total muestran una ayuda con su cálculo. Los pagos en borrador, anulados, revertidos o eliminados no consumen saldo. Anular una devolución libera su aplicación sin volver a mover fondos desde Acreedores.
 

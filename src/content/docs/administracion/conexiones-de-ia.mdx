@@ -57,7 +57,7 @@ En el frontend Dev, usá `NUXT_PUBLIC_BASE_DOMAIN=asterisksuite.cloud` y conserv
 
 1. En el cliente de IA, agregá un servidor MCP remoto con esta URL: `https://api.tu-dominio.com/api/mcp`.
 2. Iniciá sesión en Asterisk Suite cuando aparezca la autorización.
-3. Elegí la empresa y marcá los permisos solicitados que quieras autorizar.
+3. Elegí la empresa y autorizá la conexión.
 4. Aceptá la conexión. Para conectar otra empresa, repetí la autorización y elegí esa empresa.
 
 El cliente usa OAuth con registro dinámico y PKCE. No se necesita una clave de API de OpenAI ni una clave compartida entre empresas. El cliente de IA usa su propio modelo para responder y Asterisk Suite verifica los permisos en cada herramienta.
@@ -74,23 +74,15 @@ La publicación en el directorio público requiere un paquete del plugin, un ser
 
 En el directorio, un cliente puede conectar su cuenta de Asterisk Suite y usar las funciones incluidas en su plan. La contratación del ERP se gestiona desde Asterisk Suite. Las reglas de OpenAI excluyen la venta de suscripciones digitales y los cargos específicos por usar ChatGPT dentro del plugin. [Reglas de monetización de plugins](https://developers.openai.com/plugins/plugin-guidelines#5-commerce-and-monetization)
 
-### Permisos disponibles
+### Permisos de la conexión
 
-| Alcance OAuth | Acceso que habilita |
-| --- | --- |
-| `erp:read` | Consultas de productos, stock, terceros, documentos y tareas del CRM según los permisos del usuario. |
-| `intake:files.read` | Leer archivos adjuntos de capturas propias o asignadas; también requiere `intake.read` y `media.read`. |
-| `sales:drafts.write` | Crear órdenes de venta en borrador con permiso de creación de órdenes de venta. |
-| `purchases:drafts.write` | Crear facturas de compra en borrador. El flujo con Capturas también requiere `intake.process`. |
-| `crm:tasks.write` | Crear, editar y mover tareas. Requiere `tasks.create` o `tasks.update`, según la acción. |
+OAuth identifica al usuario y limita la conexión a la empresa que eligió. No hay una lista paralela de permisos por acción: cada herramienta MCP consulta los permisos RBAC vigentes del usuario en Asterisk Suite, igual que la aplicación. Si se cambia un permiso en **Roles y permisos**, la conexión de IA recibe ese cambio en su próxima solicitud. También se respetan los módulos habilitados y los límites de acceso a documentos.
 
-Los alcances OAuth no reemplazan los roles de Asterisk Suite. Una herramienta solo aparece si el usuario también tiene los permisos necesarios en esa empresa.
-
-Administrá los permisos del usuario desde **Roles y permisos**. Para ver el acceso concedido a una aplicación, abrí **Configuración → Conexiones de IA**. Si el usuario puede realizar una acción de escritura pero falta el alcance OAuth, el servidor pide autorización al intentar usarla. En un cliente compatible, se abre el consentimiento de Asterisk Suite para la empresa elegida.
+Para cortar todo el acceso de una aplicación, abrí **Configuración → Conexiones de IA** y revocá la conexión. Para ver qué acciones están disponibles, usá `get_connection_capabilities` desde el cliente de IA.
 
 ## Crear una orden de venta con IA
 
-Asegurate de tener permiso para crear órdenes de venta. Pedile al asistente que busque el cliente, los productos y los tipos de orden disponibles. Si aparece la pantalla de autorización, elegí la empresa y aprobá **Crear borradores de órdenes de venta**. Indicá cantidades, precios, moneda y fechas. La herramienta `create_sales_order` guarda la orden en borrador para revisarla en Ventas. Si la empresa exige dirección de entrega, indicála también.
+Asegurate de tener permiso para crear órdenes de venta. Pedile al asistente que busque el cliente, los productos y los tipos de orden disponibles. Autorizá la conexión a la empresa elegida. Indicá cantidades, precios, moneda y fechas. La herramienta `create_sales_order` guarda la orden en borrador para revisarla en Ventas. Si la empresa exige dirección de entrega, indicála también.
 
 ## Crear y editar tareas del CRM con IA
 
@@ -100,7 +92,7 @@ Podés indicar una categoría y el tiempo restante estimado en minutos. Para cre
 
 ## Cargar una factura de compra sin una captura
 
-Pedile al asistente que cree un borrador manual con el proveedor, el tipo y número de factura, la fecha, la moneda y los productos con sus cantidades y precios. La herramienta `create_manual_purchase_invoice_draft` guarda el borrador en Compras. Revisá los impuestos y el total antes de confirmarlo.
+Pedile al asistente que cree un borrador manual con el proveedor, el tipo y número de factura, la fecha, la moneda y los productos con sus cantidades y precios. La herramienta `create_manual_purchase_invoice_draft` guarda el borrador en Compras. Revisá los impuestos y el total antes de confirmarlo. La acción requiere el permiso de creación de facturas de compra del usuario.
 
 ## Preparar una factura con IA
 
@@ -124,12 +116,12 @@ Abrí **Configuración → Conexiones de IA** (`/settings/connected-apps`) para 
 | --- | --- |
 | El cliente no encuentra la metadata OAuth | Confirmá que `MCP_PUBLIC_URL` sea la URL pública exacta y que el proxy publique ambas rutas de metadata y los endpoints `/authorize`, `/token`, `/register` y `/revoke`. |
 | La pantalla dice que la solicitud venció | Iniciá de nuevo la conexión desde el cliente de IA; la solicitud de autorización caduca a los 10 minutos. |
-| No aparece una herramienta | Revisá los alcances concedidos y los permisos del usuario dentro de la empresa autorizada. |
+| No aparece una herramienta | Revisá los permisos del usuario y que el módulo correspondiente esté habilitado para la empresa. |
 | ChatGPT sigue mostrando las herramientas anteriores | Después del despliegue, abrí la app en ChatGPT y elegí **Gestionar aplicación → Actualizar herramientas**. En un chat nuevo, pedile a Asterisk Suite que revise los permisos de la conexión con `get_connection_capabilities`. |
-| Falta autorización para crear una OV o gestionar tareas | Intentá usar la acción desde ChatGPT y aceptá el permiso cuando se abra Asterisk Suite. En la pantalla de autorización vas a ver qué acciones pidió la aplicación. |
+| Falta permiso para crear una OV o gestionar tareas | Revisá el permiso correspondiente en **Roles y permisos** para el usuario de la empresa autorizada. No hace falta reconectar para actualizar los permisos de una acción. |
 | No aparece una captura | La conexión solo ve capturas creadas por el usuario o asignadas a él, y requiere `intake.read` y `media.read`. |
 | La IA no puede leer un archivo | Confirmá que el cliente MCP pueda recibir contenido de imagen o recursos embebidos, además de herramientas. |
 | No puede leer el archivo | Confirmá que el archivo siga adjunto, que sea PDF o imagen y que no supere 5 MB. |
-| No puede crear el borrador | Hace falta `purchases:drafts.write`, permiso de creación para facturas de compra y `intake.process`. |
+| No puede crear el borrador | Revisá el permiso de creación para facturas de compra. Si se usa una captura, también hace falta `intake.process`. |
 
 Las conexiones actuales se pueden revocar en **Configuración → Conexiones de IA**. Para dudas sobre el proveedor de IA, consultá la configuración de seguridad y retención de datos de ese proveedor.
