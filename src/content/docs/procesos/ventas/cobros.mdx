@@ -52,7 +52,7 @@ import { Steps } from '@astrojs/starlight/components'
 
    - **Efectivo** (elige caja).
    - **Transferencia bancaria** (elige cuenta).
-   - **Cheque** (selecciona cheques disponibles).
+   - **Cheque** (selecciona cheques de terceros disponibles o ya acreditados que todavía no tengan otro cobro activo). El selector separa **Sin acreditar** y **Acreditados**; abre en **Sin acreditar**. Un cheque ya usado en un pago puede asociarse también al cobro que registra su recepción del cliente. Cada cheque admite un cobro activo y un pago activo; se aplica por el valor original, sin devolverlo a cartera ni repetir su acreditación bancaria.
    - **Tarjeta** (elige la tarjeta y el código de autorización).
 
    También podés combinar efectivo, transferencias y cheques en un solo cobro. Agregá cada medio, indicá su importe y seleccioná la caja, la cuenta o los cheques correspondientes. Los importes de cheques y fondos representan el neto efectivamente recibido; las retenciones completan el bruto aplicado a las facturas. Las tarjetas se registran por separado.

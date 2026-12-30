@@ -80,15 +80,105 @@ OAuth identifica al usuario y limita la conexión a la empresa que eligió. No h
 
 Para cortar todo el acceso de una aplicación, abrí **Configuración → Conexiones de IA** y revocá la conexión. Para ver qué acciones están disponibles, usá `get_connection_capabilities` desde el cliente de IA.
 
+### Consultar y administrar partes interesadas
+
+La conexión puede buscar y consultar el detalle de clientes, proveedores, empleados, socios y otros terceros. Si tu usuario tiene alcance para crear, también puede pedirle a la IA que cree una parte interesada; `create_business_party` admite contactos, cuentas bancarias, vínculos a ubicaciones existentes y los campos laborales de empleados o societarios de socios. `update_business_party` edita los campos dentro del alcance habilitado y `deactivate_business_party` realiza la baja lógica.
+
+El acceso se limita por tipo de tercero con las mismas reglas de la app. Los permisos generales `business_parties.*` habilitan el alcance correspondiente; `sales.customers.*` y `purchases.suppliers.*` dan acceso parcial a clientes o proveedores. También podés administrar contactos con `contacts.*` y ubicaciones con `locations.*`. Productos admiten búsqueda, detalle, creación, edición y baja lógica con `products.*`; además podés consultar categorías y etiquetas, y asignarlas o quitarlas usando `product_categories.*` y `product_tags.*`. Si una acción no aparece, consultá `get_connection_capabilities` y revisá **Roles y permisos**. La importación/exportación de catálogos, productos y terceros sigue pendiente.
+
+## Consultar, importar y exportar movimientos de banco y caja
+
+La IA puede listar las cuentas bancarias y cajas disponibles para tu usuario, consultar sus movimientos y exportar hasta 500 filas como CSV o XLSX. Los permisos se comprueban de nuevo en cada solicitud y también se valida que tengas acceso a la cuenta o caja concreta.
+
+Para importar, adjuntá el Excel o CSV en el cliente de IA y pedile que lea sus filas. El MCP recibe hasta 50 filas ya estructuradas: en banco hay que identificar fecha, descripción, importe con signo y concepto bancario; en caja, tipo de movimiento, importe, moneda, concepto y descripción. La importación bancaria usa las validaciones contables y la deduplicación del flujo de extractos. La importación de caja también deduplica el mismo contenido y es atómica: necesita una sesión abierta y, si una fila falla, no registra ninguna. El archivo original no se guarda desde MCP.
+
+Las exportaciones CSV se entregan como texto UTF-8. Las XLSX se entregan como contenido codificado en base64; el cliente puede ofrecerlo como archivo descargable. Los movimientos de caja manuales requieren una sesión abierta, y las anulaciones se registran como reversiones según las reglas de Tesorería.
+
+## Gestionar pagos y cobros desde MCP
+
+Con `list_payments` y `get_payment` podés consultar pagos y cobros accesibles para tu usuario; `list_document_payments` muestra los pagos vinculados a un documento que también puedas leer. Para registrar uno, pedí un borrador con tipo, fecha, tercero, medio, importe y moneda. Cuando uses efectivo o transferencia, indicá la caja o cuenta bancaria; para asociar facturas, informá los documentos y montos aplicados.
+
+Después podés editar el borrador, confirmarlo, marcarlo como pagado, rechazarlo o revertirlo. Confirmar admite aplicaciones a documentos y seguimiento de anticipos. Cada paso requiere su permiso (`payments.create`, `payments.update`, `payments.confirm`, `payments.mark_as_paid`, `payments.reject`, `payments.reverse` o `payments.delete`) y el servicio aplica las reglas del ERP para instrumentos, movimientos financieros y asociaciones. Las tarjetas conservan sus permisos específicos. Revisá el medio, cuenta y documentos asociados antes de pedir que marque un pago como realizado.
+
+## Consultar y administrar cheques
+
+`list_checks` y `get_check` consultan cheques; también podés pedir cheques disponibles para aplicar y los próximos a vencer. Según `checks.create`, `checks.update`, `checks.deposit`, `checks.reject` y `checks.delete`, MCP permite registrarlos, editarlos, confirmar, acreditar, depositar, revertir un depósito, registrar el débito de un cheque propio, marcarlos rebotados o rechazarlos. Si una operación usa una cuenta bancaria, la conexión verifica que el usuario tenga acceso a esa cuenta. El servicio conserva las validaciones de estado y sus efectos sobre Tesorería.
+
+## Consultar y gestionar vales de RRHH
+
+Con `list_hr_vouchers` y `get_hr_voucher` podés revisar vales de empleados y socios. `create_hr_voucher_draft` registra un vale para revisar; al confirmarlo, `confirm_hr_voucher` usa el circuito de RRHH y puede recibir una caja o cuenta bancaria como contrapartida. `cancel_hr_voucher` aplica la reversión del módulo. Un retiro de socio debe usar el tipo `RETIRO`, y el servicio valida los fondos disponibles antes de confirmarlo. Un pago a un socio por remuneración se registra como vale según su concepto y el pago correspondiente se gestiona en Pagos para que se refleje su contraparte.
+
+Las herramientas también consultan fondos disponibles de socios (`get_partner_contribution_funds`), cuentas de RRHH y sus movimientos (`get_hr_accounts`, `get_hr_account_entries`, `get_hr_account_balance`). Vales requieren `vales.read`, `vales.create` o `vales.update`; las cuentas de RRHH requieren `treasury.current_accounts.read`.
+
+## Consultar cuentas corrientes
+
+`list_current_accounts` muestra cuentas por tercero y `get_current_account`, `get_current_account_entries`, `get_current_account_statement` y `get_current_account_balance` consultan su detalle, movimientos, extracto y saldo. `list_active_current_accounts` devuelve las cuentas activas. Para ajustes contables manuales está `create_current_account_entry`, que requiere `treasury.current_accounts.create`. Los pagos y cobros deben registrarse con las herramientas de Pagos, para conservar los movimientos de contrapartida.
+
+## Gestionar inversiones financieras
+
+Con el módulo **Inversiones** habilitado y los permisos correspondientes, podés consultar los plazos fijos y fondos, revisar el resumen y el detalle de cada inversión. `create_financial_investment` constituye una inversión desde una cuenta bancaria accesible; `add_investment_valuation` registra una valuación de fondo. Para cerrar el ciclo, `settle_fixed_term_investment` liquida o renueva un plazo fijo según el modo elegido y `redeem_investment_fund` registra un rescate y acredita el importe en una cuenta. `cancel_financial_investment` cancela una inversión si las reglas del servicio lo permiten.
+
+Las consultas requieren `financial_investments.read`; el alta requiere `financial_investments.create`, la valuación `financial_investments.update` y la liquidación, rescate o cancelación `financial_investments.settle`. Las acciones de escritura se bloquean si el módulo está en modo solo lectura. MCP también verifica el acceso del usuario a cada cuenta bancaria involucrada; las validaciones de estado y los movimientos financieros siguen a cargo del módulo de Inversiones.
+
+## Configurar tipos y series de documentos
+
+La IA puede consultar tipos de documento y series, previsualizar el próximo número y, con permiso de configuración, crear o actualizar tipos y series. `create_document_sequence` exige asociar un solo tipo; el ERP controla que el punto de venta y prefijo no se superpongan, que el rango sea válido y que el número siguiente no quede por debajo de documentos emitidos. `delete_document_sequence` aplica la baja lógica y falla si la serie todavía está vinculada a un tipo.
+
+Los tipos requieren `document_types.read`, `document_types.create` o `document_types.update`. Las series usan `document_sequences.read` para consulta y previsualización, y `document_sequences.create` para crear, editar o eliminar, igual que el permiso de configuración existente en la empresa.
+
+## Gestionar préstamos y acreedores
+
+`search_creditor_parties`, `list_creditor_loans`, `get_creditor_summary` y `get_creditor_loan` consultan acreedores, operaciones y cuotas. Antes de crear un préstamo o deuda podés pedir una simulación. Luego, si tenés permisos, podés crear el borrador, activarlo con pagos iniciales, cancelarlo, previsualizar o aplicar un ajuste de interés y registrar desembolsos o devoluciones asociados a cuotas.
+
+El módulo valida permisos `creditors.*`; los pagos requieren también `payments.create` y acceso a la caja o cuenta bancaria elegida. Las operaciones de escritura no están disponibles cuando Acreedores está en modo solo lectura. Revisá el cronograma y la moneda antes de activar o registrar un pago.
+
+## Consultar y mover stock; ejecutar producción
+
+Con `get_warehouse_stock` y `get_product_stock` podés consultar existencias; `list_stock_movements` muestra los movimientos de un depósito y `get_commercial_stock_availability` consulta la disponibilidad comercial. `create_stock_movement` registra una entrada o salida manual, y `transfer_stock` traslada unidades entre depósitos. Estas acciones requieren los permisos `stock.*` correspondientes.
+
+Para productos con estructura de fabricación, `preview_production` calcula materiales y cantidades antes de iniciar. `execute_production` descuenta materiales y registra el producto terminado en el depósito indicado. Consultá el resumen o el historial con `get_production_summary` y `get_production_history`. La ejecución requiere `production.execute`; la previsualización puede usar `production.read` o ese mismo permiso.
+
+También podés administrar depósitos con `list_warehouses`, `get_warehouse`, `create_warehouse` y `update_warehouse`, y consultar o mantener pallets con las herramientas `list_pallets`, `get_pallet`, `create_pallet`, `update_pallet` y `delete_pallet`. Para reposición, `get_product_replenishment_policies` y `get_replenishment_report` consultan reglas y productos a reponer; crear, editar o borrar una regla requiere `stock.replenishment.configure`.
+
+En el flujo de preparación, `create_picking_order` reserva existencias, `execute_picking_order` confirma los pallets y cantidades usados, y `transfer_pallet` mueve un pallet entre depósitos. Estas acciones requieren, respectivamente, `picking.create`, `picking.execute` y `picking.transfer`.
+
+## Administrar operaciones internacionales
+
+`list_international_operations`, `get_international_operation` y `get_international_operation_summary` consultan el circuito. Podés crear y editar operaciones, cambiar su estado, agregar o actualizar contenedores y registrar eventos de transporte. También se pueden asociar documentos y órdenes de compra, pagos y presupuestos a la operación y al contenedor.
+
+`convert_international_quote` transforma un presupuesto asociado en el tipo de documento de compra elegido. Por defecto crea el documento en borrador; para confirmar en el acto hay que indicar `confirm: true` y tener permiso de confirmación para ese tipo. `sync_international_transit_stock` actualiza la disponibilidad en tránsito y `deliver_international_container` registra su recepción en un depósito. El módulo exige `international_operations.read/create/update/delete`; cada documento, pago y depósito vinculado conserva además sus controles de acceso propios.
+
+## Consultar ingeniería y costos de producto
+
+Con `get_engineering_tree` podés revisar la estructura de materiales, y `get_variant_structure_status` indica si una variante tiene una estructura específica. Si tenés permisos de ingeniería, podés agregar, editar o quitar componentes y calcular la estructura. La previsualización y ejecución de producción están en las herramientas de stock y producción descritas arriba.
+
+Para costos, `list_cost_templates` muestra las plantillas, `get_product_cost_history` consulta la evolución y `get_product_cost_pareto` desglosa la composición. `calculate_product_cost` calcula y puede guardar una instantánea. `set_product_manual_cost` registra un costo manual en la moneda indicada. Estas acciones exigen `engineering.*`, `cost_templates.*` o `products.update` según corresponda.
+
+También podés consultar variantes con `list_product_variants`, `get_product_variant` y `list_variants_for_product`, o crear, editar y eliminar una variante con `product_variants.create/update/delete`. Las listas de precios se consultan con `list_price_lists` y `get_price_list`; sus importes se consultan o administran con `list_product_prices`, `get_product_price`, `create_product_price`, `update_product_price` y `delete_product_price`. Crear o editar una lista requiere `product-prices.create/update`; las bajas usan `product-prices.delete`.
+
 ## Crear una orden de venta con IA
 
 Asegurate de tener permiso para crear órdenes de venta. Pedile al asistente que busque el cliente, los productos y los tipos de orden disponibles. Autorizá la conexión a la empresa elegida. Indicá cantidades, precios, moneda y fechas. La herramienta `create_sales_order` guarda la orden en borrador para revisarla en Ventas. Si la empresa exige dirección de entrega, indicála también.
+
+## Administrar documentos de venta y compra
+
+Además de la orden de venta, podés pedir que consulte los tipos de documento habilitados con `list_sales_document_types` o `list_purchase_document_types`. `create_sales_document_draft` y `create_purchase_document_draft` crean en borrador el tipo autorizado que elijas, como presupuesto, orden o factura. Para revisar uno existente, usá `search_sales_documents` o `search_purchase_documents` y luego `get_sales_document` o `get_purchase_document`.
+
+Si tenés permiso de edición, podés actualizar un documento con `update_sales_document_draft` o `update_purchase_document_draft`. También podés pedir que confirme, anule o elimine un documento con las herramientas del circuito. Confirmar ejecuta las validaciones y efectos normales del ERP; revisá el documento antes de solicitarlo. En ventas, las herramientas permiten además aceptar una orden, registrar una entrega, entregar parcialmente o facturar parcialmente. Cada operación requiere los permisos de la categoría involucrada; por ejemplo, la entrega necesita acceso de creación a Remitos y la facturación parcial necesita acceso de creación a Facturas.
+
+La conexión verifica los permisos por acción y categoría en cada solicitud. En documentos de venta, los importes se ocultan cuando el usuario no tiene permiso para verlos. La IA no puede confirmar ni cambiar una categoría que el usuario no pueda operar desde Asterisk Suite.
 
 ## Crear y editar tareas del CRM con IA
 
 Autorizá la consulta de datos y la gestión de tareas. Pedile al asistente que busque el tablero, la columna y la persona responsable. Para crear una tarea, indicá el título y, si corresponde, el cliente, la prioridad y el vencimiento. También podés buscar una tarea existente, editarla o moverla a otra columna del mismo tablero. Si el tablero exige registrar tiempo trabajado para mover la tarea, indicá los minutos.
 
 Podés indicar una categoría y el tiempo restante estimado en minutos. Para crear una subtarea, pedí que se vincule a la tarea principal. La subtarea hereda su tablero, columna y cliente. La estimación se guarda en el tiempo restante de la tarea y no registra horas trabajadas.
+
+También podés pedir que consulte los comentarios de una tarea y publique uno nuevo. `list_crm_task_comments` muestra los comentarios, autores, fechas y reacciones; `add_crm_task_comment` publica el texto en **Comentarios**, con el usuario conectado como autor, y activa las notificaciones configuradas. Consultarlos requiere `tasks.read`; publicarlos requiere `tasks.comment`. Ninguna de las dos acciones modifica la descripción de la tarea.
+
+Desde la conexión también podés consultar detalle e historial, completar o reabrir tareas, administrar checklists e ítems, convertir un ítem en tarea, registrar tiempo manual o usar temporizadores, y vincular tareas entre sí. Las recurrencias permiten previsualizar fechas futuras, crear series y pausarlas, reanudarlas o cancelarlas; la proyección de ocurrencias no crea tareas. También podés administrar categorías, etiquetas, miembros y compartir una tarea con usuarios de otra empresa.
+
+Cada acción exige su permiso RBAC (`tasks.read`, `tasks.create`, `tasks.update`, `tasks.delete` o `tasks.comment`) y el acceso al tablero de la tarea. Las transiciones que requieren un registro de horas mantienen esa validación del tablero.
 
 ## Cargar una factura de compra sin una captura
 
@@ -118,7 +208,7 @@ Abrí **Configuración → Conexiones de IA** (`/settings/connected-apps`) para 
 | La pantalla dice que la solicitud venció | Iniciá de nuevo la conexión desde el cliente de IA; la solicitud de autorización caduca a los 10 minutos. |
 | No aparece una herramienta | Revisá los permisos del usuario y que el módulo correspondiente esté habilitado para la empresa. |
 | ChatGPT sigue mostrando las herramientas anteriores | Después del despliegue, abrí la app en ChatGPT y elegí **Gestionar aplicación → Actualizar herramientas**. En un chat nuevo, pedile a Asterisk Suite que revise los permisos de la conexión con `get_connection_capabilities`. |
-| Falta permiso para crear una OV o gestionar tareas | Revisá el permiso correspondiente en **Roles y permisos** para el usuario de la empresa autorizada. No hace falta reconectar para actualizar los permisos de una acción. |
+| Falta permiso para crear una OV, comentar o gestionar tareas | Revisá el permiso correspondiente en **Roles y permisos** para el usuario de la empresa autorizada. Para comentarios se requiere `tasks.comment`. No hace falta reconectar para actualizar los permisos de una acción. |
 | No aparece una captura | La conexión solo ve capturas creadas por el usuario o asignadas a él, y requiere `intake.read` y `media.read`. |
 | La IA no puede leer un archivo | Confirmá que el cliente MCP pueda recibir contenido de imagen o recursos embebidos, además de herramientas. |
 | No puede leer el archivo | Confirmá que el archivo siga adjunto, que sea PDF o imagen y que no supere 5 MB. |
