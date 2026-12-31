@@ -6,14 +6,56 @@
 
 | | |
 | --- | --- |
-| Última versión de la app | **v0.223.0-alpha** (2026-12-30) |
+| Última versión de la app | **v0.228.0-alpha** (2026-12-30) |
 | Documentación al día hasta | **v0.135.0-alpha** |
 | Última revisión de docs | 2026-11-05 |
-| Versiones pendientes de revisar | **147** (0.223.0-alpha, 0.222.0-alpha, 0.221.0-alpha, 0.220.0-alpha, 0.219.0-alpha, 0.218.0-alpha, 0.217.0-alpha, 0.216.0-alpha, 0.215.0-alpha, 0.214.0-alpha, 0.213.0-alpha, 0.212.0-alpha, 0.211.0-alpha, 0.210.0-alpha, 0.209.0-alpha, 0.208.0-alpha, 0.207.0-alpha, 0.206.0-alpha, 0.205.0-alpha, 0.204.0-alpha, 0.203.0-alpha, 0.202.0-alpha, 0.201.0-alpha, 0.200.1-alpha, 0.200.0-alpha, 0.199.0-alpha, 0.198.0-alpha, 0.197.1-alpha, 0.197.0-alpha, 0.196.1-alpha, 0.196.0-alpha, 0.195.0-alpha, 0.194.1-alpha, 0.194.0-alpha, 0.193.1-alpha, 0.193.0-alpha, 0.192.0-alpha, 0.191.2-alpha, 0.191.1-alpha, 0.191.0-alpha, 0.190.0-alpha, 0.189.0-alpha, 0.188.0-alpha, 0.187.5-alpha, 0.187.4-alpha, 0.187.3-alpha, 0.187.2-alpha, 0.187.1-alpha, 0.187.0-alpha, 0.186.0-alpha, 0.185.0-alpha, 0.184.3-alpha, 0.184.2-alpha, 0.184.1-alpha, 0.184.0-alpha, 0.183.13-alpha, 0.183.12-alpha, 0.183.11-alpha, 0.183.10-alpha, 0.183.9-alpha, 0.183.8-alpha, 0.183.7-alpha, 0.183.6-alpha, 0.183.5-alpha, 0.183.4-alpha, 0.183.3-alpha, 0.183.2-alpha, 0.183.1-alpha, 0.183.0-alpha, 0.182.1-alpha, 0.182.0-alpha, 0.181.1-alpha, 0.181.0-alpha, 0.180.4-alpha, 0.180.3-alpha, 0.180.2-alpha, 0.180.1-alpha, 0.180.0-alpha, 0.179.0-alpha, 0.178.3-alpha, 0.178.1-alpha, 0.178.0-alpha, 0.177.0-alpha, 0.176.1-alpha, 0.176.0-alpha, 0.175.0-alpha, 0.174.0-alpha, 0.173.3-alpha, 0.173.2-alpha, 0.173.1-alpha, 0.173.0-alpha, 0.172.0-alpha, 0.171.0-alpha, 0.170.0-alpha, 0.169.0-alpha, 0.168.2-alpha, 0.168.1-alpha, 0.168.0-alpha, 0.167.0-alpha, 0.166.0-alpha, 0.165.1-alpha, 0.165.0-alpha, 0.164.1-alpha, 0.164.0-alpha, 0.163.0-alpha, 0.162.0-alpha, 0.161.0-alpha, 0.160.0-alpha, 0.159.0-alpha, 0.158.1-alpha, 0.158.0-alpha, 0.157.0-alpha, 0.156.0-alpha, 0.155.1-alpha, 0.155.0-alpha, 0.154.0-alpha, 0.153.3-alpha, 0.153.2-alpha, 0.153.1-alpha, 0.153.0-alpha, 0.152.0-alpha, 0.151.3-alpha, 0.151.1-alpha, 0.151.0-alpha, 0.150.0-alpha, 0.149.0-alpha, 0.148.5-alpha, 0.148.4-alpha, 0.148.3-alpha, 0.148.0-alpha, 0.147.0-alpha, 0.146.0-alpha, 0.145.0-alpha, 0.144.1-alpha, 0.144.0-alpha, 0.143.0-alpha, 0.142.0-alpha, 0.141.0-alpha, 0.140.2-alpha, 0.140.1-alpha, 0.140.0-alpha, 0.139.0-alpha, 0.138.2-alpha, 0.138.1-alpha, 0.138.0-alpha, 0.137.1-alpha, 0.136.0-alpha) |
+| Versiones pendientes de revisar | **153** (0.228.0-alpha, 0.227.0-alpha, 0.226.0-alpha, 0.225.1-alpha, 0.225.0-alpha, 0.224.0-alpha, 0.223.0-alpha, 0.222.0-alpha, 0.221.0-alpha, 0.220.0-alpha, 0.219.0-alpha, 0.218.0-alpha, 0.217.0-alpha, 0.216.0-alpha, 0.215.0-alpha, 0.214.0-alpha, 0.213.0-alpha, 0.212.0-alpha, 0.211.0-alpha, 0.210.0-alpha, 0.209.0-alpha, 0.208.0-alpha, 0.207.0-alpha, 0.206.0-alpha, 0.205.0-alpha, 0.204.0-alpha, 0.203.0-alpha, 0.202.0-alpha, 0.201.0-alpha, 0.200.1-alpha, 0.200.0-alpha, 0.199.0-alpha, 0.198.0-alpha, 0.197.1-alpha, 0.197.0-alpha, 0.196.1-alpha, 0.196.0-alpha, 0.195.0-alpha, 0.194.1-alpha, 0.194.0-alpha, 0.193.1-alpha, 0.193.0-alpha, 0.192.0-alpha, 0.191.2-alpha, 0.191.1-alpha, 0.191.0-alpha, 0.190.0-alpha, 0.189.0-alpha, 0.188.0-alpha, 0.187.5-alpha, 0.187.4-alpha, 0.187.3-alpha, 0.187.2-alpha, 0.187.1-alpha, 0.187.0-alpha, 0.186.0-alpha, 0.185.0-alpha, 0.184.3-alpha, 0.184.2-alpha, 0.184.1-alpha, 0.184.0-alpha, 0.183.13-alpha, 0.183.12-alpha, 0.183.11-alpha, 0.183.10-alpha, 0.183.9-alpha, 0.183.8-alpha, 0.183.7-alpha, 0.183.6-alpha, 0.183.5-alpha, 0.183.4-alpha, 0.183.3-alpha, 0.183.2-alpha, 0.183.1-alpha, 0.183.0-alpha, 0.182.1-alpha, 0.182.0-alpha, 0.181.1-alpha, 0.181.0-alpha, 0.180.4-alpha, 0.180.3-alpha, 0.180.2-alpha, 0.180.1-alpha, 0.180.0-alpha, 0.179.0-alpha, 0.178.3-alpha, 0.178.1-alpha, 0.178.0-alpha, 0.177.0-alpha, 0.176.1-alpha, 0.176.0-alpha, 0.175.0-alpha, 0.174.0-alpha, 0.173.3-alpha, 0.173.2-alpha, 0.173.1-alpha, 0.173.0-alpha, 0.172.0-alpha, 0.171.0-alpha, 0.170.0-alpha, 0.169.0-alpha, 0.168.2-alpha, 0.168.1-alpha, 0.168.0-alpha, 0.167.0-alpha, 0.166.0-alpha, 0.165.1-alpha, 0.165.0-alpha, 0.164.1-alpha, 0.164.0-alpha, 0.163.0-alpha, 0.162.0-alpha, 0.161.0-alpha, 0.160.0-alpha, 0.159.0-alpha, 0.158.1-alpha, 0.158.0-alpha, 0.157.0-alpha, 0.156.0-alpha, 0.155.1-alpha, 0.155.0-alpha, 0.154.0-alpha, 0.153.3-alpha, 0.153.2-alpha, 0.153.1-alpha, 0.153.0-alpha, 0.152.0-alpha, 0.151.3-alpha, 0.151.1-alpha, 0.151.0-alpha, 0.150.0-alpha, 0.149.0-alpha, 0.148.5-alpha, 0.148.4-alpha, 0.148.3-alpha, 0.148.0-alpha, 0.147.0-alpha, 0.146.0-alpha, 0.145.0-alpha, 0.144.1-alpha, 0.144.0-alpha, 0.143.0-alpha, 0.142.0-alpha, 0.141.0-alpha, 0.140.2-alpha, 0.140.1-alpha, 0.140.0-alpha, 0.139.0-alpha, 0.138.2-alpha, 0.138.1-alpha, 0.138.0-alpha, 0.137.1-alpha, 0.136.0-alpha) |
 
 ## Pendientes
 
 Cada entrada es una versión de la app que todavía no se revisó contra los contenidos de `src/content/docs/`.
+
+### v0.228.0-alpha (2026-12-30) — pendiente
+
+- Mostrar una cuenta regresiva de 2026 a 2027 y un mensaje de agradecimiento al ingresar a la app en enero
+- Recordar el cierre del saludo en el perfil de cada usuario
+
+### v0.227.0-alpha (2026-12-30) — pendiente
+
+- Mostrar en el detalle los documentos, medios de pago o cobro y todos los cheques asociados
+- Abrir desde cada medio la caja, cuenta bancaria o cheque relacionado
+- Consultar y adjuntar archivos desde la ficha del movimiento, con eliminación según permisos
+- Mostrar fechas válidas y compactar la distribución de tarjetas del detalle
+- Actualizar las guías de detalle y adjuntos de pagos y cobros
+
+### v0.226.0-alpha (2026-12-30) — pendiente
+
+- Separar el registro de movimiento, comprobantes, medio de pago o cobro y revisión
+- Adaptar el recorrido para movimientos A cuenta, gastos y acceso a Acreedores
+- Permitir guardar borrador o confirmar explícitamente desde la revisión
+- Fijar la navegación del asistente arriba y mover fecha, moneda y adjuntos fuera del paso inicial
+- Advertir antes de cambiar el tipo de movimiento o modalidad y limpiar datos incompatibles
+- Actualizar las guías de pagos y cobros con el recorrido paso a paso
+
+### v0.225.1-alpha (2026-12-30) — pendiente
+
+- Integrar la barra horizontal con el fondo del tablero y ampliarla suavemente al pasar el cursor
+- Ajustar la posición de la barra al alto del encabezado fijo
+
+### v0.225.0-alpha (2026-12-30) — pendiente
+
+- Organizar la selección de cheques en las pestañas Sin acreditar y Acreditados, con Sin acreditar por defecto
+- Permitir una asociación activa de pago y otra de cobro por cheque, sin que una bloquee la otra
+- Conservar el estado y el movimiento bancario al asociar cheques de terceros ya acreditados
+- Documentar las pestañas de cheques y las reglas de asociación en pagos y cobros
+
+### v0.224.0-alpha (2026-12-30) — pendiente
+
+- Vincular varias tareas con una misma relación desde el detalle
+- Asociar tareas raíz del mismo tablero como subtareas
+- Mantener disponibles las acciones para agregar actividades cuando ya existen vínculos
+- Separar las tablas de subtareas y actividades vinculadas y contraerlas al abrir la tarea
+- Documentar selección múltiple y asociación de subtareas
 
 ### v0.223.0-alpha (2026-12-30) — pendiente
 

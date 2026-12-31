@@ -9,6 +9,10 @@ sidebar:
 
 Reúne los conceptos básicos de navegación por Asterisk Suite.
 
+## Saludo de Año Nuevo 2027
+
+Durante enero de 2027, al ingresar a la app vas a ver el saludo **¡Feliz Año Nuevo!**. Podés cerrarlo con **Entrar a Asterisk Suite**, la **X** o la tecla **Esc**, sin esperar a que termine la cuenta regresiva. El cierre se guarda en tu perfil y se aplica a todas tus empresas y dispositivos. A partir del 1 de febrero el saludo deja de aparecer.
+
 ## Empresa activa
 
 El sistema es **multi-empresa**: siempre trabajás dentro de una **empresa activa**. Si pertenecés a más de una, la cambiás desde el selector del menú o **Seleccionar empresa** (`/select-company`). En la app, **Ctrl + Shift + E** abre el selector de empresas. Al ingresar por el subdominio propio de una empresa, se activa esa empresa; en una dirección compartida (por ejemplo, el host `dev`) se restaura la última empresa seleccionada. Escribir `dev` en la dirección no cambia por sí solo la empresa activa: para cambiarla, usá el selector. La selección se conserva al recargar, así que no hace falta borrar la caché del navegador. Si todavía no hay una selección válida para tu usuario, elegí una empresa una vez en `/select-company`.

@@ -9,7 +9,7 @@ sidebar:
 
 El **cobro** registra el pago del cliente y lo **aplica a las facturas pendientes**. Se gestiona desde **Tesorería → Pagos** (`/erp/treasury/payments`) y se inicia desde una OV/factura con **Cobrar** o en **Nuevo pago** (`/erp/treasury/payments/create?type=COLLECTION`).
 
-En **Nuevo pago/cobro**, elegí **Cobro** y modo **Normal**. Si la empresa tiene activo el módulo **Acreedores y préstamos** y tenés permiso de consulta, en el paso 2 podés cambiar de **Documentos** a **Acreedores**. La primera pestaña muestra los comprobantes de clientes. La segunda muestra los préstamos nuevos cuyo ingreso está pendiente. Buscá por acreedor o descripción del préstamo y elegí **Registrar ingreso**. Al confirmar, el dinero ingresa en la caja o el banco elegido y queda vinculado al préstamo, sin afectar facturas de venta ni la cuenta corriente comercial.
+En **Nuevo pago/cobro**, el asistente muestra una pantalla por decisión. Elegí **Cobro** y después **Documentos** o **A cuenta**. Un cobro a cuenta pasa directo al medio, sin la pantalla de comprobantes. En un cobro normal, **Documentos** permite buscar comprobantes y aplicar un importe total o parcial. Si está habilitado el módulo **Acreedores y préstamos** y tenés permiso de consulta, podés cambiar a esa opción en la misma pantalla. Buscá el préstamo y elegí **Registrar ingreso**. El movimiento queda vinculado al préstamo, sin afectar facturas de venta ni la cuenta corriente comercial. La navegación queda fija arriba; fecha y moneda se editan desde el resumen y los adjuntos están debajo del asistente. La revisión final muestra documentos, cheques, retenciones y totales; desde ahí podés **Guardar borrador** o, si tenés permiso, **Guardar y confirmar**. Los cobros **A cuenta** abren su circuito de confirmación para aplicar el saldo disponible.
 
 ## Permisos necesarios
 
@@ -17,6 +17,8 @@ En **Nuevo pago/cobro**, elegí **Cobro** y modo **Normal**. Si la empresa tiene
 - Ver pagos · Crear pagos · Editar pagos · Confirmar pagos · Anular pagos
 - Según la forma de cobro pueden intervenir permisos de cajas, bancos, cheques y tarjetas.
 :::
+
+En el detalle del cobro, las tarjetas resumen el importe, fecha, estado, descripción y documentos asociados. **Medio de cobro** lista cada medio utilizado y todos los cheques vinculados con número, banco, emisor e importe. Podés abrir desde cada medio la caja, cuenta bancaria o ficha del cheque relacionada. **Datos financieros → Editar** abre el formulario para modificar los datos financieros permitidos según el estado y los permisos del movimiento. En **Adjuntos** podés consultar, subir y descargar archivos; quien subió cada archivo o quien tenga permiso para editar pagos puede quitarlo de este cobro. Eliminar el vínculo no quita el archivo de otros comprobantes asociados.
 
 ## Configuración previa
 
@@ -42,36 +44,28 @@ import { Steps } from '@astrojs/starlight/components'
 
 <Steps>
 
-1. **Iniciá el cobro**
+1. **Definí el movimiento**
 
-   Desde el listado de ventas/OV usar **Cobrar**, o ir a **Nuevo pago** con tipo **Cobro (COLLECTION)**.
+   Desde una OV/factura usá **Cobrar**, o abrí **Nuevo pago/cobro** y elegí **Cobro**. Seleccioná **Documentos** o **A cuenta**, y revisá la fecha y moneda. Al iniciar desde una operación o conciliación, el sistema precarga los datos que corresponden.
 
-2. **Elegí cliente y moneda**
+2. **Elegí los comprobantes**
 
-3. **Elegí la forma de cobro**
+   En un cobro normal, buscá por número, referencia, cliente o tipo. Elegí uno o varios comprobantes y definí el importe aplicado. Para cobrar una parte, ingresá el importe hasta el saldo disponible; el resto queda pendiente. El flujo de **A cuenta** permite asociar facturas más adelante y conserva la fecha original del cobro. Acreedores muestra ingresos de préstamos pendientes cuando el módulo está habilitado y tenés permiso.
 
-   - **Efectivo** (elige caja).
-   - **Transferencia bancaria** (elige cuenta).
-   - **Cheque** (selecciona cheques de terceros disponibles o ya acreditados que todavía no tengan otro cobro activo). El selector separa **Sin acreditar** y **Acreditados**; abre en **Sin acreditar**. Un cheque ya usado en un pago puede asociarse también al cobro que registra su recepción del cliente. Cada cheque admite un cobro activo y un pago activo; se aplica por el valor original, sin devolverlo a cartera ni repetir su acreditación bancaria.
-   - **Tarjeta** (elige la tarjeta y el código de autorización).
+3. **Elegí el medio de cobro**
 
-   También podés combinar efectivo, transferencias y cheques en un solo cobro. Agregá cada medio, indicá su importe y seleccioná la caja, la cuenta o los cheques correspondientes. Los importes de cheques y fondos representan el neto efectivamente recibido; las retenciones completan el bruto aplicado a las facturas. Las tarjetas se registran por separado.
+   - **Efectivo**: seleccioná la caja.
+   - **Transferencia bancaria**: seleccioná la cuenta.
+   - **Cheque**: elegí cheques de terceros disponibles o ya acreditados que todavía no tengan otro cobro activo. El selector separa **Sin acreditar** y **Acreditados**, y abre en **Sin acreditar**. Un cheque puede conservar un pago activo y tener un cobro activo. Se aplica por su valor original y no repite la acreditación bancaria.
+   - **Tarjeta**: elegí el canal y, si lo tenés, ingresá el código de autorización.
 
-   Si seleccionás varios cheques, el formulario conserva el orden elegido.
+   También podés combinar efectivo, transferencias y cheques. Indicá el importe de cada medio y elegí caja, cuenta y cheques. Los importes de los instrumentos representan el neto recibido; las retenciones completan el bruto aplicado. Las tarjetas y sus liquidaciones siguen su circuito propio.
 
-4. **Aplicá a los documentos**
+   Si aplicás una factura en **USD** y cobrás en **ARS**, se propone la cotización de la fecha del cobro y podés corregirla. El saldo se reduce en USD y el cobro conserva su importe en pesos. Sin una cotización válida no se puede guardar ni confirmar.
 
-   Buscá por número, referencia, cliente o tipo de documento. Usá las pestañas para filtrar por tipo y **Seleccionados** para revisar lo que ya agregaste. Elegí los comprobantes pendientes y el **importe aplicado** a cada uno.
+4. **Revisá el cobro**
 
-   Si aplicás una factura en **USD** y el cobro se realiza en **ARS**, se propone la cotización efectiva para la fecha del cobro. Podés corregirla si corresponde. Al cambiarla, se recalculan en el acto los importes de los comprobantes seleccionados; el saldo se reduce en USD y el cobro conserva su importe en pesos. No se reutiliza la cotización histórica de la factura ni se puede guardar o confirmar sin una cotización válida.
-
-5. **Revisá las retenciones**
-
-   El sistema puede **sugerir retenciones** según el motor fiscal (se pueden ajustar, agregar o quitar). Al agregar una retención manual, la base se completa con el total bruto aplicado a los comprobantes seleccionados, convertido a la moneda del cobro; podés modificarla. Si cargás una alícuota, el importe se calcula automáticamente. También podés ingresar directamente el importe retenido. El cheque conserva su valor neto; la factura recibe el bruto cubierto entre el cheque y las retenciones.
-
-6. **Guardá y confirmá**
-
-   Mientras la operación está en curso, el formulario bloquea nuevos envíos para evitar registrar el cobro dos veces.
+   Verificá cliente, comprobantes, importes, medios, retenciones y saldos pendientes. Si el cheque no cubre toda la factura, podés aplicar solo el importe disponible o completar la diferencia con otro medio. Guardá el borrador para seguir más tarde o confirmá si tenés permiso. Los cambios de un borrador se guardan antes de poder confirmarlo.
 
 </Steps>
 

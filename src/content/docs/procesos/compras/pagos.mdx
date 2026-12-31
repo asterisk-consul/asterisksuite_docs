@@ -9,13 +9,15 @@ sidebar:
 
 El **pago** registra la cancelación de las facturas de compra y de los vales pendientes de empleados. Se gestiona desde **Tesorería → Pagos** (`/erp/treasury/payments`) y se inicia con **Pagar** desde el documento pendiente o en **Nuevo pago** (`/erp/treasury/payments/create?type=PAYMENT`).
 
-En **Nuevo pago/cobro**, elegí **Pago** y modo **Normal**. Si la empresa tiene activo el módulo **Acreedores y préstamos** y tenés permiso de consulta, el paso 2 abre **Documentos** y permite cambiar a **Acreedores**. En **Documentos** elegís facturas, vales, servicios e impuestos. Al cambiar de pestaña y volver, conservás la búsqueda y los documentos seleccionados.
+En **Nuevo pago/cobro**, el asistente muestra una pantalla por decisión. Elegí **Pago** y después **Documentos** o **A cuenta**. Un pago a cuenta y un gasto pasan directamente al medio, sin una pantalla de comprobantes. En un pago normal, **Documentos** permite elegir facturas, vales, servicios e impuestos y distribuir un importe parcial. Si está habilitado el módulo **Acreedores y préstamos** y tenés permiso de consulta, podés cambiar a esa opción en la misma pantalla. Al avanzar y volver se conservan los datos seleccionados. La navegación queda fija arriba. Fecha y moneda se editan desde el resumen, y los adjuntos están debajo del asistente. La revisión final muestra aplicaciones, cheques, retenciones y totales. Desde ahí podés **Guardar borrador**; con permiso de confirmación también podés **Guardar y confirmar**. Para un pago a cuenta, la confirmación abre el paso para aplicar el saldo disponible.
 
 Para [pagar cuotas de un préstamo](/procesos/tesoreria/acreedores/#pagar-cuotas-desde-tesorería), abrí **Acreedores**, buscá el nombre del acreedor o la descripción del préstamo y elegí **Pagar cuotas**. Podés aplicar una parte o todo el saldo a capital e intereses. Cada préstamo genera su propio pago y queda fuera de la cuenta corriente comercial.
 
 El listado conserva la búsqueda, los filtros, el tipo de operación, la opción de mostrar anulados y el ordenamiento al abrir un movimiento y volver. Las preferencias se mantienen separadas por usuario y empresa.
 
-En el detalle, la sección **Medio de pago utilizado** identifica los cheques vinculados por número, banco, emisor e importe. Si el pago figura como realizado con cheque pero no hay una asociación disponible, aparece una advertencia de trazabilidad.
+En el detalle del pago, las tarjetas resumen el importe, fecha, estado, descripción y documentos asociados. **Medio de pago** lista cada medio utilizado y, para los cheques, muestra todos los cheques vinculados con su número, banco, emisor e importe. Podés abrir desde ahí la caja, cuenta bancaria o ficha del cheque relacionada. Si el pago figura como realizado con cheque pero no hay una asociación disponible, aparece una advertencia de trazabilidad. **Datos financieros → Editar** abre el formulario para modificar los datos financieros permitidos; el estado y los permisos del movimiento determinan qué campos se pueden guardar.
+
+La tarjeta **Adjuntos** permite consultar, subir y descargar archivos desde el detalle. Quien subió un archivo o quien tenga permiso para editar pagos puede quitarlo del movimiento; ser administrador también habilita esa acción. Eliminar el vínculo no quita el archivo de otros comprobantes donde esté asociado.
 
 ## Permisos necesarios
 
@@ -57,35 +59,23 @@ import { Steps } from '@astrojs/starlight/components'
 
 <Steps>
 
-1. **Iniciá el pago**
+1. **Definí el movimiento**
 
-   Desde una factura/OC o desde un vale confirmado de empleado usar **Pagar**, o ir a **Nuevo pago** con tipo **Pago (PAYMENT)**.
+   Desde una factura/OC o un vale confirmado usá **Pagar**, o abrí **Nuevo pago**. Elegí **Pago** y **Documentos** o **A cuenta**. Definí fecha y moneda. Para un gasto elegí **Gasto** y describí el motivo. Si partís de un documento o una conciliación, el sistema precarga los datos de ese origen.
 
-2. **Elegí proveedor y moneda**
+2. **Elegí los comprobantes**
 
-   En **Proveedor o entidad**, podés buscar por fragmentos del nombre o nombre comercial, CUIT o correo. También aparecen terceros que tengan activo el rol **Proveedor**, aunque su tipo principal sea otro.
+   En un pago normal, buscá por número, referencia, proveedor o tipo. Elegí facturas, vales, servicios o impuestos y revisá el importe aplicado de cada uno. Podés pagar solo una parte. Para un vale, usá la misma moneda del documento. Si el pago a cuenta no tiene factura asociada, podés imputarlo más adelante sin cambiar la fecha original. Acreedores abre el circuito de préstamo correspondiente cuando el módulo está habilitado y tenés permiso.
 
-3. **Elegí la forma de pago**
+3. **Elegí el medio de pago**
 
-   Efectivo, transferencia bancaria, cheque o tarjeta. También podés combinar efectivo, transferencias y cheques en un solo pago: agregá los medios, indicá el importe de cada uno y seleccioná la caja, la cuenta y los cheques que correspondan. Los importes de cheques y fondos representan el neto que efectivamente se entrega; las retenciones completan el bruto aplicado a las facturas. Las tarjetas y los gastos bancarios detallados se registran por separado.
+   Usá efectivo, transferencia bancaria, cheque o tarjeta. También podés combinar efectivo, transferencias y cheques: agregá los medios, distribuí el importe y seleccioná caja, cuenta y cheques. Los cheques y fondos representan el neto efectivamente entregado; las retenciones completan el bruto aplicado. La tarjeta y los gastos bancarios detallados conservan sus circuitos propios.
 
-   Si elegís varios cheques, el formulario conserva el orden de selección.
+   Si aplicás un comprobante en **USD** y pagás en **ARS**, se propone la cotización efectiva para la fecha del pago. Podés modificarla. El saldo del comprobante se reduce en USD y el pago conserva su importe en pesos. Una cotización inválida impide guardar o confirmar. Cuando pago y comprobante están en USD, el saldo se reduce en USD y la cotización del pago valúa el movimiento en moneda base.
 
-4. **Aplicá a los documentos**
+4. **Revisá el pago**
 
-   Buscá por número, referencia, proveedor o tipo de documento. Usá las pestañas para filtrar por tipo y **Seleccionados** para revisar lo que ya agregaste. Elegí las facturas de compra o vales pendientes y el **importe aplicado**. Para un vale, el pago debe usar la misma moneda del documento.
-
-   Si aplicás un comprobante en **USD** y el pago se realiza en **ARS**, se propone la cotización efectiva para la fecha del pago. Podés corregirla si corresponde. Al cambiarla, se recalculan en el acto los importes de los comprobantes seleccionados; el saldo se reduce en USD y el pago conserva su importe en pesos. No se reutiliza la cotización histórica del comprobante ni se puede guardar o confirmar sin una cotización válida.
-
-   Si el pago y la factura están en **USD**, el importe aplicado reduce el saldo en USD. La cotización del pago se usa para valuar el movimiento en moneda base. El sistema no genera compensaciones automáticas por diferencia de cambio; los ajustes comerciales se registran mediante los comprobantes correspondientes, como notas de débito o crédito. Si cambiás la moneda del pago, el importe aplicado se recalcula con la cotización efectiva de la fecha del pago.
-
-5. **Revisá las retenciones**
-
-   El sistema puede **sugerir retenciones** practicadas según el motor fiscal (se pueden ajustar). Al agregar una retención manual, la base se completa con el total bruto aplicado a las facturas seleccionadas, convertido a la moneda del pago; podés modificarla. Si cargás una alícuota, el importe se calcula automáticamente. También podés ingresar directamente el importe retenido. El cheque conserva su valor neto; la factura recibe el bruto cubierto entre el cheque y las retenciones.
-
-6. **Guardá y confirmá**
-
-   Mientras la operación está en curso, el formulario bloquea nuevos envíos para evitar registrar el pago dos veces.
+   Confirmá tercero, documentos, importes, medio, retenciones y cualquier saldo restante. Si un cheque no alcanza para cubrir una factura, podés aplicar hasta su disponibilidad y dejar el resto pendiente, o completar la diferencia con otro medio. Guardá el borrador para continuar después o confirmá si tenés permiso. El detalle permite editar y guardar cambios del borrador antes de confirmar.
 
 </Steps>
 

@@ -16,14 +16,14 @@ La biblioteca de **Archivos** reúne los adjuntos cargados en distintos document
 3. En **Asociado a**, abrir el documento o movimiento relacionado cuando haya un enlace disponible.
 4. En el encabezado, consultar el total de archivos encontrados y el espacio usado por todos los originales activos de la empresa (independiente de la búsqueda), con una línea que desglosa imágenes, PDF y otros archivos. La línea representa la distribución del espacio usado, no el porcentaje de una cuota. El almacenamiento físico también puede incluir miniaturas y vistas previas, por lo que puede ser mayor que el total de originales.
 
-## Ver o quitar un adjunto de un comprobante
+## Ver o quitar un adjunto de un comprobante o pago
 
-En el detalle del comprobante, desplegá **Archivo del comprobante**. La galería muestra el nombre y una miniatura de cada imagen. Usá **Ver** para abrir la imagen o el PDF, y **Descargar** para guardar el original.
+En el detalle de un comprobante, desplegá **Archivo del comprobante**. En pagos y cobros, abrí la tarjeta **Adjuntos**. La galería muestra los archivos asociados; en las imágenes se ve una miniatura. Usá **Ver** para abrir una imagen o PDF y **Descargar** para guardar el original. Desde el detalle de pagos y cobros también podés subir archivos; el acceso se habilita según el estado del movimiento y tus permisos.
 
-El botón de papelera quita el archivo de ese comprobante y actualiza la lista. Si el mismo archivo está vinculado a otro comprobante, sigue disponible allí.
+El botón de papelera quita el vínculo del archivo con ese comprobante o movimiento y actualiza la lista. En pagos y cobros puede quitarlo quien lo subió o una persona con permiso para editar pagos; el acceso administrativo también lo permite. Si el mismo archivo está vinculado a otro comprobante o movimiento, sigue disponible allí.
 
 ## Alcance por empresa
 
 La biblioteca consulta solo la empresa activa. Cambiar de empresa cambia también el conjunto de archivos; no se muestran ni se comparten adjuntos de otras empresas. En transferencias entre empresas, los comprobantes quedan visibles en la empresa de origen.
 
-Se requiere el permiso **Ver archivos** (`media.read`) para abrir la biblioteca y consultar/descargar su contenido. Para subir o quitar archivos se requiere **Subir archivos** (`media.upload`), además de los permisos propios de la operación cuando corresponda.
+Se requiere el permiso **Ver archivos** (`media.read`) para abrir la biblioteca y consultar/descargar su contenido. Para operaciones sobre pagos y cobros se aplican además los permisos de Tesorería: crear (`payments.create`) para adjuntar a un borrador y editar (`payments.update`) para adjuntar a un movimiento finalizado o quitar archivos. Quien subió el adjunto puede quitar su propio archivo.
